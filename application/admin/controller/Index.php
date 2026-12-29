@@ -7,8 +7,6 @@ use think\Db;
 use think\Cache;
 use Exception;
 use ip_limit\IpLocationQuery;
-use app\common\util\AnalyticsAggregator;
-use app\common\util\AnalyticsServerTracker;
 class Index extends Base
 {
     public function __construct()

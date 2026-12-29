@@ -20,7 +20,7 @@
         </div>
         <div class="cont-Card-body">
             <div class="cont-Card-info">
-                <h2 class="cont-Card-H2">{:lang('admin/index/welcome/today_vod_count')}</h2>
+                <h2 class="cont-Card-H2">今日新增视频</h2>
                 <div class="cont-Card-textinfo">
                     <h3 class="cont-Card-H3">{$dashboard_data['today_vod_count']}</h3>
                 </div>
@@ -28,7 +28,7 @@
         </div>
         <div class="cont-Card-body">
             <div class="cont-Card-info">
-                <h2 class="cont-Card-H2">{:lang('admin/index/welcome/today_art_count')}</h2>
+                <h2 class="cont-Card-H2">今日新增文章</h2>
                 <div class="cont-Card-textinfo">
                     <h3 class="cont-Card-H3">{$dashboard_data['today_art_count']}</h3>
                 </div>
@@ -64,14 +64,11 @@
         </section>
 
         <section class="Browsers-card p-5">
-            <h2 class="font-semibold text-base mb-4">{:lang('admin/index/welcome/system_information')}</h2>
+            <h2 class="font-semibold text-base mb-4">系统信息</h2>
             <div class="space-y-3 text-sm">
-                <div class="flex justify-between gap-4"><span class="text-gray-500">{:lang('admin/index/welcome/version')}</span><strong>{$version}</strong></div>
-                <div class="flex justify-between gap-4"><span class="text-gray-500">{:lang('admin/index/welcome/language')}</span><strong>{$mac_lang}</strong></div>
+                <div class="flex justify-between gap-4"><span class="text-gray-500">程序版本</span><strong>{$version}</strong></div>
+                <div class="flex justify-between gap-4"><span class="text-gray-500">后台语言</span><strong>{$mac_lang}</strong></div>
                 <div class="flex justify-between gap-4"><span class="text-gray-500">PHP</span><strong>{$Think.const.PHP_VERSION}</strong></div>
-                {if condition="$update_sql"}
-                <p class="text-orange-600">{:lang('admin/index/welcome/update_sql_tip')}</p>
-                {/if}
             </div>
         </section>
     </div>
