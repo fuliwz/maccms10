@@ -77,27 +77,6 @@ return array (
         'controller' => 'system',
         'action' => 'configseo',
       ),
-      211 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/configuser'),
-        'controller' => 'system',
-        'action' => 'configuser',
-      ),
-      2111 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/configuseraccess'),
-        'controller' => 'system',
-        'action' => 'configuseraccess',
-      ),
-      212 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configcomment'),
-        'controller' => 'system',
-        'action' => 'configcomment',
-      ),
       213 => 
       array (
         'show' => 1,
@@ -105,29 +84,6 @@ return array (
         'controller' => 'system',
         'action' => 'configupload',
       ),
-      214 =>
-      array (
-        'show' => 0,
-        'name' => lang('menu/configaiseo'),
-        'controller' => 'system',
-        'action' => 'configaiseo',
-      ),
-      2141 =>
-      array (
-        'show' => 0,
-        'name' => lang('menu/configaicover'),
-        'controller' => 'system',
-        'action' => 'configaicover',
-      ),
-      215 =>
-      array (
-        'show' => 1,
-
-        'name' => lang('menu/configaisearch'),
-        'controller' => 'system',
-        'action' => 'configaisearch',
-      ),
-      
       2151 =>
       array (
         'show' => 0,
@@ -170,28 +126,6 @@ return array (
         'controller' => 'meilisearch',
         'action' => 'index',
       ),
-      217 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/configassistant'),
-        'controller' => 'system',
-        'action' => 'configassistant',
-      ),
-      218 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/configthemeai'),
-        'controller' => 'system',
-        'action' => 'configthemeai',
-      ),
-      219 =>
-      array (
-        'show' => 1,
-        'name' => lang('admin/system/configaicontent'),
-        'controller' => 'system',
-        'action' => 'configaicontent',
-      ),
-
       22 => 
       array (
         'show' => 0,
@@ -234,42 +168,6 @@ return array (
         'controller' => 'system',
         'action' => 'configconnect',
       ),
-      28 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configpay'),
-        'controller' => 'system',
-        'action' => 'configpay',
-      ),
-      29 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configweixin'),
-        'controller' => 'system',
-        'action' => 'configweixin',
-      ),
-      291 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/configemail'),
-        'controller' => 'system',
-        'action' => 'configemail',
-      ),
-      292 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/configsms'),
-        'controller' => 'system',
-        'action' => 'configsms',
-      ),
-      293 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/configpush'),
-        'controller' => 'system',
-        'action' => 'configpush',
-      ),
-
       2910 => 
       array (
         'show' => 1,
@@ -298,50 +196,6 @@ return array (
         'controller' => 'timming',
         'action' => 'field',
       ),
-      2920 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/domain'),
-        'controller' => 'domain',
-        'action' => 'index',
-      ),
-      2922 => 
-      array (
-        'show' => 0,
-        'name' => '--站群删除',
-        'controller' => 'domain',
-        'action' => 'del',
-      ),
-      2923 => 
-      array (
-        'show' => 0,
-        'name' => '--站群导出',
-        'controller' => 'domain',
-        'action' => 'export',
-      ),
-      2924 =>
-      array (
-        'show' => 0,
-        'name' => '--站群导入',
-        'controller' => 'domain',
-        'action' => 'import',
-      ),
-      295 =>
-      array (
-        'show' => 1,
-        'name' => lang('admin/apidoc/title'),
-        'controller' => 'api_doc',
-        'action' => 'index',
-      ),
-      2951 =>
-      array (
-        'show' => 0,
-        'name' => lang('admin/apidoc/openapi_menu'),
-        'controller' => 'api_doc',
-        'action' => 'openapi',
-      ),
-    ),
-  ),
   3 =>
   array (
     'name' => lang('menu/base'),
@@ -425,139 +279,6 @@ return array (
         'controller' => 'topic',
         'action' => 'field',
       ),
-      33 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/link'),
-        'controller' => 'link',
-        'action' => 'index',
-      ),
-      3301 => 
-      array (
-        'show' => 0,
-        'name' => '--友链信息维护',
-        'controller' => 'link',
-        'action' => 'info',
-      ),
-      3302 => 
-      array (
-        'show' => 0,
-        'name' => '--友链批量修改',
-        'controller' => 'link',
-        'action' => 'batch',
-      ),
-      3303 => 
-      array (
-        'show' => 0,
-        'name' => '--友链删除',
-        'controller' => 'link',
-        'action' => 'del',
-      ),
-      3304 => 
-      array (
-        'show' => 0,
-        'name' => '--友链状态',
-        'controller' => 'link',
-        'action' => 'field',
-      ),
-      34 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/gbook'),
-        'controller' => 'gbook',
-        'action' => 'data',
-      ),
-      3401 => 
-      array (
-        'show' => 0,
-        'name' => '--留言信息维护',
-        'controller' => 'gbook',
-        'action' => 'info',
-      ),
-      3402 => 
-      array (
-        'show' => 0,
-        'name' => '--留言删除',
-        'controller' => 'gbook',
-        'action' => 'del',
-      ),
-      3404 => 
-      array (
-        'show' => 0,
-        'name' => '--留言状态',
-        'controller' => 'gbook',
-        'action' => 'field',
-      ),
-      35 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/comment'),
-        'controller' => 'comment',
-        'action' => 'data',
-      ),
-      3501 => 
-      array (
-        'show' => 0,
-        'name' => '--评论信息维护',
-        'controller' => 'comment',
-        'action' => 'info',
-      ),
-      3502 => 
-      array (
-        'show' => 0,
-        'name' => '--评论删除',
-        'controller' => 'comment',
-        'action' => 'del',
-      ),
-      3504 => 
-      array (
-        'show' => 0,
-        'name' => '--评论状态',
-        'controller' => 'comment',
-        'action' => 'field',
-      ),
-      36 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/chatroom'),
-        'controller' => 'chatroom',
-        'action' => 'data',
-      ),
-      3610 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('del'),
-        'controller' => 'chatroom',
-        'action' => 'del',
-      ),
-      3611 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('status'),
-        'controller' => 'chatroom',
-        'action' => 'field',
-      ),
-      37 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/danmaku'),
-        'controller' => 'danmaku',
-        'action' => 'data',
-      ),
-      3710 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('del'),
-        'controller' => 'danmaku',
-        'action' => 'del',
-      ),
-      3711 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('status'),
-        'controller' => 'danmaku',
-        'action' => 'field',
-      ),
       39 =>
       array (
         'show' => 1,
@@ -600,34 +321,6 @@ return array (
         'controller' => 'task',
         'action' => 'log_del',
       ),
-      3910 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/sign_milestone'),
-        'controller' => 'sign_milestone',
-        'action' => 'data',
-      ),
-      3911 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('add'),
-        'controller' => 'sign_milestone',
-        'action' => 'info',
-      ),
-      3912 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('del'),
-        'controller' => 'sign_milestone',
-        'action' => 'del',
-      ),
-      3913 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('status'),
-        'controller' => 'sign_milestone',
-        'action' => 'field',
-      ),
       38 =>
       array (
         'show' => 1,
@@ -663,22 +356,6 @@ return array (
         'controller' => 'annex',
         'action' => 'del',
       ),
-      3602 => 
-      array (
-        'show' => 0,
-        'name' => '--同步图片选项',
-        'controller' => 'images',
-        'action' => 'opt',
-      ),
-      3603 => 
-      array (
-        'show' => 0,
-        'name' => '--同步图片方法',
-        'controller' => 'images',
-        'action' => 'sync',
-      ),
-    ),
-  ),
   5 => 
   array (
     'name' => lang('menu/art'),
@@ -999,94 +676,6 @@ return array (
         'action' => 'data',
         'param' => 'repeat=1',
       ),
-      495 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/actor'),
-        'controller' => 'actor',
-        'action' => 'data',
-        'param' => '',
-      ),
-      4951 => 
-      array (
-        'show' => 0,
-        'name' => '--演员信息维护',
-        'controller' => 'actor',
-        'action' => 'info',
-      ),
-      4952 => 
-      array (
-        'show' => 0,
-        'name' => '--演员删除',
-        'controller' => 'actor',
-        'action' => 'del',
-      ),
-      4953 => 
-      array (
-        'show' => 0,
-        'name' => '--演员状态',
-        'controller' => 'actor',
-        'action' => 'field',
-      ),
-      4954 => 
-      array (
-        'show' => 0,
-        'name' => '--添加演员',
-        'controller' => 'actor',
-        'action' => 'info',
-      ),
-      496 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/role'),
-        'controller' => 'role',
-        'action' => 'data',
-        'param' => '',
-      ),
-      4961 => 
-      array (
-        'show' => 0,
-        'name' => '--角色信息维护',
-        'controller' => 'role',
-        'action' => 'info',
-      ),
-      4962 => 
-      array (
-        'show' => 0,
-        'name' => '--角色删除',
-        'controller' => 'role',
-        'action' => 'del',
-      ),
-      4963 => 
-      array (
-        'show' => 0,
-        'name' => '--角色状态',
-        'controller' => 'role',
-        'action' => 'field',
-      ),
-      4964 => 
-      array (
-        'show' => 0,
-        'name' => '--添加角色',
-        'controller' => 'role',
-        'action' => 'info',
-      ),
-      497 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vodplayfail'),
-        'controller' => 'vodplayfail',
-        'action' => 'index',
-      ),
-      4971 => 
-      array (
-        'show' => 0,
-        'name' => '--播放失败统计删除',
-        'controller' => 'vodplayfail',
-        'action' => 'del',
-      ),
-    ),
-  ),
   7 => 
   array (
     'name' => lang('menu/templates'),
@@ -1136,123 +725,11 @@ return array (
         'controller' => 'tpl_config',
         'action' => 'theme',
       ),
-      75 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/theme_design'),
-        'controller' => 'theme_design',
-        'action' => 'design',
-      ),
-      7501 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计入口',
-        'controller' => 'theme_design',
-        'action' => 'index',
-      ),
-      7502 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计加载',
-        'controller' => 'theme_design',
-        'action' => 'load',
-      ),
-      7503 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计保存草稿',
-        'controller' => 'theme_design',
-        'action' => 'save_step',
-      ),
-      7504 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计预览',
-        'controller' => 'theme_design',
-        'action' => 'preview',
-      ),
-      7505 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计发布',
-        'controller' => 'theme_design',
-        'action' => 'publish',
-      ),
-      7506 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计历史',
-        'controller' => 'theme_design',
-        'action' => 'history',
-      ),
-      7507 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计回滚',
-        'controller' => 'theme_design',
-        'action' => 'rollback',
-      ),
-      7508 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计上传',
-        'controller' => 'theme_design',
-        'action' => 'upload',
-      ),
-      7509 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计AI生成',
-        'controller' => 'theme_design',
-        'action' => 'generate',
-      ),
-      7510 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计AI探测',
-        'controller' => 'theme_design',
-        'action' => 'detect',
-      ),
-      7511 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计AI应用',
-        'controller' => 'theme_design',
-        'action' => 'generate_apply',
-      ),
-      7512 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计AI生成图片',
-        'controller' => 'theme_design',
-        'action' => 'gen_image',
-      ),
-      7513 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计按版式新建',
-        'controller' => 'theme_design',
-        'action' => 'create_from_preset',
-      ),
-      7514 =>
-      array (
-        'show' => 0,
-        'name' => '--主题设计启用前台模板',
-        'controller' => 'theme_design',
-        'action' => 'activate_site_theme',
-      ),
       76 =>
       array (
         'show' => 1,
         'name' => lang('menu/template_market'),
         'controller' => 'template_market',
-        'action' => 'index',
-      ),
-      77 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/theme_gen'),
-        'controller' => 'theme_gen',
         'action' => 'index',
       ),
       7601 =>
@@ -1453,27 +930,6 @@ return array (
         'controller' => 'collect',
         'action' => 'healthlog',
       ),
-      9305 => 
-      array (
-        'show' => 1,
-        'name' => lang('admin/content_check/log_title'),
-        'controller' => 'resource_check',
-        'action' => 'index',
-      ),
-      9306 => 
-      array (
-        'show' => 0,
-        'name' => '--资源检测恢复启用',
-        'controller' => 'resource_check',
-        'action' => 'enable',
-      ),
-      9307 => 
-      array (
-        'show' => 0,
-        'name' => '--资源检测手动停用',
-        'controller' => 'resource_check',
-        'action' => 'disable',
-      ),
       94 => 
       array (
         'show' => 1,
@@ -1537,64 +993,6 @@ return array (
         'controller' => 'cj',
         'action' => 'import',
       ),
-      95 => 
-      array (
-        'show' => 1,
-        'name' => lang('admin/resourcehub/title'),
-        'controller' => 'resource_hub',
-        'action' => 'index',
-      ),
-      9501 => 
-      array (
-        'show' => 0,
-        'name' => lang('admin/resourcehub/multi_collect_menu'),
-        'controller' => 'resource_hub',
-        'action' => 'multi_collect',
-      ),
-      9502 => 
-      array (
-        'show' => 0,
-        'name' => lang('admin/resourcehub/poster_menu'),
-        'controller' => 'resource_hub',
-        'action' => 'poster',
-      ),
-      96 => 
-      array (
-        'show' => 0,
-        'name' => lang('admin/batchplayer/title'),
-        'controller' => 'batch_player',
-        'action' => 'index',
-      ),
-      9601 => 
-      array (
-        'show' => 0,
-        'name' => lang('admin/batchplayer/batch_status_menu'),
-        'controller' => 'batch_player',
-        'action' => 'batchStatus',
-      ),
-      9602 => 
-      array (
-        'show' => 0,
-        'name' => lang('admin/batchplayer/batch_del_menu'),
-        'controller' => 'batch_player',
-        'action' => 'batchDel',
-      ),
-      97 => 
-      array (
-        'show' => 0,
-        'name' => lang('admin/datareplace/title'),
-        'controller' => 'data_replace',
-        'action' => 'index',
-      ),
-      9701 => 
-      array (
-        'show' => 0,
-        'name' => lang('admin/datareplace/do_replace_menu'),
-        'controller' => 'data_replace',
-        'action' => 'doReplace',
-      ),
-    ),
-  ),
   10 => 
   array (
     'name' => lang('menu/db'),
