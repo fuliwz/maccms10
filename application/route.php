@@ -84,14 +84,6 @@ return array (
     array (
     ),
   ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
   'topic-<page?>' => 
   array (
     0 => 'topic/index',
@@ -122,34 +114,12 @@ return array (
     array (
     ),
   ),
-    2 => 
+  'roleshow/<by?>-<letter?>-<level?>-<order?>-<page?>-<rid?>' => 
+  array (
+    0 => 'role/show',
+    1 => 
     array (
     ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
     2 => 
     array (
     ),
@@ -344,56 +314,12 @@ return array (
     array(
     ),
   ),
-        2 =>
-            array (
-            ),
-    ),
-            2 =>
-                array (
-                ),
-        ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
   'label-<file>' => 
   array (
     0 => 'label/index',
     1 => 
     array (
     ),
-    2 => 
-    array (
-    ),
-  ),
-    2 => 
-    array (
-    ),
-  ),
     2 => 
     array (
     ),
