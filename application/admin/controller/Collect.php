@@ -443,12 +443,4 @@ class Collect extends Base
         model('Collect')->art_data($param,$res );
     }
 
-    
-
-        
-
-        
-
-        
-
-    
+}
