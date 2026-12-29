@@ -196,6 +196,8 @@ return array (
         'controller' => 'timming',
         'action' => 'field',
       ),
+    ),
+  ),
   3 =>
   array (
     'name' => lang('menu/base'),
@@ -356,6 +358,8 @@ return array (
         'controller' => 'annex',
         'action' => 'del',
       ),
+    ),
+  ),
   5 => 
   array (
     'name' => lang('menu/art'),
@@ -676,6 +680,8 @@ return array (
         'action' => 'data',
         'param' => 'repeat=1',
       ),
+    ),
+  ),
   7 => 
   array (
     'name' => lang('menu/templates'),
@@ -725,6 +731,14 @@ return array (
         'controller' => 'tpl_config',
         'action' => 'theme',
       ),
+    ),
+  ),
+  8 =>
+  array (
+    'name' => lang('menu/make'),
+    'icon' => 'xe63e',
+    'sub' => 
+    array (
       81 => 
       array (
         'show' => 1,
@@ -957,6 +971,8 @@ return array (
         'controller' => 'cj',
         'action' => 'import',
       ),
+    ),
+  ),
   10 => 
   array (
     'name' => lang('menu/db'),
