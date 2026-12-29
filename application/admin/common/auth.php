@@ -1395,23 +1395,14 @@ return array (
       array (
         'show' => 1,
         'name' => lang('admin/resourcehub/title'),
-        'controller' => 'resource_hub',
-        'action' => 'index',
-      ),
       9501 => 
       array (
         'show' => 0,
         'name' => lang('admin/resourcehub/multi_collect_menu'),
-        'controller' => 'resource_hub',
-        'action' => 'multi_collect',
-      ),
       9502 => 
       array (
         'show' => 0,
         'name' => lang('admin/resourcehub/poster_menu'),
-        'controller' => 'resource_hub',
-        'action' => 'poster',
-      ),
       96 => 
       array (
         'show' => 0,
