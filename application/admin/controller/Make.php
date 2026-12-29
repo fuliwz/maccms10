@@ -13,7 +13,7 @@ class Make extends Base
         $this->_param = input();
         $GLOBALS['ismake'] = '1';
 
-        if($this->_param['ac2']=='wap'){
+        if(($this->_param['ac2'] ?? '')=='wap'){
             $TMP_TEMPLATEDIR = $GLOBALS['config']['site']['mob_template_dir'];
             $TMP_HTMLDIR = $GLOBALS['config']['site']['mob_html_dir'];
             $TMP_ADSDIR = $GLOBALS['config']['site']['mob_ads_dir'];
@@ -170,46 +170,23 @@ class Make extends Base
 
     }
 
-    public function make($pp=[])
+    public function make($pp = [])
     {
-        mac_echo('<style type="text/css">body{font-size:12px;color: #333333;line-height:21px;}span{font-weight:bold;color:#FF0000}</style>');
-
-        if(!empty($pp)){
+        mac_echo('<style type="text/css">body{font-size:12px;color:#333;line-height:21px;}</style>');
+        if (!empty($pp)) {
             $this->_param = $pp;
         }
-
-        if($this->_param['ac'] == 'index'){
-            $this->index();
-        }
-        elseif($this->_param['ac'] == 'map'){
-            $this->map();
-        }
-        elseif($this->_param['ac'] == 'rss'){
-            $this->rss();
-        }
-        elseif($this->_param['ac'] == 'type'){
-            $this->type();
-        }
-        elseif($this->_param['ac'] == 'topic_index'){
-            $this->topic_index();
-        }
-        elseif($this->_param['ac'] == 'topic_info'){
-            $this->topic_info();
-        }
-        elseif($this->_param['ac'] == 'rss'){
-            $this->rss();
-        }
-        elseif($this->_param['ac'] == 'info'){
-            $this->info();
-        }
-        elseif($this->_param['ac'] == 'label'){
-            $this->label();
-        }
-        elseelseif($this->_param['ac'] == 'plot_index'){
-            $this->plot_index();
-        }
-        elseif($this->_param['ac'] == 'plot_info'){
-            $this->plot_info();
+        $action = (string)($this->_param['ac'] ?? '');
+        switch ($action) {
+            case 'index': $this->index(); break;
+            case 'map': $this->map(); break;
+            case 'rss': $this->rss(); break;
+            case 'type': $this->type(); break;
+            case 'topic_index': $this->topic_index(); break;
+            case 'topic_info': $this->topic_info(); break;
+            case 'info': $this->info(); break;
+            case 'label': $this->label(); break;
+            default: return $this->error(lang('param_err'));
         }
     }
 
@@ -220,7 +197,7 @@ class Make extends Base
         $GLOBALS['aid'] = mac_get_aid('index');
 
         $link = 'index.html';
-        if($this->_param['ac2']=='wap'){
+        if(($this->_param['ac2'] ?? '')=='wap'){
             $link = 'wap_index.html';
         }
         $this->label_maccms();
@@ -251,7 +228,7 @@ class Make extends Base
     {
         mac_echo('<style type="text/css">body{font-size:12px;color: #333333;line-height:21px;}span{font-weight:bold;color:#FF0000}</style>');
 
-        if(!in_array($this->_param['ac2'], ['index','baidu','google','so','sogou','bing','sm'])){
+        if(!in_array(($this->_param['ac2'] ?? ''), ['index','baidu','google','so','sogou','bing','sm'])){
             return $this->error(lang('param_err'));
         }
         if(empty(intval($this->_param['ps']))){
@@ -267,21 +244,21 @@ class Make extends Base
                 $_REQUEST['page'] = $i;
             }
 
-            $link = 'rss/'.$this->_param['ac2'];
+            $link = 'rss/'.($this->_param['ac2'] ?? '');
             if($par['page']>1){
                 $link .= $GLOBALS['config']['path']['page_sp'] . $par['page'];
             }
             $link .='.xml';
-            $this->buildHtml($link,'./','rss/'.$this->_param['ac2']);
+            $this->buildHtml($link,'./','rss/'.($this->_param['ac2'] ?? ''));
             $config = config('domain');
             foreach ($config as $key => $val){
                 if ($val['map_dir'] != ''){
-                    $map_link = "rss/".$val['map_dir'].'/'.$this->_param['ac2'];
+                    $map_link = "rss/".$val['map_dir'].'/'.($this->_param['ac2'] ?? '');
                     if($par['page']>1){
                         $map_link .= $GLOBALS['config']['path']['page_sp'] . $par['page'];
                     }
                     $map_link .='.xml';
-                    $this->buildHtml($map_link,'./','rss/'.$this->_param['ac2']);
+                    $this->buildHtml($map_link,'./','rss/'.($this->_param['ac2'] ?? ''));
                 }
             }
             $this->echoLink($link,'/'.$link);
@@ -296,7 +273,7 @@ class Make extends Base
     {
         if($this->_param['tab'] =='art'){
             $ids = $this->_param['arttype'];
-            if(empty($ids) && $this->_param['ac2']=='day'){
+            if(empty($ids) && ($this->_param['ac2'] ?? '')=='day'){
                 $res = model('Art')->updateToday('type');
                 $ids = $res['data'];
             }
@@ -305,7 +282,7 @@ class Make extends Base
         }
         else{
             $ids = $this->_param['vodtype'];
-            if(empty($ids) && $this->_param['ac2']=='day'){
+            if(empty($ids) && ($this->_param['ac2'] ?? '')=='day'){
                 $res = model('Vod')->updateToday('type');
                 $ids = $res['data'];
             }
@@ -647,7 +624,7 @@ class Make extends Base
         }
 
         $where = [];
-        if(empty($ids) && empty($type_ids) && empty($this->_param['ac2'])){
+        if(empty($ids) && empty($type_ids) && empty(($this->_param['ac2'] ?? ''))){
             return $this->error(lang('param_err'));
         }
         $type_name ='';
@@ -693,7 +670,7 @@ class Make extends Base
         }
 
 
-        if($this->_param['ac2'] =='day'){
+        if(($this->_param['ac2'] ?? '') =='day'){
             $type_name .=lang('today_data');
             $where[$this->_param['tab'].'_time'] = ['gt', strtotime(date('Y-m-d'))];
 
@@ -707,7 +684,7 @@ class Make extends Base
                 //exit;
             }
         }
-        elseif($this->_param['ac2'] =='nomake'){
+        elseif(($this->_param['ac2'] ?? '') =='nomake'){
             $type_name =lang('no_make_data');
             $start=1;
             $data_count=0;
@@ -746,7 +723,7 @@ class Make extends Base
 
             $this->echoLink('【'.$type_name.'】'.lang('admin/make/info_make_complete_later'));
 
-            if($this->_param['ac2'] =='nomake' ){
+            if(($this->_param['ac2'] ?? '') =='nomake' ){
                 if(ENTRANCE=='admin'){
                     mac_jump( url('make/opt') ,3);
                 }
@@ -947,7 +924,7 @@ class Make extends Base
             $this->echoLink('【'.$type_name.'】'.lang('admin/make/info_make_complete_later'));
 
 
-            if($this->_param['ac2'] !=''){
+            if(($this->_param['ac2'] ?? '') !=''){
                 //mac_jump( url('make/opt') ,3);
                 //die;
             }
