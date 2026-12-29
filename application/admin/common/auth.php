@@ -725,42 +725,6 @@ return array (
         'controller' => 'tpl_config',
         'action' => 'theme',
       ),
-      76 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/template_market'),
-        'controller' => 'template_market',
-        'action' => 'index',
-      ),
-      7601 =>
-      array (
-        'show' => 0,
-        'name' => lang('admin/template_market/refresh_menu'),
-        'controller' => 'template_market',
-        'action' => 'refresh',
-      ),
-      7602 =>
-      array (
-        'show' => 0,
-        'name' => lang('admin/template_market/install_menu'),
-        'controller' => 'template_market',
-        'action' => 'install',
-      ),
-      7603 =>
-      array (
-        'show' => 0,
-        'name' => lang('admin/template_market/activate_menu'),
-        'controller' => 'template_market',
-        'action' => 'activate',
-      ),
-    ),
-  ),
-  8 =>
-  array (
-    'name' => lang('menu/make'),
-    'icon' => 'xe63e',
-    'sub' => 
-    array (
       81 => 
       array (
         'show' => 1,
