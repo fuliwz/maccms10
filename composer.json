@@ -1,6 +1,6 @@
 {
-    "name": "magicblack/maccms10",
-    "description": "苹果CMS v10 (ThinkPHP 5)",
+    "name": "fuliwz/maccms10-lite",
+    "description": "苹果 CMS V10 精简版（文章 / 视频）",
     "type": "project",
     "license": "Apache-2.0",
     "config": {
@@ -12,7 +12,7 @@
         }
     },
     "require": {
-        "php": ">=7.0",
+        "php": ">=8.0",
         "ext-ctype": "*",
         "ext-mbstring": "*",
         "twig/twig": "2.12.5"

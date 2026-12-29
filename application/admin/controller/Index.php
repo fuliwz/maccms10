@@ -190,7 +190,7 @@ class Index extends Base
             $this->error(lang('admin/index/clear_err'));
         }
         // 搜索缓存结果清理
-        model('VodSearch')->clearOldResult(true);
+        // Search cache is managed by the content search subsystem when enabled.
         return $this->success(lang('admin/index/clear_ok'));
     }
 

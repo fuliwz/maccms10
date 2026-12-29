@@ -11,7 +11,6 @@ return array (
     'year' => '[\\s\\S]*?',
     'lang' => '[\\s\\S]*?',
     'letter' => '[\\s\\S]*?',
-    'actor' => '[\\s\\S]*?',
     'director' => '[\\s\\S]*?',
     'tag' => '[\\s\\S]*?',
     'class' => '[\\s\\S]*?',
@@ -21,10 +20,7 @@ return array (
     'name' => '[\\s\\S]*?',
     'url' => '[\\s\\S]*?',
     'type' => '[\\s\\S]*?',
-    'sex' => '[\\s\\S]*?',
     'version' => '[\\s\\S]*?',
-    'blood' => '[\\s\\S]*?',
-    'starsign' => '[\\s\\S]*?',
     'page' => '\\d+',
     'ajax' => '\\d+',
     'tid' => '\\d+',
@@ -88,22 +84,10 @@ return array (
     array (
     ),
   ),
-  'gbook-<page?>' => 
-  array (
-    0 => 'gbook/index',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'gbook$' => 
-  array (
-    0 => 'gbook/index',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
@@ -138,82 +122,34 @@ return array (
     array (
     ),
   ),
-  'actor-<page?>' => 
-  array (
-    0 => 'actor/index',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'actor$' => 
-  array (
-    0 => 'actor/index',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'actordetail-<id>' => 
-  array (
-    0 => 'actor/detail',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'actorshow/<area?>-<blood?>-<by?>-<letter?>-<level?>-<order?>-<page?>-<sex?>-<starsign?>' => 
-  array (
-    0 => 'actor/show',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'role-<page?>' => 
-  array (
-    0 => 'role/index',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'role$' => 
-  array (
-    0 => 'role/index',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'roledetail-<id>' => 
-  array (
-    0 => 'role/detail',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'roleshow/<by?>-<letter?>-<level?>-<order?>-<page?>-<rid?>' => 
-  array (
-    0 => 'role/show',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
@@ -408,92 +344,38 @@ return array (
     array(
     ),
   ),
-    'manga-<page?>' =>
-    array (
-        0 => 'manga/index',
-        1 =>
-            array (
-            ),
         2 =>
             array (
             ),
     ),
-    'manga$' =>
-        array (
-            0 => 'manga/index',
-            1 =>
-                array (
-                ),
             2 =>
                 array (
                 ),
         ),
-  'mangatype/<id>-<page?>' => 
-  array (
-    0 => 'manga/type',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'mangatype/<id>' => 
-  array (
-    0 => 'manga/type',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'mangadetail-<id>' => 
-  array (
-    0 => 'manga/detail',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'mangaplay/<id>-<sid>-<nid>' => 
-  array (
-    0 => 'manga/play',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'mangadown/<id>-<sid>-<nid>' => 
-  array (
-    0 => 'manga/down',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'mangashow/<id>-<area?>-<by?>-<class?>-<lang?>-<letter?>-<level?>-<order?>-<page?>-<state?>-<tag?>-<year?>' => 
-  array (
-    0 => 'manga/show',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'mangasearch/<wd?>-<actor?>-<area?>-<by?>-<class?>-<director?>-<lang?>-<letter?>-<level?>-<order?>-<page?>-<state?>-<tag?>-<year?>' => 
-  array (
-    0 => 'manga/search',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
@@ -508,22 +390,10 @@ return array (
     array (
     ),
   ),
-  'liveshow' => 
-  array (
-    0 => 'live/show',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
   ),
-  'liveplay/<id>' => 
-  array (
-    0 => 'live/play',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
