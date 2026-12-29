@@ -464,100 +464,58 @@ return array (
       array (
         'show' => 1,
         'name' => lang('menu/gbook'),
-        'controller' => 'gbook',
-        'action' => 'data',
-      ),
       3401 => 
       array (
         'show' => 0,
         'name' => '--留言信息维护',
-        'controller' => 'gbook',
-        'action' => 'info',
-      ),
       3402 => 
       array (
         'show' => 0,
         'name' => '--留言删除',
-        'controller' => 'gbook',
-        'action' => 'del',
-      ),
       3404 => 
       array (
         'show' => 0,
         'name' => '--留言状态',
-        'controller' => 'gbook',
-        'action' => 'field',
-      ),
       35 => 
       array (
         'show' => 1,
         'name' => lang('menu/comment'),
-        'controller' => 'comment',
-        'action' => 'data',
-      ),
       3501 => 
       array (
         'show' => 0,
         'name' => '--评论信息维护',
-        'controller' => 'comment',
-        'action' => 'info',
-      ),
       3502 => 
       array (
         'show' => 0,
         'name' => '--评论删除',
-        'controller' => 'comment',
-        'action' => 'del',
-      ),
       3504 => 
       array (
         'show' => 0,
         'name' => '--评论状态',
-        'controller' => 'comment',
-        'action' => 'field',
-      ),
       36 =>
       array (
         'show' => 1,
         'name' => lang('menu/chatroom'),
-        'controller' => 'chatroom',
-        'action' => 'data',
-      ),
       3610 =>
       array (
         'show' => 0,
         'name' => '--'.lang('del'),
-        'controller' => 'chatroom',
-        'action' => 'del',
-      ),
       3611 =>
       array (
         'show' => 0,
         'name' => '--'.lang('status'),
-        'controller' => 'chatroom',
-        'action' => 'field',
-      ),
       37 =>
       array (
         'show' => 1,
         'name' => lang('menu/danmaku'),
-        'controller' => 'danmaku',
-        'action' => 'data',
-      ),
       3710 =>
       array (
         'show' => 0,
         'name' => '--'.lang('del'),
-        'controller' => 'danmaku',
-        'action' => 'del',
-      ),
       3711 =>
       array (
         'show' => 0,
         'name' => '--'.lang('status'),
-        'controller' => 'danmaku',
-        'action' => 'field',
-      ),
       39 =>
       array (
         'show' => 1,
@@ -604,30 +562,18 @@ return array (
       array (
         'show' => 1,
         'name' => lang('menu/sign_milestone'),
-        'controller' => 'sign_milestone',
-        'action' => 'data',
-      ),
       3911 =>
       array (
         'show' => 0,
         'name' => '--'.lang('add'),
-        'controller' => 'sign_milestone',
-        'action' => 'info',
-      ),
       3912 =>
       array (
         'show' => 0,
         'name' => '--'.lang('del'),
-        'controller' => 'sign_milestone',
-        'action' => 'del',
-      ),
       3913 =>
       array (
         'show' => 0,
         'name' => '--'.lang('status'),
-        'controller' => 'sign_milestone',
-        'action' => 'field',
-      ),
       38 =>
       array (
         'show' => 1,
@@ -667,16 +613,10 @@ return array (
       array (
         'show' => 0,
         'name' => '--同步图片选项',
-        'controller' => 'images',
-        'action' => 'opt',
-      ),
       3603 => 
       array (
         'show' => 0,
         'name' => '--同步图片方法',
-        'controller' => 'images',
-        'action' => 'sync',
-      ),
     ),
   ),
   5 => 
@@ -1003,88 +943,50 @@ return array (
       array (
         'show' => 1,
         'name' => lang('menu/actor'),
-        'controller' => 'actor',
-        'action' => 'data',
-        'param' => '',
-      ),
       4951 => 
       array (
         'show' => 0,
         'name' => '--演员信息维护',
-        'controller' => 'actor',
-        'action' => 'info',
-      ),
       4952 => 
       array (
         'show' => 0,
         'name' => '--演员删除',
-        'controller' => 'actor',
-        'action' => 'del',
-      ),
       4953 => 
       array (
         'show' => 0,
         'name' => '--演员状态',
-        'controller' => 'actor',
-        'action' => 'field',
-      ),
       4954 => 
       array (
         'show' => 0,
         'name' => '--添加演员',
-        'controller' => 'actor',
-        'action' => 'info',
-      ),
       496 => 
       array (
         'show' => 1,
         'name' => lang('menu/role'),
-        'controller' => 'role',
-        'action' => 'data',
-        'param' => '',
-      ),
       4961 => 
       array (
         'show' => 0,
         'name' => '--角色信息维护',
-        'controller' => 'role',
-        'action' => 'info',
-      ),
       4962 => 
       array (
         'show' => 0,
         'name' => '--角色删除',
-        'controller' => 'role',
-        'action' => 'del',
-      ),
       4963 => 
       array (
         'show' => 0,
         'name' => '--角色状态',
-        'controller' => 'role',
-        'action' => 'field',
-      ),
       4964 => 
       array (
         'show' => 0,
         'name' => '--添加角色',
-        'controller' => 'role',
-        'action' => 'info',
-      ),
       497 => 
       array (
         'show' => 1,
         'name' => lang('menu/vodplayfail'),
-        'controller' => 'vodplayfail',
-        'action' => 'index',
-      ),
       4971 => 
       array (
         'show' => 0,
         'name' => '--播放失败统计删除',
-        'controller' => 'vodplayfail',
-        'action' => 'del',
-      ),
     ),
   ),
   7 => 
@@ -1140,107 +1042,62 @@ return array (
       array (
         'show' => 1,
         'name' => lang('menu/theme_design'),
-        'controller' => 'theme_design',
-        'action' => 'design',
-      ),
       7501 =>
       array (
         'show' => 0,
         'name' => '--主题设计入口',
-        'controller' => 'theme_design',
-        'action' => 'index',
-      ),
       7502 =>
       array (
         'show' => 0,
         'name' => '--主题设计加载',
-        'controller' => 'theme_design',
-        'action' => 'load',
-      ),
       7503 =>
       array (
         'show' => 0,
         'name' => '--主题设计保存草稿',
-        'controller' => 'theme_design',
-        'action' => 'save_step',
-      ),
       7504 =>
       array (
         'show' => 0,
         'name' => '--主题设计预览',
-        'controller' => 'theme_design',
-        'action' => 'preview',
-      ),
       7505 =>
       array (
         'show' => 0,
         'name' => '--主题设计发布',
-        'controller' => 'theme_design',
-        'action' => 'publish',
-      ),
       7506 =>
       array (
         'show' => 0,
         'name' => '--主题设计历史',
-        'controller' => 'theme_design',
-        'action' => 'history',
-      ),
       7507 =>
       array (
         'show' => 0,
         'name' => '--主题设计回滚',
-        'controller' => 'theme_design',
-        'action' => 'rollback',
-      ),
       7508 =>
       array (
         'show' => 0,
         'name' => '--主题设计上传',
-        'controller' => 'theme_design',
-        'action' => 'upload',
-      ),
       7509 =>
       array (
         'show' => 0,
         'name' => '--主题设计AI生成',
-        'controller' => 'theme_design',
-        'action' => 'generate',
-      ),
       7510 =>
       array (
         'show' => 0,
         'name' => '--主题设计AI探测',
-        'controller' => 'theme_design',
-        'action' => 'detect',
-      ),
       7511 =>
       array (
         'show' => 0,
         'name' => '--主题设计AI应用',
-        'controller' => 'theme_design',
-        'action' => 'generate_apply',
-      ),
       7512 =>
       array (
         'show' => 0,
         'name' => '--主题设计AI生成图片',
-        'controller' => 'theme_design',
-        'action' => 'gen_image',
-      ),
       7513 =>
       array (
         'show' => 0,
         'name' => '--主题设计按版式新建',
-        'controller' => 'theme_design',
-        'action' => 'create_from_preset',
-      ),
       7514 =>
       array (
         'show' => 0,
         'name' => '--主题设计启用前台模板',
-        'controller' => 'theme_design',
-        'action' => 'activate_site_theme',
-      ),
       76 =>
       array (
         'show' => 1,
@@ -1252,9 +1109,6 @@ return array (
       array (
         'show' => 1,
         'name' => lang('menu/theme_gen'),
-        'controller' => 'theme_gen',
-        'action' => 'index',
-      ),
       7601 =>
       array (
         'show' => 0,
@@ -1674,3 +1528,4 @@ return array (
     ),
   ),
 );
+
