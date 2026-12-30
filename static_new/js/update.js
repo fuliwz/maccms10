@@ -1,4 +1,4 @@
-/* global window, document, $, ADMIN_PATH */
+/* global window, document, $ */
 (function (window, document, $) {
   'use strict';
   function getQueryParam(search, name) {
@@ -30,10 +30,10 @@
       }
     });
   }
-  function updateTable(latest, current, content, packageName) {
+  function updateTable(latest, current, content) {
     var available = compareVersions(latest, current) > 0;
     var body = available
-      ? '<a class="j-iframe" title="点击进入升级" data-href="' + escapeHtml(ADMIN_PATH + '/admin/update/step1.html?file=' + encodeURIComponent(packageName)) + '"><strong>【点击进入在线升级】</strong></a>' +
+      ? '<strong>本精简版未包含在线升级执行模块，请使用经过校验的离线升级包。</strong>' +
         '<p><a target="_blank" rel="noopener noreferrer" href="https://github.com/magicblack/maccms_down/raw/master/maccms10_update.zip">【下载离线升级包线路1】</a></p>' +
         '<p><a target="_blank" rel="noopener noreferrer" href="https://cdn.jsdelivr.net/gh/magicblack/maccms_down@master/maccms10_update.zip">【下载离线升级包线路2】</a></p><div>' + content + '</div>'
       : '<strong>当前是最新版本！</strong>';
@@ -63,7 +63,7 @@
   var currentVersion = getQueryParam(params, 'v') || '';
   var thinkVersion = getQueryParam(params, 'tp') || '';
   if ($ && typeof $.fn !== 'undefined') {
-    var html = updateTable(latestVersion, currentVersion, updateContent, 'maccms10_update') + frameworkNotice(thinkVersion);
+    var html = updateTable(latestVersion, currentVersion, updateContent) + frameworkNotice(thinkVersion);
     var target = $('table:last');
     if (!target.length) target = $('body');
     target.after(html);
