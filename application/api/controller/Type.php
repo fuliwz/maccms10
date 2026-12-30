@@ -41,6 +41,7 @@ class Type extends Base
         $where = [];
         // 查询第一级
         $where['type_pid'] = 0;
+        $where['type_mid'] = 2;
 
         if (isset($param['type_id'])) {
             $where['type_id'] = (int)$param['type_id'];
@@ -55,9 +56,9 @@ class Type extends Base
             $field = '*';
             $list = model('Type')->getListByCond(0, PHP_INT_MAX, $where, $order, $field, []);
             foreach ($list as $index => $item) {
-                $child_total = Db::table('mac_type')->where(['type_pid' => $item['type_id']])->count();
+                $child_total = Db::table('mac_type')->where(['type_pid' => $item['type_id'], 'type_mid' => 2])->count();
                 if ($child_total > 0) {
-                    $child = Db::table('mac_type')->where(['type_pid' => $item['type_id']])->select();
+                    $child = Db::table('mac_type')->where(['type_pid' => $item['type_id'], 'type_mid' => 2])->select();
                     $list[$index]['child'] = $child;
                 }
             }
@@ -80,7 +81,7 @@ class Type extends Base
      */
     public function get_all_list()
     {
-        $list = Db::table('mac_type')->where(['type_pid'=> 0])->column('type_id,type_name,type_en');
+        $list = Db::table('mac_type')->where(['type_pid' => 0, 'type_mid' => 2])->column('type_id,type_name,type_en');
         // 返回
         return json([
             'code' => 1,
@@ -111,7 +112,11 @@ class Type extends Base
         $param = $request->param();
         $ids = isset($param['ids']) ? trim($param['ids']) : '';
         $num = isset($param['num']) ? (int)$param['num'] : 0;
-        $mid = isset($param['mid']) ? (int)$param['mid'] : 0;
+        $requestedMid = isset($param['mid']) ? (int)$param['mid'] : 2;
+        if ($requestedMid > 0 && $requestedMid !== 2) {
+            return json(['code' => 1001, 'msg' => '仅支持文章分类']);
+        }
+        $mid = 2;
         $parent = isset($param['parent']) ? (int)$param['parent'] : 0;
         $linkFlag = isset($param['link_flag']) ? trim((string) $param['link_flag']) : 'type';
         if (!in_array($linkFlag, ['type', 'show'], true)) {
@@ -126,9 +131,7 @@ class Type extends Base
         if ($parent) {
             $where['type_pid'] = 0;
         }
-        if ($mid > 0) {
-            $where['type_mid'] = $mid;
-        }
+        $where['type_mid'] = 2;
 
         $query = Db::table('mac_type')->where($where)->order('type_sort asc');
         if ($num > 0) {
@@ -197,7 +200,7 @@ class Type extends Base
         $num = isset($param['num']) ? (int)$param['num'] : 0;
 
         // 获取父分类
-        $parent = Db::table('mac_type')->where(['type_id' => $typeId])->find();
+        $parent = Db::table('mac_type')->where(['type_id' => $typeId, 'type_mid' => 2])->find();
         if (empty($parent)) {
             return json(['code' => 1002, 'msg' => '分类不存在']);
         }
@@ -210,7 +213,7 @@ class Type extends Base
 
         // 获取子分类
         $childQuery = Db::table('mac_type')
-            ->where(['type_pid' => $typeId])
+            ->where(['type_pid' => $typeId, 'type_mid' => 2])
             ->order('type_sort asc');
         if ($num > 0) {
             $childQuery = $childQuery->limit($num);

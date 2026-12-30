@@ -35,6 +35,7 @@ $checks = [
     'application/admin/view_new/system/configcollect.html' => ['collect[vod]', 'collect[actor]', 'collect[manga]', 'collect[website]'],
     'application/admin/controller/Index.php' => ["model('Vod')", "model('Actor')", "model('Manga')", "model('Website')"],
     'application/admin/controller/Type.php' => ["model('Vod')", "model('Actor')", "model('Manga')", "model('Website')"],
+    'application/api/controller/Type.php' => ["'type_mid' => 1", "'type_mid' => 8", "'type_mid' => 11", "'type_mid' => 12"],
     'application/admin/view_new/type/info.html' => ['name="type_mid" value="1"', 'class="layui-form-item vod-list"', 'type_mid eq \'1\''],
     'application/admin/view_new/index/welcome.html' => ['vod_count', 'today_vod_count'],
     'application/index/controller/Index.php' => ['publish_group', 'PublishPage'],
