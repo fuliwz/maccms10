@@ -55,4 +55,11 @@ foreach ($checks as $relative => $needles) {
         }
     }
 }
+$allPath = $root . '/application/common/controller/All.php';
+$allContent = is_file($allPath) ? file_get_contents($allPath) : '';
+if (strpos($allContent, 'SeoAiResult') !== false || strpos($allContent, 'mergeDetailSeoIntoMaccms') !== false) {
+    fwrite(STDERR, "[no_ai_modules] shared controller still references removed SEO AI model\n");
+    exit(1);
+}
+
 echo "[no_ai_modules] passed\n";
