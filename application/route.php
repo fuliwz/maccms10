@@ -114,10 +114,6 @@ return array (
     array (
     ),
   ),
-    2 => 
-    array (
-    ),
-  ),
   'vodtype/<id>-<page?>' => 
   array (
     0 => 'vod/type',
