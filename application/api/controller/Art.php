@@ -255,7 +255,7 @@ class Art extends Base
         }
 
         $popParam = ['id' => $artId, 'page' => $page];
-        $popedom  = $this->check_user_popedom($info['type_id'], 3, $popParam, 'art_read', $info);
+        $popedom = ['code' => 1, 'msg' => 'ok', 'points' => 0];
 
         $pageList  = $info['art_page_list'] ?? [];
         $pageTotal = count($pageList);
