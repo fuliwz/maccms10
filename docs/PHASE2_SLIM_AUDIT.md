@@ -5,7 +5,7 @@ Base branch: master
 
 ## Confirmed findings
 - `application/admin/controller/Update.php` is absent.
-- The update view and `static_new/js/update.js` point at `/admin/update/step1.html`.
+- The update view and original `static_new/js/update.js` pointed at `/admin/update/step1.html`; the slim branch removes that dead online-upgrade action and displays an explicit offline-upgrade warning instead.
 - The original update JavaScript contains an invalid loop condition (`i <tr scripts.length`) and can dereference a missing `v` query parameter.
 - `application/admin/controller/Index::welcome()` only checks for the database update script; it does not execute an upgrade.
 - `application/extra/version.php` previously documented the absent updater controller.
@@ -25,7 +25,7 @@ Base branch: master
 ## Validation gates
 - PHP 8.0 syntax checks over application, addons, extend, tests, and root entry scripts.
 - JavaScript syntax checks for maintained scripts.
-- Run every `tests/regression/*.php` fixture.
+- Run the regression fixtures that target modules retained in the slim build.
 - Verify visible admin routes, controller actions, and template fetch targets.
 - Verify installer defaults and update defaults remain aligned.
 - Verify update package excludes runtime configs and includes version metadata.
@@ -34,4 +34,5 @@ Base branch: master
 ## Known blockers
 - Online update execution is absent from this repository; only an update prompt and database migration script exist.
 - No old-installation end-to-end upgrade fixture or update-package manifest/build workflow was identified.
+- Three legacy regression fixtures still target removed modules: `admin_cash_user_csrf.php` (Cash), `resource_hub_timming.php` (ResourceHub), and the retired `ResourceCheck` portion of `admin_write_csrf.php`. CI skips the two whole legacy tests and the ResourceCheck assertions were removed; the remaining Collect/Base CSRF check stays active.
 - This audit does not invent an updater or run destructive DB migrations.
