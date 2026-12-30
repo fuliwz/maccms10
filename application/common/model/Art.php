@@ -364,7 +364,7 @@ class Art extends Base {
             $where['art_class'] = ['like',mac_like_arr($class),'OR'];
         }
         // 前台文章分类不再按会员组屏蔽。
-        $use_rnd_order =        $use_rnd_order = ($by == 'rnd');
+        $use_rnd_order = ($by == 'rnd');
         if (!$use_rnd_order) {
             if (!in_array($by, ['id', 'time', 'time_add', 'score', 'hits', 'hits_day', 'hits_week', 'hits_month', 'up', 'down', 'level', 'rnd'])) {
                 $by = 'time';

@@ -52,8 +52,6 @@ foreach ($checks as $relative => $needles) {
         }
     }
 }
-echo "[no_legacy_modules] passed\n";
-
 $artModel = file_get_contents($root . '/application/common/model/Art.php');
 if (strpos($artModel, "model('Group')") !== false || strpos($artModel, 'popedom_filter') !== false || strpos($artModel, 'mac_get_vip_exclusive_type_ids') !== false) {
     fwrite(STDERR, "[no_legacy_modules] Art model still depends on member groups or VIP gating\n");
@@ -70,3 +68,5 @@ if (strpos($userBlock, "model('User')") !== false || strpos($userBlock, "model('
     fwrite(STDERR, "[no_legacy_modules] public article access still depends on membership\n");
     exit(1);
 }
+
+echo "[no_legacy_modules] passed\n";

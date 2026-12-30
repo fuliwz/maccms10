@@ -558,49 +558,34 @@ polyfill;
         return $info;
     }
 
-    protected function label_art_detail($info=[],$view=0,$fullPointsPopedom=false)
+    protected function label_art_detail($info = [], $view = 0, $fullPointsPopedom = false)
     {
         $param = mac_param_url();
-        $this->assign('param',$param);
+        $this->assign('param', $param);
 
-        if(empty($info)) {
+        if (empty($info)) {
             $res = mac_label_art_detail($param);
-            if ($res['code'] > 1) {
-                $this->page_error($res['msg']);;
+            if (($res['code'] ?? 2) > 1) {
+                $this->page_error($res['msg'] ?? lang('obtain_err'));
+                return [];
             }
             $info = $res['info'];
         }
-        if(empty($info['art_tpl'])){
-            $info['art_tpl'] = $info['type']['type_tpl_detail'];
+
+        if (empty($info['art_tpl'])) {
+            $info['art_tpl'] = $info['type']['type_tpl_detail'] ?? '';
         }
 
-        // 小说章节和图片图集均为公开内容，不检查会员组、积分或 VIP 权限。
-        $popedom = ['code' => 1, 'msg' => 'ok', 'trysee' => 0, 'points' => 0];
-        $this->assign('popedom', $popedom);
+        // 小说章节与图片图集公开访问，不再调用会员组、积分、付费或 VIP 权限检查。
+        $this->assign('popedom', ['code' => 1, 'msg' => 'ok', 'trysee' => 0, 'points' => 0]);
+        $this->assign('obj', $info);
 
-        $this->assign('obj',$info);
-                }
-            } else {
-                $popedom = $this->check_user_popedom($info['type_id'], 2);
-                if($popedom['code']>1){
-                    echo $this->error($popedom['msg'], mac_url('user/index') );
-                    exit;
-                }
-            }
-        }
-
-        $this->assign('obj',$info);
-        $seo_ai = model('SeoAiResult')->getByObject(2, intval($info['art_id']));
-        $this->assign('seo_ai', $seo_ai);
-        $this->mergeDetailSeoIntoMaccms(2, $info, $seo_ai);
-
-        $url = mac_url_art_detail($info,['page'=>'PAGELINK']);
-
-        $__PAGING__ = mac_page_param($info['art_page_total'],1,$param['page'],$url);
-        $this->assign('__PAGING__',$__PAGING__);
+        $url = mac_url_art_detail($info, ['page' => 'PAGELINK']);
+        $__PAGING__ = mac_page_param($info['art_page_total'] ?? 1, 1, $param['page'] ?? 1, $url);
+        $this->assign('__PAGING__', $__PAGING__);
 
         $this->assign('comment_mid', 2);
-        $this->assign('comment_rid', $info['art_id']);
+        $this->assign('comment_rid', (int)($info['art_id'] ?? 0));
         $this->label_comment();
 
         return $info;
