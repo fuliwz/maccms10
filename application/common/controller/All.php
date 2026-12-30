@@ -300,6 +300,49 @@ polyfill;
         $this->assign('csrf_token', $csrfToken);
     }
 
+    /**
+     * 搜索参数处理。前台搜索页与 AJAX 搜索共用，保留关键词过滤和长度限制。
+     */
+    protected function label_search($param)
+    {
+        $param = mac_filter_words($param);
+        $param = mac_search_len_check($param);
+        if (!empty($GLOBALS['config']['app']['wall_filter'])) {
+            $param = mac_escape_param($param);
+        }
+        $this->assign('param', $param);
+    }
+
+    /**
+     * 文章分类上下文。精简版仅允许文章模型（type_mid=2），不执行会员组权限判断。
+     */
+    protected function label_type($view = 0, $type_id_specified = 0)
+    {
+        $param = mac_param_url();
+        $param = mac_filter_words($param);
+        $param = mac_search_len_check($param);
+
+        $typeId = $type_id_specified > 0 ? $type_id_specified : ($param['id'] ?? '');
+        if ($typeId === '' || $typeId === null || $typeId === 0 || $typeId === '0') {
+            $this->page_error(lang('controller/get_type_err'));
+            return [];
+        }
+
+        $info = mac_label_type($param, $type_id_specified);
+        if (!empty($GLOBALS['config']['app']['wall_filter']) && isset($param['wd'])) {
+            $param['wd'] = mac_escape_param($param['wd']);
+        }
+
+        if (empty($info) || (int) ($info['type_mid'] ?? 0) !== 2) {
+            $this->page_error(lang('controller/get_type_err'));
+            return [];
+        }
+
+        $this->assign('param', $param);
+        $this->assign('obj', $info);
+        return $info;
+    }
+
     protected function label_comment()
     {
         $comment = config('maccms.comment');
