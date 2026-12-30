@@ -124,29 +124,9 @@ return array (
     array (
     ),
   ),
-  'vodtype/<id>-<page?>' => 
-  array (
-    0 => 'vod/type',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
   'vodtype/<id>' => 
   array (
     0 => 'vod/type',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'voddetail/<id>' => 
-  array (
-    0 => 'vod/detail',
     1 => 
     array (
     ),
@@ -164,16 +144,6 @@ return array (
     array (
     ),
   ),
-  'vodplay/<id>-<sid>-<nid>' => 
-  array (
-    0 => 'vod/play',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
   'voddown/<id>-<sid>-<nid>' => 
   array (
     0 => 'vod/down',
@@ -184,29 +154,9 @@ return array (
     array (
     ),
   ),
-  'vodshow/<id>-<area?>-<by?>-<class?>-<lang?>-<letter?>-<level?>-<order?>-<page?>-<state?>-<tag?>-<year?>' => 
-  array (
-    0 => 'vod/show',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
   'vodsearch/<wd?>-<actor?>-<area?>-<by?>-<class?>-<director?>-<lang?>-<letter?>-<level?>-<order?>-<page?>-<state?>-<tag?>-<year?>' => 
   array (
     0 => 'vod/search',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodplot/<id>-<page?>' => 
-  array (
-    0 => 'vod/plot',
     1 => 
     array (
     ),

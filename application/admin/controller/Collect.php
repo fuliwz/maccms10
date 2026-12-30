@@ -333,62 +333,6 @@ class Collect extends Base
         return $this->error(lang('param_err'));
     }
 
-    public function vod($param)
-    {
-        if($param['ac'] != 'list'){
-            $key = $GLOBALS['config']['app']['cache_flag']. '_'.'collect_break_vod';
-            Cache::set($key, url('collect/api').'?'. http_build_query($param) );
-        }
-        $res = model('Collect')->vod($param);
-        if($res['code']>1){
-            return $this->error($res['msg']);
-        }
-
-        if($param['ac'] == 'list'){
-
-            $bind_list = config('bind');
-            $type_list = model('Type')->getCache('type_list');
-
-            foreach($res['type'] as $k=>$v){
-                $key = $param['cjflag'] . '_' . $v['type_id'];
-                $res['type'][$k]['isbind'] = 0;
-                $local_id = intval($bind_list[$key]);
-                if( $local_id>0 ){
-                    $res['type'][$k]['isbind'] = 1;
-                    $res['type'][$k]['local_type_id'] = $local_id;
-                    $type_name = $type_list[$local_id]['type_name'];
-                    if(empty($type_name)){
-                        $type_name = lang('unknown_type');
-                    }
-                    $res['type'][$k]['local_type_name'] = $type_name;
-                }
-            }
-
-            $this->assign('page',$res['page']);
-            $this->assign('type',$res['type']);
-            $this->assign('list',$res['data']);
-
-            $this->assign('total',$res['page']['recordcount']);
-            $this->assign('page',$res['page']['page']);
-            $this->assign('limit',$res['page']['pagesize']);
-            $this->assign('pagecount',$res['page']['pagecount']);
-
-            $param['page'] = '{page}';
-            $param['limit'] = '{limit}';
-            $this->assign('param',$param);
-
-            $this->assign('param_str',http_build_query($param)) ;
-
-            return $this->fetch('admin@collect/vod');
-        }
-        $page_now = isset($param['page']) && strlen($param['page']) > 0 ? (int)$param['page'] : 1;
-        mac_echo('<title>' . $page_now . '/' . (int)$res['page']['pagecount'] . ' collecting..</title>');
-        mac_echo('<style type="text/css">body{font-size:12px;color: #333333;line-height:21px;}span{font-weight:bold;color:#FF0000}</style>');
-        $this->collectWatchdog($param, $res);
-        model('Collect')->vod_data($param,$res );
-
-    }
-
     public function art($param)
     {
         if($param['ac'] != 'list'){
