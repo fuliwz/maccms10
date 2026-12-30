@@ -166,22 +166,6 @@ class Collect extends Base
         $collect_break_vod = Cache::get($key);
         $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_art';
         $collect_break_art = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_actor';
-        $collect_break_actor = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_role';
-        $collect_break_role = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_website';
-        $collect_break_website = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_manga';
-        $collect_break_manga = Cache::get($key);
-
-        $this->assign('collect_break_vod', $collect_break_vod);
-        $this->assign('collect_break_art', $collect_break_art);
-        $this->assign('collect_break_actor', $collect_break_actor);
-        $this->assign('collect_break_role', $collect_break_role);
-        $this->assign('collect_break_website', $collect_break_website);
-        $this->assign('collect_break_manga', $collect_break_manga);
-
         $this->assign('title', lang('admin/collect/title'));
         return $this->fetch('admin@collect/union');
     }

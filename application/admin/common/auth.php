@@ -1,6 +1,6 @@
 <?php
 return array (
-  1 => 
+1 => 
   array (
     'name' => lang('menu/index'),
     'icon' => 'xe625',
@@ -55,9 +55,9 @@ return array (
         'controller' => 'upload',
         'action' => 'upload',
       ),
-    ),
+    )
   ),
-  2 => 
+2 => 
   array (
     'name' => lang('menu/system'),
     'icon' => 'xe62e',
@@ -70,13 +70,6 @@ return array (
         'controller' => 'system',
         'action' => 'config',
       ),
-      210 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configseo'),
-        'controller' => 'system',
-        'action' => 'configseo',
-      ),
       213 => 
       array (
         'show' => 1,
@@ -84,82 +77,12 @@ return array (
         'controller' => 'system',
         'action' => 'configupload',
       ),
-      2151 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/meilisearch_save'),
-        'controller' => 'meilisearch',
-        'action' => 'save',
-      ),
-      2152 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/meilisearch_status'),
-        'controller' => 'meilisearch',
-        'action' => 'status',
-      ),
-      2153 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/meilisearch_selfcheck'),
-        'controller' => 'meilisearch',
-        'action' => 'selfcheck',
-      ),
-      2154 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/meilisearch_sync'),
-        'controller' => 'meilisearch',
-        'action' => 'sync',
-      ),
-      2155 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/meilisearch_setup'),
-        'controller' => 'meilisearch',
-        'action' => 'setup',
-      ),
-      216 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/meilisearch'),
-        'controller' => 'meilisearch',
-        'action' => 'index',
-      ),
-      22 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configurl'),
-        'controller' => 'system',
-        'action' => 'configurl',
-      ),
-      23 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configplay'),
-        'controller' => 'system',
-        'action' => 'configplay',
-      ),
       24 => 
       array (
         'show' => 1,
         'name' => lang('menu/configcollect'),
         'controller' => 'system',
         'action' => 'configcollect',
-      ),
-      25 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configinterface'),
-        'controller' => 'system',
-        'action' => 'configinterface',
-      ),
-      26 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configapi'),
-        'controller' => 'system',
-        'action' => 'configapi',
       ),
       27 => 
       array (
@@ -196,9 +119,9 @@ return array (
         'controller' => 'timming',
         'action' => 'field',
       ),
-    ),
+    )
   ),
-  3 =>
+3 =>
   array (
     'name' => lang('menu/base'),
     'icon' => 'xe64b',
@@ -358,9 +281,9 @@ return array (
         'controller' => 'annex',
         'action' => 'del',
       ),
-    ),
+    )
   ),
-  5 => 
+5 => 
   array (
     'name' => lang('menu/art'),
     'icon' => 'xe616',
@@ -432,9 +355,9 @@ return array (
         'action' => 'data',
         'param' => 'repeat=1',
       ),
-    ),
+    )
   ),
-  4 => 
+4 => 
   array (
     'name' => lang('menu/vod'),
     'icon' => 'xe639',
@@ -680,9 +603,9 @@ return array (
         'action' => 'data',
         'param' => 'repeat=1',
       ),
-    ),
+    )
   ),
-  7 => 
+7 => 
   array (
     'name' => lang('menu/templates'),
     'icon' => 'xe72d',
@@ -731,9 +654,9 @@ return array (
         'controller' => 'tpl_config',
         'action' => 'theme',
       ),
-    ),
+    )
   ),
-  8 =>
+8 =>
   array (
     'name' => lang('menu/make'),
     'icon' => 'xe63e',
@@ -816,9 +739,9 @@ return array (
         'controller' => 'make',
         'action' => 'label',
       ),
-    ),
+    )
   ),
-  9 => 
+9 => 
   array (
     'name' => lang('menu/cjs'),
     'icon' => 'xe727',
@@ -971,9 +894,9 @@ return array (
         'controller' => 'cj',
         'action' => 'import',
       ),
-    ),
+    )
   ),
-  10 => 
+10 => 
   array (
     'name' => lang('menu/db'),
     'icon' => 'xe621',
@@ -1049,6 +972,6 @@ return array (
         'controller' => 'database',
         'action' => 'rep',
       ),
-    ),
-  ),
+    )
+  )
 );

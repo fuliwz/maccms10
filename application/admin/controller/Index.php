@@ -37,6 +37,26 @@ class Index extends Base
     public function index()
     {
         $menus = @include MAC_ADMIN_COMM . 'auth.php';
+        // Lite edition: show only article/video management and required administration tools.
+        $liteMenuGroups = [1, 2, 3, 4, 5, 7, 8, 9, 10];
+        $liteMenuControllers = ['index', 'system', 'timming', 'type', 'topic', 'task', 'annex', 'art', 'vod', 'vodserver', 'vodplayer', 'voddowner', 'vod_audit_rule', 'template', 'tpl_config', 'make', 'collect', 'cj', 'database', 'upload', 'meilisearch'];
+        foreach ($menus as $menuKey => &$menuGroup) {
+            if (!in_array((int) $menuKey, $liteMenuGroups, true)) {
+                unset($menus[$menuKey]);
+                continue;
+            }
+            foreach (($menuGroup['sub'] ?? []) as $itemKey => $menuItem) {
+                $controller = strtolower((string) ($menuItem['controller'] ?? ''));
+                if ($controller !== '' && !in_array($controller, $liteMenuControllers, true)) {
+                    unset($menuGroup['sub'][$itemKey]);
+                }
+            }
+            if (empty($menuGroup['sub'])) {
+                unset($menus[$menuKey]);
+            }
+        }
+        unset($menuGroup);
+
         $version = config('version');
 
         foreach ($menus as $k1 => $v1) {

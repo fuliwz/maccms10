@@ -114,16 +114,6 @@ return array (
     array (
     ),
   ),
-  'roleshow/<by?>-<letter?>-<level?>-<order?>-<page?>-<rid?>' => 
-  array (
-    0 => 'role/show',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
   'vodtype/<id>-<page?>' => 
   array (
     0 => 'vod/type',
@@ -197,26 +187,6 @@ return array (
   'vodsearch/<wd?>-<actor?>-<area?>-<by?>-<class?>-<director?>-<lang?>-<letter?>-<level?>-<order?>-<page?>-<state?>-<tag?>-<year?>' => 
   array (
     0 => 'vod/search',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodplot/<id>-<page?>' => 
-  array (
-    0 => 'vod/plot',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodplot/<id>' => 
-  array (
-    0 => 'vod/plot',
     1 => 
     array (
     ),
