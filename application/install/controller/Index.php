@@ -218,23 +218,6 @@ class Index extends Controller
         }
         $config_new['site']['install_dir'] = $install_dir;
 
-        // AI 搜索反滥用配置：全新安装写入默认值（缺失才补，与升级脚本 data/update/database.php 保持一致）
-        if (!isset($config_new['ai_search']) || !is_array($config_new['ai_search'])) {
-            $config_new['ai_search'] = [];
-        }
-        $aiAbuseFill = [
-            'require_login'          => '1',
-            'anon_captcha_after'     => '10',
-            'daily_budget'           => '500',
-            'llm_call_cap'           => '3',
-            'circuit_fail_threshold' => '8',
-            'circuit_hold_seconds'   => '1800',
-        ];
-        foreach ($aiAbuseFill as $ai_k => $ai_v) {
-            if (!isset($config_new['ai_search'][$ai_k])) {
-                $config_new['ai_search'][$ai_k] = $ai_v;
-            }
-        }
         if (!isset($config_new['trusted_proxies'])) {
             $config_new['trusted_proxies'] = '';
         }
@@ -271,27 +254,6 @@ class Index extends Controller
             $config_new['analytics']['quality_rank_enabled'] = '0';
         }
 
-        // AI 内容标注配置：全新安装写入默认值（缺失才补，与升级脚本 data/update/database.php 保持一致）
-        if (!isset($config_new['ai_content']) || !is_array($config_new['ai_content'])) {
-            $config_new['ai_content'] = [];
-        }
-        $aiContentFill = [
-            'enabled'                    => '0',
-            'use_ai_search_credentials'  => '0',
-            'provider'                   => 'openai',
-            'model'                      => 'gpt-4o-mini',
-            'api_base'                   => '',
-            'api_key'                    => '',
-            'timeout'                    => '30',
-            'max_tokens'                 => '800',
-            'batch_size'                 => '20',
-            'auto_adopt_empty'           => '0',
-        ];
-        foreach ($aiContentFill as $ai_content_k => $ai_content_v) {
-            if (!isset($config_new['ai_content'][$ai_content_k])) {
-                $config_new['ai_content'][$ai_content_k] = $ai_content_v;
-            }
-        }
         // 监控与告警配置：全新安装写入默认值（缺失才补，与升级脚本 data/update/database.php 保持一致）
         if (!isset($config_new['monitor']) || !is_array($config_new['monitor'])) {
             $config_new['monitor'] = [];
@@ -415,17 +377,6 @@ class Index extends Controller
 					'hours'   => '00,01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20,21,22,23',
 					'runtime' => 0,
 				],
-				'content_ai_annotate' => [
-					'id'      => 'content_ai_annotate',
-					'status'  => '0',
-					'name'    => 'content_ai_annotate',
-					'des'     => 'AI内容标注批量生成',
-					'file'    => 'annotate',
-					'param'   => 'mid=1&limit=50',
-					'weeks'   => '1,2,3,4,5,6,0',
-					'hours'   => '02',
-					'runtime' => 0,
-				],
 				'content_quality' => [
 					'id'      => 'content_quality',
 					'status'  => '1',
@@ -492,8 +443,7 @@ class Index extends Controller
 			unset($_timming_defaults);
 		}
 
-		// content_ai_annotate / content_quality[_art] / user_profile 定时任务已并入上方自包含 $_timming_defaults 块统一幂等注入，不依赖 common.php。
-
+		
         // 导入系统初始数据库结构
         // 导入SQL
         $sql_file = APP_PATH.'install/sql/install.sql';
