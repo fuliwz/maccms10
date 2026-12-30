@@ -1,30 +1,68 @@
-name: PHP syntax
+name: PHP syntax and regression checks
 
 on:
   push:
-    branches: [master]
+    branches: [master, "phase2/**"]
   pull_request:
     branches: [master]
 
 jobs:
   php-lint:
     runs-on: ubuntu-22.04
+    container:
+      image: php:8.0-cli
     steps:
       - uses: actions/checkout@v4
-      - name: Install PHP 8.0 CLI
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y software-properties-common ca-certificates lsb-release
-          sudo add-apt-repository ppa:ondrej/php -y
-          sudo apt-get update
-          sudo apt-get install -y php8.0-cli
-          php -v
+      - name: Show PHP runtime
+        run: php -v
       - name: Lint PHP source
         shell: bash
         run: |
-          set -o pipefail
-          find . -type f -name '*.php' \
-            -not -path './vendor/*' \
-            -not -path './thinkphp/*' \
-            -not -path './runtime/*' \
-            -print0 | xargs -0 -n1 php -l
+          set -euo pipefail
+          find application addons extend tests -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
+          php -l index.php
+          php -l admin.php
+          php -l api.php
+          php -l install.php
+
+  php-regression:
+    runs-on: ubuntu-22.04
+    container:
+      image: php:8.0-cli
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run regressions retained by the slim build
+        shell: bash
+        run: |
+          set -euo pipefail
+          tests=(
+            tests/regression/actor_order_binding.php
+            tests/regression/admin_write_csrf.php
+            tests/regression/api_num_clamp.php
+            tests/regression/collect_probe_safety.php
+            tests/regression/collect_source_policy.php
+            tests/regression/comment_tag.php
+            tests/regression/editable_template_syntax.php
+            tests/regression/no_request_ddl.php
+            tests/regression/timming_config.php
+            tests/regression/timming_save.php
+            tests/regression/user_register_validate.php
+            tests/regression/website_order_binding.php
+          )
+          for test_file in "${tests[@]}"; do
+            php "$test_file"
+          done
+      - name: Ensure retired-module tests are explicitly excluded
+        run: |
+          test -f tests/regression/admin_cash_user_csrf.php
+          test -f tests/regression/resource_hub_timming.php
+
+  javascript-lint:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate update notice JavaScript
+        run: node --check static_new/js/update.js

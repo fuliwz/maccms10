@@ -10,7 +10,6 @@ require __DIR__ . '/lib/bootstrap.php';
 // ─── 列 forced_csrf：以下写接口必须在入口调用 $this->adminCsrfOk() ───
 $forced = [
     'Collect'       => ['healthtoggle'],
-    'ResourceCheck' => ['enable', 'disable'],
 ];
 foreach ($forced as $cls => $fns) {
     $funcs = rt_functions(APP_PATH . "admin/controller/{$cls}.php");

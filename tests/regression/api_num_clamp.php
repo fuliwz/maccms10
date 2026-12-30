@@ -29,7 +29,7 @@ foreach (glob(APP_PATH . 'api/controller/*.php') as $file) {
         rt_check(false, "[num_clamp] {$cell}: reads request num directly — use list(\$num, \$start) = \$this->clampNumStart(\$param, <default>)");
     }
 }
-// 反向确认列没跑空：收口调用点数量不应少于已知 10 个
+// 反向确认列没跑空：精简版保留的文章 / 视频 / 专题列表接口共 7 个调用点
 $calls = 0;
 foreach (glob(APP_PATH . 'api/controller/*.php') as $file) {
     foreach (rt_functions($file) as $fn => $f) {
@@ -38,7 +38,7 @@ foreach (glob(APP_PATH . 'api/controller/*.php') as $file) {
         }
     }
 }
-rt_check($calls >= 10, "[num_clamp] expected >= 10 endpoints using clampNumStart, found {$calls} (column scanner broken or endpoints reverted)");
+rt_check($calls >= 7, "[num_clamp] expected >= 7 retained endpoints using clampNumStart, found {$calls} (scanner broken or a retained endpoint lost its clamp)");
 
 // ─── 行为：clampNumStart ───
 $base = rt_bare('app\\api\\controller\\Art');
