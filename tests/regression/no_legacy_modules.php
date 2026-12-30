@@ -1,0 +1,49 @@
+<?php
+/**
+ * Regression: retired member, payment, live and video entry points stay unavailable.
+ */
+$root = dirname(__DIR__, 2);
+$forbidden = [
+    'application/admin/controller/Group.php',
+    'application/admin/controller/Vod.php',
+    'application/admin/controller/VodAuditRule.php',
+    'application/admin/controller/Vodplayer.php',
+    'application/admin/controller/Voddowner.php',
+    'application/admin/controller/Vodserver.php',
+    'application/api/controller/Vod.php',
+    'application/api/controller/Task.php',
+    'application/index/controller/Vod.php',
+    'application/common/model/Live.php',
+    'application/admin/view_new/group/index.html',
+    'application/admin/view_new/system/configuser.html',
+    'application/admin/view_new/system/configpay.html',
+    'application/admin/view_new/system/configconnect.html',
+];
+foreach ($forbidden as $relative) {
+    if (is_file($root . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative))) {
+        fwrite(STDERR, "[no_legacy_modules] retired file still exists: {$relative}\n");
+        exit(1);
+    }
+}
+$checks = [
+    'application/admin/common/auth.php' => ["'controller' => 'vod'", "'controller' => 'vodserver'", 'configconnect'],
+    'application/route.php' => ['vodtype/', 'voddetail/', 'vodplay/', 'roleshow/'],
+    'application/admin/controller/System.php' => ['function configuser(', 'function configpay(', 'function configconnect(', 'function configplay('],
+    'application/admin/controller/Collect.php' => ['function vod('],
+    'application/admin/view_new/system/configupload.html' => ['config_tab_url', 'config_tab_play', 'form_action_configplay'],
+];
+foreach ($checks as $relative => $needles) {
+    $path = $root . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
+    $content = is_file($path) ? file_get_contents($path) : false;
+    if ($content === false) {
+        fwrite(STDERR, "[no_legacy_modules] required file missing: {$relative}\n");
+        exit(1);
+    }
+    foreach ($needles as $needle) {
+        if (strpos($content, $needle) !== false) {
+            fwrite(STDERR, "[no_legacy_modules] {$relative} still contains {$needle}\n");
+            exit(1);
+        }
+    }
+}
+echo "[no_legacy_modules] passed\n";
