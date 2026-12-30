@@ -24,6 +24,13 @@ jobs:
           php -l admin.php
           php -l api.php
           php -l install.php
+
+  php-regression:
+    runs-on: ubuntu-22.04
+    container:
+      image: php:8.0-cli
+    steps:
+      - uses: actions/checkout@v4
       - name: Run regression tests
         shell: bash
         run: |
