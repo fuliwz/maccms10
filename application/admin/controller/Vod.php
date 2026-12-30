@@ -157,24 +157,13 @@ class Vod extends Base
         // 批量查询哪些视频有角色数据
         $vodIds = array_column($res['list'], 'vod_id');
         $vodIdsWithRole = [];
-        $vodSeoStatusMap = [];
         if (!empty($vodIds)) {
             $roleData = Db::name('role')
                 ->where('role_rid', 'in', $vodIds)
                 ->where('role_rid', '>', 0)
                 ->group('role_rid')
                 ->column('role_rid');
-            $vodIdsWithRole = array_flip($roleData); // 转为键值对，方便快速查找
-
-            $seoRows = Db::name('seo_ai_result')
-                ->field('seo_obj_id,seo_status')
-                ->where('seo_mid', 1)
-                ->where('seo_obj_id', 'in', $vodIds)
-                ->where('seo_status', 'in', [1, 2])
-                ->select();
-            foreach ((array)$seoRows as $seoRow) {
-                $vodSeoStatusMap[intval($seoRow['seo_obj_id'])] = intval($seoRow['seo_status']);
-            }
+            $vodIdsWithRole = array_flip($roleData);
         }
 
         foreach($res['list'] as $k=>&$v){
@@ -184,7 +173,6 @@ class Vod extends Base
             }
             // 标记是否有角色数据
             $v['vod_role'] = isset($vodIdsWithRole[$v['vod_id']]) ? 1 : 0;
-            $v['seo_ai_status'] = isset($vodSeoStatusMap[$v['vod_id']]) ? intval($vodSeoStatusMap[$v['vod_id']]) : 0;
         }
 
         // 未升级站点缺 check_* 字段：补默认值，列表模板直接读取
@@ -586,15 +574,6 @@ class Vod extends Base
 
         $info = $res['info'];
         $this->assign('info',$info);
-        $seoAiStatus = 0;
-        if (!empty($info['vod_id'])) {
-            $seoAi = model('SeoAiResult')->getByObject(1, intval($info['vod_id']));
-            if (!empty($seoAi)) {
-                $seoAiStatus = intval($seoAi['seo_status']);
-            }
-        }
-        $this->assign('seo_ai_status', $seoAiStatus);
-        $this->assign('vod_ai_cover_can_revert', !empty($info['vod_pic_original']));
 
         //分类
         $type_tree = model('Type')->getCache('type_tree');
@@ -658,77 +637,6 @@ class Vod extends Base
             return $this->error(lang('admin/vod/content_lang_translate_err'));
         }
         return json(['code' => 1, 'msg' => 'ok', 'data' => $result]);
-    }
-
-    public function aiSeoGenerate()
-    {
-        if (!Request()->isPost()) {
-            return json(['code' => 0, 'msg' => lang('illegal_request'), 'data' => []]);
-        }
-        $id = intval(input('post.id'));
-        if ($id <= 0) {
-            return json(['code' => 0, 'msg' => lang('param_err'), 'data' => []]);
-        }
-        try {
-            $res = \app\common\util\SeoAi::generateByMidObj(1, $id);
-        } catch (\Exception $e) {
-            \think\Log::error('AI SEO generate failed (vod_id=' . $id . '): ' . $e->getMessage());
-            return json(['code' => 0, 'msg' => $e->getMessage(), 'data' => []]);
-        }
-        if (empty($res['code']) || intval($res['code']) !== 1) {
-            return json(['code' => 0, 'msg' => isset($res['msg']) ? $res['msg'] : lang('save_err'), 'data' => []]);
-        }
-        return json(['code' => 1, 'msg' => lang('save_ok'), 'data' => isset($res['data']) ? $res['data'] : []]);
-    }
-
-    public function aiCoverGenerate()
-    {
-        if (!Request()->isPost()) {
-            return json(['code' => 0, 'msg' => lang('illegal_request'), 'data' => []]);
-        }
-        $id = intval(input('post.id'));
-        if ($id <= 0) {
-            return json(['code' => 0, 'msg' => lang('param_err'), 'data' => []]);
-        }
-        $adminId = intval($this->_admin['admin_id'] ?? 0);
-        if (!\app\common\util\VodAiCover::consumeGenerateRateLimit($adminId)) {
-            return json(['code' => 0, 'msg' => lang('admin/ai_cover/msg_rate_limit'), 'data' => []]);
-        }
-        $extraPrompt = input('post.extra_prompt', '', '');
-        if (!is_string($extraPrompt)) {
-            $extraPrompt = '';
-        }
-        try {
-            $res = \app\common\util\VodAiCover::generateByVodId($id, $extraPrompt);
-        } catch (\Exception $e) {
-            \think\Log::error('AI cover generate failed (vod_id=' . $id . '): ' . $e->getMessage());
-            return json(['code' => 0, 'msg' => $e->getMessage(), 'data' => []]);
-        }
-        if (empty($res['code']) || intval($res['code']) !== 1) {
-            return json(['code' => 0, 'msg' => isset($res['msg']) ? $res['msg'] : lang('save_err'), 'data' => isset($res['data']) ? $res['data'] : []]);
-        }
-        return json(['code' => 1, 'msg' => isset($res['msg']) ? $res['msg'] : lang('save_ok'), 'data' => isset($res['data']) ? $res['data'] : []]);
-    }
-
-    public function aiCoverRevert()
-    {
-        if (!Request()->isPost()) {
-            return json(['code' => 0, 'msg' => lang('illegal_request'), 'data' => []]);
-        }
-        $id = intval(input('post.id'));
-        if ($id <= 0) {
-            return json(['code' => 0, 'msg' => lang('param_err'), 'data' => []]);
-        }
-        try {
-            $res = \app\common\util\VodAiCover::revertByVodId($id);
-        } catch (\Exception $e) {
-            \think\Log::error('AI cover revert failed (vod_id=' . $id . '): ' . $e->getMessage());
-            return json(['code' => 0, 'msg' => $e->getMessage(), 'data' => []]);
-        }
-        if (empty($res['code']) || intval($res['code']) !== 1) {
-            return json(['code' => 0, 'msg' => isset($res['msg']) ? $res['msg'] : lang('save_err'), 'data' => isset($res['data']) ? $res['data'] : []]);
-        }
-        return json(['code' => 1, 'msg' => isset($res['msg']) ? $res['msg'] : lang('save_ok'), 'data' => isset($res['data']) ? $res['data'] : []]);
     }
 
     public function iplot()

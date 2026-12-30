@@ -108,7 +108,7 @@ if(empty($col_list[$pre.'notify_read'])){
     $sql .= "ALTER TABLE `{$pre}notify_read` ENGINE=InnoDB;";
     $sql .="\r";
 }
-// 定时任务（notify_vip_expire / content_ai_annotate / content_quality[_art] / user_profile）
+// 定时任务（notify_vip_expire / content_quality[_art] / user_profile）
 // 统一由下方自包含 $_timming_defaults 块幂等注入（读取→检查→仅补缺失键→回写），不依赖 common.php。
 // 优惠券 + 限时折扣（Issue 3）：mac_coupon / mac_coupon_user / mac_group 活动字段 / mac_order.order_remarks 扩容
 if(empty($col_list[$pre.'coupon'])){
@@ -254,17 +254,6 @@ if(empty($col_list[$pre.'seckill_user'])){
             'param'   => 'limit=200',
             'weeks'   => '1,2,3,4,5,6,0',
             'hours'   => '00,01,02,03,04,05,06,07,08,09,10,11,12,13,14,15,16,17,18,19,20,21,22,23',
-            'runtime' => 0,
-        ],
-        'content_ai_annotate' => [
-            'id'      => 'content_ai_annotate',
-            'status'  => '0',
-            'name'    => 'content_ai_annotate',
-            'des'     => 'AI内容标注批量生成',
-            'file'    => 'annotate',
-            'param'   => 'mid=1&limit=50',
-            'weeks'   => '1,2,3,4,5,6,0',
-            'hours'   => '02',
             'runtime' => 0,
         ],
         'content_quality' => [
@@ -1363,9 +1352,7 @@ if (!empty($col_list[$pre . 'vod'])) {
     }
 }
 
-// AI 搜索反滥用配置注入（漏洞 12）：require_login / anon_captcha_after /
-// daily_budget / llm_call_cap / circuit_fail_threshold / circuit_hold_seconds，
-// 以及顶层 trusted_proxies。幂等：只补缺失键，不覆盖站长已设值。
+// 可信代理与 PWA Web Push 配置注入（幂等）：仅补缺失键，不覆盖站长设置。
 {
     $file = APP_PATH . 'extra/maccms.php';
     if (is_file($file)) {
@@ -1373,29 +1360,10 @@ if (!empty($col_list[$pre . 'vod'])) {
         $config = config('maccms');
         if (is_array($config)) {
             $changed = false;
-            if (!isset($config['ai_search']) || !is_array($config['ai_search'])) {
-                $config['ai_search'] = [];
-            }
-            $aiFill = [
-                'require_login' => '1',
-                'anon_captcha_after' => '10',
-                'daily_budget' => '500',
-                'llm_call_cap' => '3',
-                'circuit_fail_threshold' => '8',
-                'circuit_hold_seconds' => '1800',
-            ];
-            foreach ($aiFill as $k => $v) {
-                if (!isset($config['ai_search'][$k])) {
-                    $config['ai_search'][$k] = $v;
-                    $changed = true;
-                }
-            }
             if (!isset($config['trusted_proxies'])) {
                 $config['trusted_proxies'] = '';
                 $changed = true;
             }
-            // PWA Web Push 配置注入（幂等）：enable / vapid_public / vapid_private /
-            // vapid_subject。密钥留空由站长在“推送设置”页一键生成，不自动填充。
             if (!isset($config['push']) || !is_array($config['push'])) {
                 $config['push'] = [];
                 $changed = true;
@@ -1508,33 +1476,6 @@ if (!empty($col_list[$pre . 'vod'])) {
                 || strlen(trim((string)$config['monitor']['cron_token'])) < 16) {
                 $config['monitor']['cron_token'] = mac_get_rndstr(32);
                 $changed = true;
-            }
-            // AI 内容标注配置注入（PR-3）。幂等：只补缺失键，绝不覆盖站长已设值。
-            // 默认关闭：开着就会烧 token，必须由站长显式开启。
-            // 合并进本块的单次读改写：若独立成块，会基于进程启动时的旧 config('maccms')
-            // 整文件回写，覆盖上面 analytics/monitor 本次刚补入的键（mac_arr2file 不刷新
-            // config() 内存缓存）。与 install/controller/Index.php 的单次写盘保持一致。
-            if (!isset($config['ai_content']) || !is_array($config['ai_content'])) {
-                $config['ai_content'] = [];
-                $changed = true;
-            }
-            $aiContentFill = [
-                'enabled' => '0',
-                'use_ai_search_credentials' => '0',
-                'provider' => 'openai',
-                'model' => 'gpt-4o-mini',
-                'api_base' => '',
-                'api_key' => '',
-                'timeout' => '30',
-                'max_tokens' => '800',
-                'batch_size' => '20',
-                'auto_adopt_empty' => '0',
-            ];
-            foreach ($aiContentFill as $ai_content_k => $ai_content_v) {
-                if (!isset($config['ai_content'][$ai_content_k])) {
-                    $config['ai_content'][$ai_content_k] = $ai_content_v;
-                    $changed = true;
-                }
             }
             if ($changed) {
                 mac_arr2file($file, $config);

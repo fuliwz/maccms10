@@ -2,7 +2,7 @@ name: PHP syntax and regression checks
 
 on:
   push:
-    branches: [master, "phase2/**"]
+    branches: [master, "phase2/**", "phase3/**"]
   pull_request:
     branches: [master]
 
@@ -44,6 +44,7 @@ jobs:
             tests/regression/comment_tag.php
             tests/regression/editable_template_syntax.php
             tests/regression/no_request_ddl.php
+            tests/regression/no_ai_modules.php
             tests/regression/timming_config.php
             tests/regression/timming_save.php
             tests/regression/user_register_validate.php
@@ -65,4 +66,6 @@ jobs:
         with:
           node-version: 22
       - name: Validate update notice JavaScript
-        run: node --check static_new/js/update.js
+        run: |
+          node --check static_new/js/update.js
+          node --check static_new/ueditor/ueditor.config.js
