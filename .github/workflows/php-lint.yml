@@ -1,8 +1,8 @@
-name: PHP syntax
+name: PHP syntax and regression checks
 
 on:
   push:
-    branches: [master]
+    branches: [master, "phase2/**"]
   pull_request:
     branches: [master]
 
@@ -22,9 +22,20 @@ jobs:
       - name: Lint PHP source
         shell: bash
         run: |
-          set -o pipefail
-          find . -type f -name '*.php' \
-            -not -path './vendor/*' \
-            -not -path './thinkphp/*' \
-            -not -path './runtime/*' \
-            -print0 | xargs -0 -n1 php -l
+          set -euo pipefail
+          find application addons extend tests -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
+          php -l index.php
+          php -l admin.php
+          php -l api.php
+          php -l install.php
+      - name: Validate update notice JavaScript
+        run: |
+          sudo apt-get install -y nodejs
+          node --check static_new/js/update.js
+      - name: Run regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          for test_file in tests/regression/*.php; do
+            php "$test_file"
+          done
