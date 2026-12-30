@@ -820,4 +820,4 @@ class Index extends Base
             'today_art_count' => number_format((int)model('Art')->where('art_time', 'between', $todayStart . ',' . $todayEnd)->count(), 0, '.', ','),
         ];
     }
-
+}
