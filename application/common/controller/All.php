@@ -342,4 +342,50 @@ polyfill;
         return $info;
     }
 
+
+    /**
+     * 专题列表：保留专题页面所需的分页上下文。
+     * 专题仍是小说/图片站可用的内容聚合功能，不应随视频模块清理而移除。
+     */
+    protected function label_topic_index($total = '')
+    {
+        $param = mac_param_url();
+        $this->assign('param', $param);
+
+        if ($total === '') {
+            $where = ['topic_status' => ['eq', 1]];
+            $total = model('Topic')->countData($where);
+        }
+
+        $url = mac_url_topic_index(['page' => 'PAGELINK']);
+        $paging = mac_page_param((int) $total, 1, (int) ($param['page'] ?? 1), $url);
+        $this->assign('__PAGING__', $paging);
+    }
+
+    /**
+     * 专题详情：加载专题数据并提供模板所需的 obj、评论上下文。
+     */
+    protected function label_topic_detail($info = [])
+    {
+        $param = mac_param_url();
+        $this->assign('param', $param);
+
+        if (empty($info)) {
+            $res = mac_label_topic_detail($param);
+            if (($res['code'] ?? 2) > 1) {
+                $this->page_error($res['msg'] ?? lang('obtain_err'));
+                return [];
+            }
+            $info = $res['info'] ?? [];
+        }
+
+        $this->assign('obj', $info);
+        $this->assign('comment_mid', 3);
+        $this->assign('comment_rid', (int) ($info['topic_id'] ?? 0));
+        $this->label_comment();
+
+        return $info;
+    }
+
+
 }
