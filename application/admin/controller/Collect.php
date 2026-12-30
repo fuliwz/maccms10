@@ -34,27 +34,12 @@ class Collect extends Base
         $param['page'] = '{page}';
         $param['limit'] = '{limit}';
         $this->assign('param', $param);
-
-        $this->assign('collect_break_vod', Cache::get($GLOBALS['config']['app']['cache_flag'] . '_collect_break_vod'));
         $this->assign('collect_break_art', Cache::get($GLOBALS['config']['app']['cache_flag'] . '_collect_break_art'));
         $this->assign('title', lang('admin/collect/title'));
         return $this->fetch('admin@collect/index');
     }
 
-        public function test()
-    {
-        if (Request()->method(true) !== 'POST') {
-            return json(['code' => 0, 'msg' => lang('illegal_request')]);
-        }
-        if (!$this->adminCsrfOk()) {
-            return json(['code' => 0, 'msg' => lang('token_err')]);
-        }
-        $param = input('post.');
-        $res = model('Collect')->vod($param);
-        return json($res);
-    }
-
-    public function info()
+        public function info()
     {
         if (Request()->isPost()) {
             $param = input('post.');
@@ -160,32 +145,6 @@ class Collect extends Base
         return $this->fetch('admin@collect/healthlog');
     }
 
-    public function union()
-    {
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_vod';
-        $collect_break_vod = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_art';
-        $collect_break_art = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_actor';
-        $collect_break_actor = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_role';
-        $collect_break_role = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_website';
-        $collect_break_website = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_manga';
-        $collect_break_manga = Cache::get($key);
-
-        $this->assign('collect_break_vod', $collect_break_vod);
-        $this->assign('collect_break_art', $collect_break_art);
-        $this->assign('collect_break_actor', $collect_break_actor);
-        $this->assign('collect_break_role', $collect_break_role);
-        $this->assign('collect_break_website', $collect_break_website);
-        $this->assign('collect_break_manga', $collect_break_manga);
-
-        $this->assign('title', lang('admin/collect/title'));
-        return $this->fetch('admin@collect/union');
-    }
-
     public function load()
     {
         $param = input();
@@ -212,9 +171,8 @@ class Collect extends Base
         unset($param['_cjretry']);
         @session_write_close();
         @set_time_limit(300);
-        $mid = (string)($param['mid'] ?? '1');
-        if ($mid === '' || $mid === '1') return $this->vod($param);
-        if ($mid === '2') return $this->art($param);
+        $mid = (string)($param['mid'] ?? '2');
+        if ($mid === '' || $mid === '2') return $this->art($param);
         return $this->error(lang('illegal_request'));
     }
 
@@ -255,32 +213,6 @@ class Collect extends Base
             . 'var d=document.createElement("div");d.innerHTML="<span>"+' . $msg . '+"</span> &gt;&gt;&gt; ";'
             . 'var a=document.createElement("a");a.href=u;a.textContent=' . json_encode(lang('browser_jump'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) . ';d.appendChild(a);document.body.appendChild(d);'
             . 'setTimeout(function(){location.href=u;},' . ($sec * 1000) . ');});</script>');
-    }
-
-    public function timing()
-    {
-        //当日视频分类ids
-        $res = model('Vod')->updateToday('type');
-        $this->assign('vod_type_ids_today', $res['data']);
-
-        return $this->fetch('admin@collect/timing');
-    }
-
-    /**
-     * 即时读取分类绑定配置（直接读文件，绕过 config 缓存 / 多进程 opcache 旧值）
-     * 避免在保存/清理绑定时基于过期数据写回，覆盖其他进程刚写入的绑定。
-     */
-    private function loadBindConfig()
-    {
-        $file = APP_PATH . 'extra/bind.php';
-        if (is_file($file)) {
-            if (function_exists('opcache_invalidate')) {
-                opcache_invalidate($file, true);
-            }
-            $data = include $file;
-            return is_array($data) ? $data : [];
-        }
-        return [];
     }
 
     public function clearbind()

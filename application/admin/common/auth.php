@@ -126,20 +126,6 @@ return array (
         'controller' => 'meilisearch',
         'action' => 'index',
       ),
-      22 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configurl'),
-        'controller' => 'system',
-        'action' => 'configurl',
-      ),
-      23 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configplay'),
-        'controller' => 'system',
-        'action' => 'configplay',
-      ),
       24 => 
       array (
         'show' => 1,
@@ -160,13 +146,6 @@ return array (
         'name' => lang('menu/configapi'),
         'controller' => 'system',
         'action' => 'configapi',
-      ),
-      27 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/configconnect'),
-        'controller' => 'system',
-        'action' => 'configconnect',
       ),
       2910 => 
       array (
@@ -576,13 +555,6 @@ return array (
     'icon' => 'xe727',
     'sub' => 
     array (
-      91 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/union'),
-        'controller' => 'collect',
-        'action' => 'union',
-      ),
       9101 => 
       array (
         'show' => 0,
@@ -604,26 +576,12 @@ return array (
         'controller' => 'collect',
         'action' => 'bind',
       ),
-      9104 => 
-      array (
-        'show' => 0,
-        'name' => '--采集视频',
-        'controller' => 'collect',
-        'action' => 'vod',
-      ),
       9105 => 
       array (
         'show' => 0,
         'name' => '--采集文章',
         'controller' => 'collect',
         'action' => 'art',
-      ),
-      92 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/collect_timming'),
-        'controller' => 'collect',
-        'action' => 'timing',
       ),
       93 => 
       array (

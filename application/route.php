@@ -124,56 +124,6 @@ return array (
     array (
     ),
   ),
-  'vodtype/<id>' => 
-  array (
-    0 => 'vod/type',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodrss-<id>' => 
-  array (
-    0 => 'vod/rss',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'voddown/<id>-<sid>-<nid>' => 
-  array (
-    0 => 'vod/down',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodsearch/<wd?>-<actor?>-<area?>-<by?>-<class?>-<director?>-<lang?>-<letter?>-<level?>-<order?>-<page?>-<state?>-<tag?>-<year?>' => 
-  array (
-    0 => 'vod/search',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodplot/<id>' => 
-  array (
-    0 => 'vod/plot',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
   'arttype/<id>-<page?>' => 
   array (
     0 => 'art/type',
