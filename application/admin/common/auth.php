@@ -84,48 +84,6 @@ return array (
         'controller' => 'system',
         'action' => 'configupload',
       ),
-      2151 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/meilisearch_save'),
-        'controller' => 'meilisearch',
-        'action' => 'save',
-      ),
-      2152 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/meilisearch_status'),
-        'controller' => 'meilisearch',
-        'action' => 'status',
-      ),
-      2153 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/meilisearch_selfcheck'),
-        'controller' => 'meilisearch',
-        'action' => 'selfcheck',
-      ),
-      2154 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/meilisearch_sync'),
-        'controller' => 'meilisearch',
-        'action' => 'sync',
-      ),
-      2155 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/meilisearch_setup'),
-        'controller' => 'meilisearch',
-        'action' => 'setup',
-      ),
-      216 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/meilisearch'),
-        'controller' => 'meilisearch',
-        'action' => 'index',
-      ),
       22 => 
       array (
         'show' => 0,
@@ -147,26 +105,12 @@ return array (
         'controller' => 'system',
         'action' => 'configcollect',
       ),
-      25 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configinterface'),
-        'controller' => 'system',
-        'action' => 'configinterface',
-      ),
       26 => 
       array (
         'show' => 0,
         'name' => lang('menu/configapi'),
         'controller' => 'system',
         'action' => 'configapi',
-      ),
-      27 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/configconnect'),
-        'controller' => 'system',
-        'action' => 'configconnect',
       ),
       2910 => 
       array (
@@ -198,7 +142,7 @@ return array (
       ),
     ),
   ),
-  3 =>
+  3 => 
   array (
     'name' => lang('menu/base'),
     'icon' => 'xe64b',
@@ -280,83 +224,6 @@ return array (
         'name' => '--专题状态',
         'controller' => 'topic',
         'action' => 'field',
-      ),
-      39 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/task'),
-        'controller' => 'task',
-        'action' => 'data',
-      ),
-      3901 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('add'),
-        'controller' => 'task',
-        'action' => 'info',
-      ),
-      3902 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('del'),
-        'controller' => 'task',
-        'action' => 'del',
-      ),
-      3903 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('status'),
-        'controller' => 'task',
-        'action' => 'field',
-      ),
-      3904 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/task_log'),
-        'controller' => 'task',
-        'action' => 'log',
-      ),
-      3905 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('del'),
-        'controller' => 'task',
-        'action' => 'log_del',
-      ),
-      38 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/images'),
-        'controller' => 'annex',
-        'action' => 'data',
-      ),
-      3604 => 
-      array (
-        'show' => 0,
-        'name' => '--附件文件夹',
-        'controller' => 'annex',
-        'action' => 'file',
-      ),
-      3605 => 
-      array (
-        'show' => 0,
-        'name' => '--附件检测',
-        'controller' => 'annex',
-        'action' => 'check',
-      ),
-      3606 => 
-      array (
-        'show' => 0,
-        'name' => '--附件数据初始化',
-        'controller' => 'annex',
-        'action' => 'init',
-      ),
-      3601 => 
-      array (
-        'show' => 0,
-        'name' => '--附件删除',
-        'controller' => 'annex',
-        'action' => 'del',
       ),
     ),
   ),
@@ -614,34 +481,6 @@ return array (
         'action' => 'data',
         'param' => 'status=4',
       ),
-      484 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_audit_rule'),
-        'controller' => 'vod_audit_rule',
-        'action' => 'index',
-      ),
-      48401 => 
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/vod_audit_rule_info'),
-        'controller' => 'vod_audit_rule',
-        'action' => 'info',
-      ),
-      48402 => 
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/vod_audit_rule_del'),
-        'controller' => 'vod_audit_rule',
-        'action' => 'del',
-      ),
-      48403 => 
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/vod_audit_rule_field'),
-        'controller' => 'vod_audit_rule',
-        'action' => 'field',
-      ),
       4404 => 
       array (
         'show' => 0,
@@ -733,7 +572,7 @@ return array (
       ),
     ),
   ),
-  8 =>
+  8 => 
   array (
     'name' => lang('menu/make'),
     'icon' => 'xe63e',
@@ -752,13 +591,6 @@ return array (
         'name' => lang('menu/make_index'),
         'controller' => 'make',
         'action' => 'index',
-      ),
-      821 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/make_index_wap'),
-        'controller' => 'make',
-        'action' => 'index?ac2=wap',
       ),
       83 => 
       array (
@@ -1027,13 +859,6 @@ return array (
         'name' => '--数据库表信息',
         'controller' => 'database',
         'action' => 'columns',
-      ),
-      10007 => 
-      array (
-        'show' => 0,
-        'name' => '--数据库备份上传对象存储',
-        'controller' => 'database',
-        'action' => 'uploadstorage',
       ),
       102 => 
       array (
