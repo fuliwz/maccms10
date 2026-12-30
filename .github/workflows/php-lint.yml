@@ -15,27 +15,25 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y software-properties-common ca-certificates lsb-release
-          sudo add-apt-repository ppa:ondrej/php -y
-          sudo apt-get update
           sudo apt-get install -y php8.0-cli
-          php -v
-      - name: Lint PHP source
+          php8.0 -v
+      - name: Lint PHP source with PHP 8.0
         shell: bash
         run: |
           set -euo pipefail
-          find application addons extend tests -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
-          php -l index.php
-          php -l admin.php
-          php -l api.php
-          php -l install.php
+          find application addons extend tests -type f -name '*.php' -print0 | xargs -0 -r -n1 php8.0 -l
+          php8.0 -l index.php
+          php8.0 -l admin.php
+          php8.0 -l api.php
+          php8.0 -l install.php
       - name: Validate update notice JavaScript
         run: |
           sudo apt-get install -y nodejs
           node --check static_new/js/update.js
-      - name: Run regression tests
+      - name: Run regression tests with PHP 8.0
         shell: bash
         run: |
           set -euo pipefail
           for test_file in tests/regression/*.php; do
-            php "$test_file"
+            php8.0 "$test_file"
           done
