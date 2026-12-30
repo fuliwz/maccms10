@@ -11,7 +11,6 @@ require __DIR__ . '/lib/bootstrap.php';
 // ─── 列 no_request_ddl ───
 // 豁免（格级：相对路径::函数）。均为 PR #98 之前 master 已有的站点，不在本次范围；新增站点不得加进来。
 $ddlExempt = [
-    'common/model/SeoAiResult.php::ensureUuidColumn'          => 'master 既有（PR #98 前），backlog：迁到 data/update/database.php',
     'common/model/RecycleBinTrait.php::ensureRecycleColumnExists' => 'master 既有（PR #98 前），backlog：迁到 data/update/database.php',
     'common/model/Vod.php::cacheRepeatWithName'               => '临时工作表 vod_repeat（同函数内 DROP/CREATE 后加索引），非 schema 变更',
     'common/model/Vod.php::createRepeatCache'                 => '临时工作表 vod_repeat（同函数内 DROP/CREATE 后加索引），非 schema 变更',
