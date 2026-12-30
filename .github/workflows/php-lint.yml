@@ -24,11 +24,6 @@ jobs:
           php -l admin.php
           php -l api.php
           php -l install.php
-      - name: Validate update notice JavaScript
-        run: |
-          apt-get update
-          apt-get install -y --no-install-recommends nodejs
-          node --check static_new/js/update.js
       - name: Run regression tests
         shell: bash
         run: |
@@ -36,3 +31,13 @@ jobs:
           for test_file in tests/regression/*.php; do
             php "$test_file"
           done
+
+  javascript-lint:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate update notice JavaScript
+        run: node --check static_new/js/update.js
