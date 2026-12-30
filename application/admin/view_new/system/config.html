@@ -1098,7 +1098,6 @@
             , form = layui.form
             , layer = layui.layer
             , upload = layui.upload;
-        var mergeTab = {:json_encode(isset($config_merge_tab) ? $config_merge_tab : '')};
         var publishGroupsBootstrap = {:json_encode(isset($publish_groups_ui) ? $publish_groups_ui : [], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG)};
         var pgLang = {
             fieldId: {:json_encode(lang('admin/system/config/site_publish_groups_field_id'), JSON_HEX_TAG)},
@@ -1159,9 +1158,7 @@
             $.cookie('config_seo_inner_tab', this.getAttribute('lay-id'));
         });
 
-        if (mergeTab === 'seo') {
-            element.tabChange('tb1', 'config_seo');
-        } else if ($.cookie('config_tab') != null) {
+        if ($.cookie('config_tab') != null) {
             element.tabChange('tb1', $.cookie('config_tab'));
         }
 
