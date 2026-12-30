@@ -34,6 +34,8 @@ $checks = [
     'application/admin/controller/Collect.php' => ['function vod('],
     'application/admin/view_new/system/configcollect.html' => ['collect[vod]', 'collect[actor]', 'collect[manga]', 'collect[website]'],
     'application/admin/controller/Index.php' => ["model('Vod')", "model('Actor')", "model('Manga')", "model('Website')"],
+    'application/admin/controller/Type.php' => ["model('Vod')", "model('Actor')", "model('Manga')", "model('Website')"],
+    'application/admin/view_new/type/info.html' => ["value=\"1\"", 'vod-list', 'type_mid eq \'1\''],
     'application/admin/view_new/index/welcome.html' => ['vod_count', 'today_vod_count'],
     'application/index/controller/Index.php' => ['publish_group', 'PublishPage'],
     'application/admin/view_new/system/config.html' => ['site_publish_status', 'publish-groups-container'],

@@ -13,13 +13,7 @@
         <div class="layui-form-item">
             <label class="layui-form-label"> {:lang('genre')}：</label>
             <div class="layui-input-inline ">
-                    <select id="type_mid" name="type_mid" lay-filter="type_mid">
-                        <option value="1" {if condition="$info['type_mid'] == '1' || ($info.type_id eq 0 && $infop['type_mid'] == '1')"}selected {/if}>{:lang('vod')}</option>
-                        <option value="2" {if condition="$info['type_mid'] == '2' || ($info.type_id eq 0 && $infop['type_mid'] == '2')"}selected {/if}>{:lang('art')}</option>
-                        <option value="8" {if condition="$info['type_mid'] == '8' || ($info.type_id eq 0 && $infop['type_mid'] == '8')"}selected {/if}>{:lang('actor')}</option>
-                        <option value="11" {if condition="$info['type_mid'] == '11' || ($info.type_id eq 0 && $infop['type_mid'] == '11')"}selected {/if}>{:lang('website')}</option>
-                        <option value="12" {if condition="$info['type_mid'] == '12' || ($info.type_id eq 0 && $infop['type_mid'] == '12')"}selected {/if}>{:lang('manga')}</option>
-                    </select>
+                    <input type="hidden" id="type_mid" name="type_mid" value="2">
             </div>
         </div>
 
@@ -66,18 +60,8 @@
             </div>
         </div>
 
-        <div class="layui-form-item vod-list">
-            <label class="layui-form-label">{:lang('admin/type/play_tpl')}：</label>
-            <div class="layui-input-block">
-                <input type="text" class="layui-input" value="{$info.type_tpl_play}" placeholder="" id="type_tpl_play" name="type_tpl_play">
-            </div>
-        </div>
-        <div class="layui-form-item vod-list">
-            <label class="layui-form-label">{:lang('admin/type/down_tpl')}：</label>
-            <div class="layui-input-block">
-                <input type="text" class="layui-input" value="{$info.type_tpl_down}" placeholder="" id="type_tpl_down" name="type_tpl_down">
-            </div>
-        </div>
+        
+        
 
         <div class="layui-form-item">
             <label class="layui-form-label">{:lang('admin/type/logo')}：</label>
@@ -103,18 +87,7 @@
                 <input type="text" class="layui-input" value="{$info.type_jumpurl}" placeholder="" id="type_jumpurl" name="type_jumpurl">
             </div>
         </div>
-        <div class="layui-form-item vod-list">
-            <label class="layui-form-label">{:lang('admin/type/cover')}：</label>
-            <div class="layui-input-inline w200">
-                <select name="type_extend[cover]">
-                    <option value="">{:lang('admin/type/cover_follow')}</option>
-                    {volist name="type_cover_options" id="co"}
-                    <option value="{$co.value}" {if condition="$type_cover eq $co.value"}selected{/if}>{$co.label}</option>
-                    {/volist}
-                </select>
-            </div>
-            <div class="layui-form-mid layui-word-aux">{:lang('admin/type/cover_tip')}</div>
-        </div>
+        
 
         <blockquote class="layui-elem-quote layui-quote-nm">
             {:lang('admin/type/content_lang_tip')}
@@ -211,90 +184,13 @@
                             {/if}
                         </div>
                     </div>
-                    <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-                        <label class="layui-form-label">{:lang('extend_area')}：</label>
-                        <div class="layui-input-block">
-                            <input type="text" class="layui-input" placeholder="{:lang('multi_separate_tip')}"
-                                id="{if condition="$lc eq $content_lang_default"}type_extend_area{else/}cl_{$lc}_type_extend_area{/if}"
-                                name="{if condition="$lc eq $content_lang_default"}type_extend[area]{else/}content_lang[{$lc}][type_extend][area]{/if}"
-                                value="{if condition="$lc eq $content_lang_default"}{$info.type_extend.area}{else/}{$content_lang_data[$lc]['type_extend']['area']|default=''}{/if}">
-                            {if condition="$lc neq $content_lang_default and $content_translate_available"}
-                            <button type="button" class="layui-btn layui-btn-xs cl-translate-btn" data-lang="{$lc}" data-field="type_extend_area" data-src="#type_extend_area">{:lang('admin/vod/content_lang_translate_btn')}</button>
-                            {/if}
-                        </div>
-                    </div>
-                    <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-                        <label class="layui-form-label">{:lang('extend_lang')}：</label>
-                        <div class="layui-input-block">
-                            <input type="text" class="layui-input" placeholder="{:lang('multi_separate_tip')}"
-                                id="{if condition="$lc eq $content_lang_default"}type_extend_lang{else/}cl_{$lc}_type_extend_lang{/if}"
-                                name="{if condition="$lc eq $content_lang_default"}type_extend[lang]{else/}content_lang[{$lc}][type_extend][lang]{/if}"
-                                value="{if condition="$lc eq $content_lang_default"}{$info.type_extend.lang}{else/}{$content_lang_data[$lc]['type_extend']['lang']|default=''}{/if}">
-                            {if condition="$lc neq $content_lang_default and $content_translate_available"}
-                            <button type="button" class="layui-btn layui-btn-xs cl-translate-btn" data-lang="{$lc}" data-field="type_extend_lang" data-src="#type_extend_lang">{:lang('admin/vod/content_lang_translate_btn')}</button>
-                            {/if}
-                        </div>
-                    </div>
-                    <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-                        <label class="layui-form-label">{:lang('extend_year')}：</label>
-                        <div class="layui-input-block">
-                            <input type="text" class="layui-input" placeholder="{:lang('multi_separate_tip')}"
-                                id="{if condition="$lc eq $content_lang_default"}type_extend_year{else/}cl_{$lc}_type_extend_year{/if}"
-                                name="{if condition="$lc eq $content_lang_default"}type_extend[year]{else/}content_lang[{$lc}][type_extend][year]{/if}"
-                                value="{if condition="$lc eq $content_lang_default"}{$info.type_extend.year}{else/}{$content_lang_data[$lc]['type_extend']['year']|default=''}{/if}">
-                            {if condition="$lc neq $content_lang_default and $content_translate_available"}
-                            <button type="button" class="layui-btn layui-btn-xs cl-translate-btn" data-lang="{$lc}" data-field="type_extend_year" data-src="#type_extend_year">{:lang('admin/vod/content_lang_translate_btn')}</button>
-                            {/if}
-                        </div>
-                    </div>
-                    <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-                        <label class="layui-form-label">{:lang('admin/type/extend_star')}：</label>
-                        <div class="layui-input-block">
-                            <input type="text" class="layui-input" placeholder="{:lang('multi_separate_tip')}"
-                                id="{if condition="$lc eq $content_lang_default"}type_extend_star{else/}cl_{$lc}_type_extend_star{/if}"
-                                name="{if condition="$lc eq $content_lang_default"}type_extend[star]{else/}content_lang[{$lc}][type_extend][star]{/if}"
-                                value="{if condition="$lc eq $content_lang_default"}{$info.type_extend.star}{else/}{$content_lang_data[$lc]['type_extend']['star']|default=''}{/if}">
-                            {if condition="$lc neq $content_lang_default and $content_translate_available"}
-                            <button type="button" class="layui-btn layui-btn-xs cl-translate-btn" data-lang="{$lc}" data-field="type_extend_star" data-src="#type_extend_star">{:lang('admin/vod/content_lang_translate_btn')}</button>
-                            {/if}
-                        </div>
-                    </div>
-                    <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-                        <label class="layui-form-label">{:lang('admin/type/extend_director')}：</label>
-                        <div class="layui-input-block">
-                            <input type="text" class="layui-input" placeholder="{:lang('multi_separate_tip')}"
-                                id="{if condition="$lc eq $content_lang_default"}type_extend_director{else/}cl_{$lc}_type_extend_director{/if}"
-                                name="{if condition="$lc eq $content_lang_default"}type_extend[director]{else/}content_lang[{$lc}][type_extend][director]{/if}"
-                                value="{if condition="$lc eq $content_lang_default"}{$info.type_extend.director}{else/}{$content_lang_data[$lc]['type_extend']['director']|default=''}{/if}">
-                            {if condition="$lc neq $content_lang_default and $content_translate_available"}
-                            <button type="button" class="layui-btn layui-btn-xs cl-translate-btn" data-lang="{$lc}" data-field="type_extend_director" data-src="#type_extend_director">{:lang('admin/vod/content_lang_translate_btn')}</button>
-                            {/if}
-                        </div>
-                    </div>
-                    <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-                        <label class="layui-form-label">{:lang('admin/type/extend_state')}：</label>
-                        <div class="layui-input-block">
-                            <input type="text" class="layui-input" placeholder="{:lang('multi_separate_tip')}"
-                                id="{if condition="$lc eq $content_lang_default"}type_extend_state{else/}cl_{$lc}_type_extend_state{/if}"
-                                name="{if condition="$lc eq $content_lang_default"}type_extend[state]{else/}content_lang[{$lc}][type_extend][state]{/if}"
-                                value="{if condition="$lc eq $content_lang_default"}{$info.type_extend.state}{else/}{$content_lang_data[$lc]['type_extend']['state']|default=''}{/if}">
-                            {if condition="$lc neq $content_lang_default and $content_translate_available"}
-                            <button type="button" class="layui-btn layui-btn-xs cl-translate-btn" data-lang="{$lc}" data-field="type_extend_state" data-src="#type_extend_state">{:lang('admin/vod/content_lang_translate_btn')}</button>
-                            {/if}
-                        </div>
-                    </div>
-                    <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-                        <label class="layui-form-label">{:lang('admin/type/extend_version')}：</label>
-                        <div class="layui-input-block">
-                            <input type="text" class="layui-input" placeholder="{:lang('multi_separate_tip')}"
-                                id="{if condition="$lc eq $content_lang_default"}type_extend_version{else/}cl_{$lc}_type_extend_version{/if}"
-                                name="{if condition="$lc eq $content_lang_default"}type_extend[version]{else/}content_lang[{$lc}][type_extend][version]{/if}"
-                                value="{if condition="$lc eq $content_lang_default"}{$info.type_extend.version}{else/}{$content_lang_data[$lc]['type_extend']['version']|default=''}{/if}">
-                            {if condition="$lc neq $content_lang_default and $content_translate_available"}
-                            <button type="button" class="layui-btn layui-btn-xs cl-translate-btn" data-lang="{$lc}" data-field="type_extend_version" data-src="#type_extend_version">{:lang('admin/vod/content_lang_translate_btn')}</button>
-                            {/if}
-                        </div>
-                    </div>
+                    
+                    
+                    
+                    
+                    
+                    
+                    
                 </div>
                 {/volist}
             </div>
@@ -336,48 +232,13 @@
                 <input type="text" class="layui-input" value="{$info.type_extend.class}" placeholder="{:lang('multi_separate_tip')}" name="type_extend[class]" id="type_extend_class">
             </div>
         </div>
-        <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-            <label class="layui-form-label">{:lang('extend_area')}：</label>
-            <div class="layui-input-block">
-                <input type="text" class="layui-input" value="{$info.type_extend.area}" placeholder="{:lang('multi_separate_tip')}" name="type_extend[area]" id="type_extend_area">
-            </div>
-        </div>
-        <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-            <label class="layui-form-label">{:lang('extend_lang')}：</label>
-            <div class="layui-input-block">
-                <input type="text" class="layui-input" value="{$info.type_extend.lang}" placeholder="{:lang('multi_separate_tip')}" name="type_extend[lang]" id="type_extend_lang">
-            </div>
-        </div>
-        <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-            <label class="layui-form-label">{:lang('extend_year')}：</label>
-            <div class="layui-input-block">
-                <input type="text" class="layui-input" value="{$info.type_extend.year}" placeholder="{:lang('multi_separate_tip')}" name="type_extend[year]" id="type_extend_year">
-            </div>
-        </div>
-        <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-            <label class="layui-form-label">{:lang('admin/type/extend_star')}：</label>
-            <div class="layui-input-block">
-                <input type="text" class="layui-input" value="{$info.type_extend.star}" placeholder="{:lang('multi_separate_tip')}" name="type_extend[star]" id="type_extend_star">
-            </div>
-        </div>
-        <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-            <label class="layui-form-label">{:lang('admin/type/extend_director')}：</label>
-            <div class="layui-input-block">
-                <input type="text" class="layui-input" value="{$info.type_extend.director}" placeholder="{:lang('multi_separate_tip')}" name="type_extend[director]" id="type_extend_director">
-            </div>
-        </div>
-        <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-            <label class="layui-form-label">{:lang('admin/type/extend_state')}：</label>
-            <div class="layui-input-block">
-                <input type="text" class="layui-input" value="{$info.type_extend.state}" placeholder="{:lang('multi_separate_tip')}" name="type_extend[state]" id="type_extend_state">
-            </div>
-        </div>
-        <div class="layui-form-item vod-list" {if condition="$info.type_mid neq '1'"} style="display:none" {/if}>
-            <label class="layui-form-label">{:lang('admin/type/extend_version')}：</label>
-            <div class="layui-input-block">
-                <input type="text" class="layui-input" value="{$info.type_extend.version}" placeholder="{:lang('multi_separate_tip')}" name="type_extend[version]" id="type_extend_version">
-            </div>
-        </div>
+        
+        
+        
+        
+        
+        
+        
         {/if}
 
         <div class="layui-form-item center">
@@ -474,14 +335,6 @@
                 }
             }
         });
-
-
-        form.on('select(type_mid)', function(data){
-            selectOnChange(data.value);
-        });
-
-
-        selectOnChange({$info.type_mid});
 
         // 内容级多语言：单字段自动翻译（保存随主表单一起提交，不单独 ajax 保存）
         $('.cl-translate-btn').on('click', function () {
