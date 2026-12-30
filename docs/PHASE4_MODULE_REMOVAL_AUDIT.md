@@ -54,3 +54,17 @@ CI 覆盖：
 - JavaScript 语法检查。
 
 CI 不等同于真实站点安装/升级测试。生产部署前仍需在数据库副本上执行完整安装/升级和人工功能验证。
+
+
+## 前台公共标签方法回归修复（2026-12-30）
+
+精简后前台公共控制器曾缺少仍被业务控制器调用的标签方法，导致专题、文章分类和搜索页面出现未定义方法致命错误。已在 `application/common/controller/All.php` 恢复并按精简版边界实现：
+
+- `label_topic_index()`：专题列表分页上下文。
+- `label_topic_detail()`：专题详情数据及评论上下文。
+- `label_type()`：文章分类上下文，仅允许 `type_mid=2`，不执行会员组权限判断。
+- `label_search()`：搜索参数过滤、长度限制及模板参数赋值。
+
+调用审计范围：`application/index/controller/*.php` 与 `application/api/controller/*.php`。前台控制器中引用的 `label_*` 方法均可在公共父控制器中找到；API 基类调用的 `label_user()` 亦保留。专题、文章分类、文章搜索和专题搜索的缺失方法已补齐。
+
+CI：PHP 回归测试已通过；PHP 语法检查仍在运行。该静态调用审计不替代真实数据库安装及页面浏览器验收。
