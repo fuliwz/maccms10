@@ -16,7 +16,7 @@
 </head>
 <body class="art-detail-csr-body"
 	data-detail-id="{$param.id|default='0'}"
-	data-logged-user="{$GLOBALS['user']['user_id']|default='0'}">
+	>
     {include file="public/th" /}
 {php}$art_poster_class = (mac_tpl_art_cover() === 'h') ? 'mac-poster--h' : 'mac-poster--v';{/php}
 {assign name="isSingleRow" value="1"}

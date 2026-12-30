@@ -31,6 +31,8 @@ $forbiddenReader = [
     'isMemberLoggedIn',
     'waitForIdentityThenBootstrap',
     'mac_ulog_set',
+    'memberReadPages',
+    '身份未确认',
 ];
 foreach ($forbiddenReader as $needle) {
     if (strpos($reader, $needle) !== false) {
@@ -43,6 +45,7 @@ $forbiddenDetail = [
     "url('user/ulog_del')",
     'js-art-fav',
     'cdb-fav',
+    "data-logged-user",
 ];
 foreach ($forbiddenDetail as $needle) {
     if (strpos($detail, $needle) !== false) {

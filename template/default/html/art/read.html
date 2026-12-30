@@ -183,9 +183,6 @@ $curChapterTitle = !empty($curPageInfo['title']) ? $curPageInfo['title'] : '第'
         var curPage = parseInt('{$curPage}', 10) || 1;
         var curChapterTitle = '{$curChapterTitle}';
         var pageTotal = parseInt('{$pageTotal}', 10) || 1;
-        /* guest | member；身份未确认前不读写任一进度 */
-        var identityMode = '';
-        var memberReadPages = [];
 
         function applyFontSize(size){
             size = Math.max(minFont, Math.min(maxFont, size));

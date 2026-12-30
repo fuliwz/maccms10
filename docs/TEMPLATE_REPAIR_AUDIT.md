@@ -14,7 +14,7 @@ Align the novel reader and article detail templates with the Phase 4 slim-build 
   - Render selected article page content directly.
   - Remove the VIP/popedom upgrade gate and recharge modal include.
   - Remove member-only favorite controls and the member reading-history tracker.
-  - Remove member-authentication branching and calls to the removed `api.php/user/get_read_chapters` endpoint.
+  - Remove leftover member state and authentication branching, and calls to the removed `api.php/user/get_read_chapters` endpoint.
   - Keep chapter navigation, font-size preference, and guest reading progress in browser local storage.
   - Article-level password protection remains enforced by `application/index/controller/Art::read()` before this template is rendered.
 - `template/default/html/art/detail.html`
