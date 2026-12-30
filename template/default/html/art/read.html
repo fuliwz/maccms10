@@ -38,11 +38,6 @@ $curChapterTitle = !empty($curPageInfo['title']) ? $curPageInfo['title'] : '第'
             <div class="chapter-title">{$curChapterTitle} · {$curPage}/{$pageTotal}</div>
         </div>
         <div class="actions">
-            {if condition="$GLOBALS['config']['user']['status'] eq 1"}
-            <a class="icon-btn mac_ulog" href="javascript:;" data-type="2" data-mid="{$maccms.mid}" data-id="{$obj.art_id}" data-title="art_add_fav" title="加入收藏">
-                <i class="mac_fav_star" aria-hidden="true">☆</i>
-            </a>
-            {/if}
             <span class="icon-btn js-novel-catalog-toggle" id="novelCatalogTogglePc" data-title="art_read_toc" title="目录">
                 <i class="iconfont">&#xe640;</i>
             </span>
@@ -85,15 +80,9 @@ $curChapterTitle = !empty($curPageInfo['title']) ? $curPageInfo['title'] : '第'
                 <span>{$obj.art_time|date='Y-m-d',###}</span>
             </div>
             <article class="novel-content" id="novelContent">
-                {if condition="$popedom.code eq 1"}
                 <div>
                     {$curPageInfo.content|mac_url_content_img}
                 </div>
-                {else /}
-                <div class="novel-popedom-gate">
-                    {include file="widget/popedom_upgrade_gate"}
-                </div>
-                {/if}
             </article>
         </div>
     </main>
@@ -152,7 +141,6 @@ $curChapterTitle = !empty($curPageInfo['title']) ? $curPageInfo['title'] : '第'
     <span class="hl_history hide" data-name="{$obj.art_name}" data-link="{:mac_url('art/read',['id'=>$obj.art_id,'page'=>$curPage])}" data-pic="{$obj.art_pic|mac_url_img}" data-part="{$curChapterTitle}"></span>
 </div>
 
-{include file="widget/recharge_modal" /}
 {include file="public/foot"}
 <script>
     (function(){
@@ -251,39 +239,6 @@ $curChapterTitle = !empty($curPageInfo['title']) ? $curPageInfo['title'] : '第'
             return langText('art_read_chapter_ordinal', '第') + n + langText('art_read_chapter_unit', '章');
         }
 
-        function isMemberLoggedIn(){
-            try{
-                if(typeof MAC !== 'undefined' && MAC.User){
-                    if(Number(MAC.User.IsLogin) === 1){ return true; }
-                    if(typeof MAC.User.getAuthMe === 'function'){
-                        var me = MAC.User.getAuthMe();
-                        if(me && Number(me.is_login) === 1){ return true; }
-                    }
-                }
-            }catch(e){}
-            return false;
-        }
-
-        /* MAC.User.Init 在 $(ready) 且常异步 fetchAuthMe；未 emit 前 __authMe 为 undefined */
-        function isAuthReady(){
-            return typeof window.__authMe !== 'undefined';
-        }
-
-        function hasUserIdCookie(){
-            try{
-                if(typeof MAC !== 'undefined' && MAC.Cookie && typeof MAC.Cookie.Get === 'function'){
-                    var cid = MAC.Cookie.Get('user_id');
-                    return cid != null && String(cid).trim() !== '';
-                }
-            }catch(e){}
-            return false;
-        }
-
-        function apiUserUrl(path){
-            var base = (window.maccms && maccms.path) ? String(maccms.path).replace(/\/+$/, '') : '';
-            return (base ? base + '/' : '/') + 'api.php/user/' + String(path || '').replace(/^\/+/, '');
-        }
-
         function readProgress(){
             try{
                 var raw = window.localStorage.getItem(STORAGE_KEY_PROGRESS);
@@ -357,84 +312,6 @@ $curChapterTitle = !empty($curPageInfo['title']) ? $curPageInfo['title'] : '第'
             }
         }
 
-        function loadMemberReadChapters(){
-            memberReadPages = normalizeReadPages([curPage]);
-            applyProgressUI({
-                page: curPage,
-                title: curChapterTitle,
-                readPages: memberReadPages
-            });
-            var url = apiUserUrl('get_read_chapters') + '?mid=2&rid=' + encodeURIComponent(String(artId)) + '&sid=1';
-            var req;
-            if(window.fetch){
-                req = fetch(url, { credentials: 'same-origin' }).then(function(r){ return r.json(); });
-            }else{
-                req = $.ajax({ url: url, dataType: 'json', xhrFields: { withCredentials: true } });
-            }
-            req.then(function(res){
-                if(identityMode !== 'member'){ return; }
-                if(!(res && Number(res.code) === 1 && res.info)){ return; }
-                var serverPages = normalizeReadPages(res.info.read_chapters);
-                memberReadPages = mergeReadPages(serverPages, [curPage]);
-                /* 当前章优先：ajax_ulog 写入与 get_read_chapters 并发时，
-                   last_chapter 可能仍是上一章；本页「继续阅读」以 curPage 为准。 */
-                applyProgressUI({
-                    page: curPage,
-                    title: curChapterTitle,
-                    readPages: memberReadPages
-                });
-            }, function(){});
-        }
-
-        function bootstrapProgress(){
-            if(identityMode){ return; }
-            memberReadPages = [];
-            if(isMemberLoggedIn()){
-                identityMode = 'member';
-                loadMemberReadChapters();
-                return;
-            }
-            /* 身份未确认：禁止读写访客 localStorage，避免会员误入访客通道 */
-            if(!isAuthReady()){ return; }
-            identityMode = 'guest';
-            saveProgress(curPage, curChapterTitle);
-            applyProgressUI(readProgress());
-        }
-
-        function waitForIdentityThenBootstrap(){
-            if(isMemberLoggedIn() || isAuthReady()){
-                bootstrapProgress();
-                return;
-            }
-            var settled = false;
-            function finish(){
-                if(settled){ return; }
-                settled = true;
-                try{ document.removeEventListener('mac:auth-me-ready', onAuthReady); }catch(e){}
-                if(identityMode){ return; }
-                if(isMemberLoggedIn()){
-                    bootstrapProgress();
-                    return;
-                }
-                if(isAuthReady()){
-                    bootstrapProgress();
-                    return;
-                }
-                /* 超时仍未 ready：有 user_id cookie 则走会员（只读 API，不写访客 key），否则访客 */
-                if(hasUserIdCookie()){
-                    identityMode = 'member';
-                    loadMemberReadChapters();
-                }else{
-                    identityMode = 'guest';
-                    saveProgress(curPage, curChapterTitle);
-                    applyProgressUI(readProgress());
-                }
-            }
-            function onAuthReady(){ finish(); }
-            try{ document.addEventListener('mac:auth-me-ready', onAuthReady); }catch(e){}
-            setTimeout(finish, 3000);
-        }
-
         var savedFont = parseInt(window.localStorage ? window.localStorage.getItem(STORAGE_KEY_FONT) : defaultFont, 10);
         if(isNaN(savedFont)){ savedFont = defaultFont; }
         var currentFont = applyFontSize(savedFont);
@@ -455,7 +332,8 @@ $curChapterTitle = !empty($curPageInfo['title']) ? $curPageInfo['title'] : '第'
         $('#novelCatalog').on('click', '[data-close="1"]', function(){ closeCatalog(); });
         $(document).on('keydown', function(e){ if(e && e.key === 'Escape'){ closeCatalog(); } });
 
-        waitForIdentityThenBootstrap();
+        saveProgress(curPage, curChapterTitle);
+        applyProgressUI(readProgress());
 
         $('#artBackBtn, #artBackBtnPc, [data-back-detail="1"]').on('click', function(e){
             e.preventDefault();
@@ -473,7 +351,6 @@ $curChapterTitle = !empty($curPageInfo['title']) ? $curPageInfo['title'] : '第'
         });
     })();
 </script>
-<div class="mac_ulog_set hide" data-mid="{$maccms.mid}" data-id="{$obj.art_id}" data-sid="1" data-nid="{$curPage}" data-type="4"></div>
 {include file="public/site_card_modal" /}
 </body>
 </html>
