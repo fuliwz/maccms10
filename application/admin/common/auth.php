@@ -204,48 +204,6 @@ return array (
         'controller' => 'topic',
         'action' => 'field',
       ),
-      39 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/task'),
-        'controller' => 'task',
-        'action' => 'data',
-      ),
-      3901 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('add'),
-        'controller' => 'task',
-        'action' => 'info',
-      ),
-      3902 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('del'),
-        'controller' => 'task',
-        'action' => 'del',
-      ),
-      3903 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('status'),
-        'controller' => 'task',
-        'action' => 'field',
-      ),
-      3904 =>
-      array (
-        'show' => 1,
-        'name' => lang('menu/task_log'),
-        'controller' => 'task',
-        'action' => 'log',
-      ),
-      3905 =>
-      array (
-        'show' => 0,
-        'name' => '--'.lang('del'),
-        'controller' => 'task',
-        'action' => 'log_del',
-      ),
       38 =>
       array (
         'show' => 1,

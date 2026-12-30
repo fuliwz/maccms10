@@ -2,7 +2,7 @@ name: PHP syntax
 
 on:
   push:
-    branches: [master]
+    branches: [master, 'work/lite-content-only']
   pull_request:
     branches: [master]
 
