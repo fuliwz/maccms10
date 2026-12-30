@@ -1,8 +1,6 @@
 <?php
 namespace app\index\controller;
 
-use app\common\util\AiChatRateLimit;
-use app\common\util\AiChatService;
 use app\common\util\ApiMeilisearchSuggest;
 use app\common\util\MeilisearchService;
 use app\common\util\SearchService;
@@ -962,7 +960,7 @@ class Ajax extends Base
     public function verify_check()
     {
         $param = input();
-        if(!in_array($param['type'],['search','show','ai_chat'])){
+        if(!in_array($param['type'],['search','show'])){
             return ['code' => 1001, 'msg' => lang('param_err')];
         }
 
@@ -970,186 +968,8 @@ class Ajax extends Base
             return ['code' => 1002, 'msg' => lang('verify_err')];
         }
         session($param['type'].'_verify','1');
-        if ($param['type'] === 'ai_chat') {
-            $sid = (string)session_id();
-            if ($sid !== '') {
-                \app\common\util\AiChatRateLimit::resetSession($sid);
-            }
-        }
         return json(['code'=>1,'msg'=>lang('ok')]);
     }
 
     // AI chat search endpoint for custom chat template
-    public function ai_chat()
-    {
-        $service = new AiChatService();
-        $payload = $this->readAiChatPayload();
-        $token = isset($payload['__token__']) ? (string)$payload['__token__'] : '';
-        $sessionToken = (string)session('__token__');
-        if ($token === '' || $sessionToken === '' || !$this->safeHashEquals($sessionToken, $token)) {
-            return json([
-                'code' => 1002,
-                'msg' => lang('token_err'),
-                'data' => $service->emptyPayload()
-            ]);
-        }
-
-        $question = trim(mac_filter_xss((string)$payload['question']));
-        $mid = intval($payload['mid']);
-        $limit = intval($payload['limit']);
-
-        if ($question === '') {
-            return json([
-                'code' => 1001,
-                'msg' => 'question is empty',
-                'data' => $service->emptyPayload()
-            ]);
-        }
-
-        $aiCfg = config('maccms.ai_search');
-        if (!is_array($aiCfg)) {
-            $aiCfg = [];
-        }
-        $maxChars = intval(isset($aiCfg['max_question_chars']) ? $aiCfg['max_question_chars'] : 800);
-        if ($maxChars > 0 && mb_strlen($question, 'UTF-8') > $maxChars) {
-            return json([
-                'code' => 1003,
-                'msg' => 'question exceeds maximum length',
-                'data' => $service->emptyPayload()
-            ]);
-        }
-
-        $rl = AiChatRateLimit::checkHit(mac_get_client_ip(), $aiCfg);
-        if (!$rl['allowed']) {
-            $retry = max(1, intval($rl['retry_after']));
-            header('HTTP/1.1 429 Too Many Requests');
-            header('Retry-After: '.$retry);
-
-            return json([
-                'code' => 429,
-                'msg' => 'Too many requests. Please try again in '.$retry.' seconds.',
-                'data' => array_merge($service->emptyPayload(), ['retry_after' => $retry])
-            ]);
-        }
-
-        // --- Auth gate: default require_login; anonymous captcha when allowed ---
-        $requireLogin = (string)(isset($aiCfg['require_login']) ? $aiCfg['require_login'] : '1');
-        $userId = intval(isset($GLOBALS['user']['user_id']) ? $GLOBALS['user']['user_id'] : 0);
-        $isAnon = ($userId <= 0);
-        if ($requireLogin === '1' && $isAnon) {
-            return json([
-                'code' => 1003,
-                'msg' => lang('index/no_login'),
-                'data' => $service->emptyPayload()
-            ]);
-        }
-        if ($isAnon) {
-            $anonAfter = intval(isset($aiCfg['anon_captcha_after']) ? $aiCfg['anon_captcha_after'] : 10);
-            if ($anonAfter > 0) {
-                $sessCheck = AiChatRateLimit::checkSession((string)session_id(), $aiCfg);
-                if (!$sessCheck['allowed']) {
-                    $verified = (string)session('ai_chat_verify');
-                    if ($verified !== '1') {
-                        return json([
-                            'code' => 1004,
-                            'msg' => lang('index/ai_chat_captcha_required'),
-                            'data' => array_merge($service->emptyPayload(), ['captcha_required' => true, 'retry_after' => max(1, intval($sessCheck['retry_after']))])
-                        ]);
-                    }
-                }
-            }
-        }
-
-        // --- Global daily budget (IP-agnostic) ---
-        $budget = AiChatRateLimit::checkDailyBudget($aiCfg);
-        if (!$budget['allowed']) {
-            header('HTTP/1.1 503 Service Unavailable');
-            return json([
-                'code' => 5031,
-                'msg' => lang('index/ai_chat_daily_exceeded'),
-                'data' => array_merge($service->emptyPayload(), ['daily_exceeded' => true, 'used' => intval($budget['used']), 'limit' => intval($budget['limit'])])
-            ]);
-        }
-
-        // --- Circuit breaker ---
-        $circuit = AiChatRateLimit::checkCircuit($aiCfg);
-        if (!$circuit['closed']) {
-            header('HTTP/1.1 503 Service Unavailable');
-            return json([
-                'code' => 5032,
-                'msg' => lang('index/ai_chat_circuit_open'),
-                'data' => array_merge($service->emptyPayload(), ['circuit_open' => true])
-            ]);
-        }
-
-        if (!in_array($mid, [0,1,2,3,8,9,11,12,13], true)) {
-            $mid = 0;
-        }
-        if ($limit < 1) {
-            $limit = 6;
-        } elseif ($limit > 12) {
-            $limit = 12;
-        }
-
-        try {
-            $chatPayload = $service->buildPayload($question, $mid, $limit);
-        } catch (\Throwable $e) {
-            return json([
-                'code' => 5001,
-                'msg' => 'ai_chat payload build failed',
-                'data' => $service->emptyPayload()
-            ]);
-        }
-
-        return json([
-            'code' => 1,
-            'msg' => 'ok',
-            'data' => $chatPayload
-        ]);
-    }
-
-    private function readAiChatPayload()
-    {
-        $payload = input('post.');
-        if (!is_array($payload)) {
-            $payload = [];
-        }
-
-        $raw = file_get_contents('php://input');
-        if (!empty($raw)) {
-            $json = json_decode($raw, true);
-            if (is_array($json)) {
-                $payload = array_merge($payload, $json);
-            }
-        }
-
-        return [
-            'question' => isset($payload['question']) ? $payload['question'] : $this->_param['wd'],
-            'mid' => isset($payload['mid']) ? $payload['mid'] : $this->_param['mid'],
-            'limit' => isset($payload['limit']) ? $payload['limit'] : $this->_param['limit'],
-            'session_id' => isset($payload['session_id']) ? $payload['session_id'] : '',
-            '__token__' => isset($payload['__token__']) ? $payload['__token__'] : '',
-        ];
-    }
-
-
-    private function safeHashEquals($knownString, $userString)
-    {
-        if (function_exists('hash_equals')) {
-            return hash_equals((string)$knownString, (string)$userString);
-        }
-        $a = (string)$knownString;
-        $b = (string)$userString;
-        $lenA = strlen($a);
-        $lenB = strlen($b);
-        if ($lenA !== $lenB) {
-            return false;
-        }
-        $res = 0;
-        for ($i = 0; $i < $lenA; $i++) {
-            $res |= ord($a[$i]) ^ ord($b[$i]);
-        }
-        return $res === 0;
-    }
-
 }
