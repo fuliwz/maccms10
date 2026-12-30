@@ -36,6 +36,7 @@ $checks = [
     'application/index/controller/Index.php' => ['publish_group', 'PublishPage'],
     'application/admin/view_new/system/config.html' => ['site_publish_status', 'publish-groups-container'],
     'application/admin/view_new/system/configupload.html' => ['config_tab_url', 'config_tab_play', 'form_action_configplay'],
+    'application/index/controller/Ajax.php' => ["model('Vod')", "model('Manga')", "model('Website')", 'guess_manga', 'home_hot_tab', 'mac_url_vod_detail', 'mac_url_manga_detail', 'mac_url_actor_detail', 'mac_url_role_detail'],
 ];
 foreach ($checks as $relative => $needles) {
     $path = $root . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $relative);
