@@ -53,3 +53,20 @@ foreach ($checks as $relative => $needles) {
     }
 }
 echo "[no_legacy_modules] passed\n";
+
+$artModel = file_get_contents($root . '/application/common/model/Art.php');
+if (strpos($artModel, "model('Group')") !== false || strpos($artModel, 'popedom_filter') !== false || strpos($artModel, 'mac_get_vip_exclusive_type_ids') !== false) {
+    fwrite(STDERR, "[no_legacy_modules] Art model still depends on member groups or VIP gating\n");
+    exit(1);
+}
+$allController = file_get_contents($root . '/application/common/controller/All.php');
+$userStart = strpos($allController, 'protected function label_user()');
+$userEnd = strpos($allController, 'protected function label_comment()', $userStart);
+$userBlock = $userStart !== false && $userEnd !== false ? substr($allController, $userStart, $userEnd - $userStart) : '';
+$artStart = strpos($allController, 'protected function label_art_detail');
+$artEnd = strpos($allController, 'protected function ', $artStart + 30);
+$artBlock = $artStart !== false && $artEnd !== false ? substr($allController, $artStart, $artEnd - $artStart) : '';
+if (strpos($userBlock, "model('User')") !== false || strpos($userBlock, "model('Group')") !== false || strpos($artBlock, 'check_user_popedom') !== false) {
+    fwrite(STDERR, "[no_legacy_modules] public article access still depends on membership\n");
+    exit(1);
+}

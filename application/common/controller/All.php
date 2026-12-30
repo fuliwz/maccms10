@@ -274,66 +274,29 @@ polyfill;
 
     protected function label_user()
     {
-        // api 模块需填充 $GLOBALS['user']，供 check_user_popedom 等与前台一致的阅读权限判断
-        if (ENTRANCE != 'index' && ENTRANCE != 'api') {
+        if (ENTRANCE !== 'index' && ENTRANCE !== 'api') {
             return;
         }
-        $user_id = intval(cookie('user_id'));
-        $user_name = cookie('user_name');
-        $user_check = cookie('user_check');
 
-        $user = ['user_id'=>0,'user_name'=>lang('controller/visitor'),'user_portrait'=>'static_new/images/touxiang.png','group_id'=>1,'points'=>0];
-        $group_list = model('Group')->getCache();
-
-        $has_cookie_auth = !empty($user_id) && !empty($user_name) && !empty($user_check);
-        // API 同时支持 Bearer JWT；即使没有 Cookie 也必须执行 checkLogin，
-        // 让后续 check_user_popedom 与接口控制器使用同一个已验证身份。
-        if($has_cookie_auth || ENTRANCE == 'api'){
-            $res = model('User')->checkLogin();
-            if($res['code'] == 1){
-                $user = $res['info'];
-            }
-            else{
-                if ($has_cookie_auth) {
-                    cookie('user_id','0');
-                    cookie('user_name',lang('controller/visitor'));
-                    cookie('user_check','');
-                }
-                $user['group'] = $group_list[1];
-            }
-        }
-        else{
-            $user['group'] = $group_list[1];
-        }
-        // 顶栏 VIP 徽标等：与会员组逻辑一致（付费组 max(group_id)>=3），不依赖未使用的 is_member cookie
-        $user['vip_nav'] = 0;
-        if (!empty($user['user_id']) && !empty($user['group_id'])) {
-            $gids = array_map('intval', explode(',', (string)$user['group_id']));
-            $gids = array_filter($gids);
-            if (!empty($gids) && max($gids) >= 3) {
-                $user['vip_nav'] = 1;
-            }
-        }
-        if (!empty(cookie('is_member'))) {
-            $user['vip_nav'] = 1;
-        }
-        if (defined('ENTRANCE') && ENTRANCE === 'index') {
-            $user = \app\common\util\MemberPreviewMock::applyToUser($user);
-        }
+        // 前台会员中心已移除，小说与图片内容统一按公开内容处理。
+        $user = [
+            'user_id' => 0,
+            'user_name' => lang('controller/visitor'),
+            'user_portrait' => 'static_new/images/touxiang.png',
+            'group_id' => 1,
+            'group' => ['group_id' => 1, 'group_name' => lang('controller/visitor')],
+            'points' => 0,
+            'vip_nav' => 0,
+        ];
         $GLOBALS['user'] = $user;
-        $this->assign('user',$user);
+        $this->assign('user', $user);
 
-        // 为已登录用户生成 session 内稳定的 CSRF token（非一次性销毁，适配 AJAX 场景）
-        if (!empty($user['user_id']) && !session('?csrf_token')) {
+        // 游客评论等公开表单仍使用 CSRF token。
+        if (!session('?csrf_token')) {
             session('csrf_token', bin2hex(random_bytes(16)));
         }
-        $csrfToken = '';
-        if (session('?csrf_token')) {
-            $csrfToken = (string)session('csrf_token');
-            // 通过 cookie 暴露给前端（双重提交模式），非 httponly 以便 JS 读取
-            // SameSite 由 app_end 的 CookieSameSite 行为统一补写，读取 config.cookie.samesite
-            cookie('csrf_token', $csrfToken, ['httponly' => false]);
-        }
+        $csrfToken = (string) session('csrf_token');
+        cookie('csrf_token', $csrfToken, ['httponly' => false]);
         $this->assign('csrf_token', $csrfToken);
     }
 
@@ -611,13 +574,11 @@ polyfill;
             $info['art_tpl'] = $info['type']['type_tpl_detail'];
         }
 
-        if($view <2) {
-            if ($fullPointsPopedom) {
-                $popedom = $this->check_user_popedom($info['type_id'], 3, $param, 'art_read', $info);
-                $this->assign('popedom',$popedom);
+        // 小说章节和图片图集均为公开内容，不检查会员组、积分或 VIP 权限。
+        $popedom = ['code' => 1, 'msg' => 'ok', 'trysee' => 0, 'points' => 0];
+        $this->assign('popedom', $popedom);
 
-                if($popedom['code']>1){
-                    $this->assign('obj',$info);
+        $this->assign('obj',$info);
                 }
             } else {
                 $popedom = $this->check_user_popedom($info['type_id'], 2);
