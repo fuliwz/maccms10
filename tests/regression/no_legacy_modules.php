@@ -30,8 +30,9 @@ foreach ($forbidden as $relative) {
 $checks = [
     'application/admin/common/auth.php' => ["'controller' => 'vod'", "'controller' => 'vodserver'", 'configconnect'],
     'application/route.php' => ['vodtype/', 'voddetail/', 'vodplay/', 'roleshow/', 'publish-<id>'],
-    'application/admin/controller/System.php' => ['function configuser(', 'function configpay(', 'function configconnect(', 'function configplay('],
+    'application/admin/controller/System.php' => ['function configuser(', 'function configpay(', 'function configconnect(', 'function configplay(', 'search_vod_rule', 'vod_search_optimise'],
     'application/admin/controller/Collect.php' => ['function vod('],
+    'application/admin/view_new/system/configcollect.html' => ['collect[vod]', 'collect[actor]', 'collect[manga]', 'collect[website]'],
     'application/admin/controller/System.php' => ['site_publish_groups', 'PublishPage'],
     'application/index/controller/Index.php' => ['publish_group', 'PublishPage'],
     'application/admin/view_new/system/config.html' => ['site_publish_status', 'publish-groups-container'],

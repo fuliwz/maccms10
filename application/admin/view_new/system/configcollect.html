@@ -76,9 +76,12 @@
                     <div class="layui-form-item">
                         <label class="layui-form-label">更新字段</label>
                         <div class="layui-input-block">
-                            {foreach name="['a'=>'正文','b'=>'作者','c'=>'来源','d'=>'图片','e'=>'标签','f'=>'简介']" item="label" key="key"}
-                            <input type="checkbox" lay-skin="primary" name="collect[art][uprule][]" value="{$key}" title="{$label}" {if condition="strpos($config['collect']['art']['uprule'],$key) !== false"}checked{/if}>
-                            {/foreach}
+                            <input type="checkbox" lay-skin="primary" name="collect[art][uprule][]" value="a" title="正文" {if condition="strpos($config['collect']['art']['uprule'],'a') !== false"}checked{/if}>
+                            <input type="checkbox" lay-skin="primary" name="collect[art][uprule][]" value="b" title="作者" {if condition="strpos($config['collect']['art']['uprule'],'b') !== false"}checked{/if}>
+                            <input type="checkbox" lay-skin="primary" name="collect[art][uprule][]" value="c" title="来源" {if condition="strpos($config['collect']['art']['uprule'],'c') !== false"}checked{/if}>
+                            <input type="checkbox" lay-skin="primary" name="collect[art][uprule][]" value="d" title="图片" {if condition="strpos($config['collect']['art']['uprule'],'d') !== false"}checked{/if}>
+                            <input type="checkbox" lay-skin="primary" name="collect[art][uprule][]" value="e" title="标签" {if condition="strpos($config['collect']['art']['uprule'],'e') !== false"}checked{/if}>
+                            <input type="checkbox" lay-skin="primary" name="collect[art][uprule][]" value="f" title="简介" {if condition="strpos($config['collect']['art']['uprule'],'f') !== false"}checked{/if}
                         </div>
                     </div>
                     <div class="layui-form-item">
