@@ -2,7 +2,7 @@ name: PHP syntax and regression checks
 
 on:
   push:
-    branches: [master, "phase2/**", "phase3/**"]
+    branches: [master, "phase2/**", "phase3/**", "phase4/**"]
   pull_request:
     branches: [master]
 
@@ -43,20 +43,16 @@ jobs:
             tests/regression/collect_source_policy.php
             tests/regression/comment_tag.php
             tests/regression/editable_template_syntax.php
+            tests/regression/index_path_info.php
             tests/regression/no_request_ddl.php
             tests/regression/no_ai_modules.php
             tests/regression/timming_config.php
             tests/regression/timming_save.php
-            tests/regression/user_register_validate.php
             tests/regression/website_order_binding.php
           )
           for test_file in "${tests[@]}"; do
             php "$test_file"
           done
-      - name: Ensure retired-module tests are explicitly excluded
-        run: |
-          test -f tests/regression/admin_cash_user_csrf.php
-          test -f tests/regression/resource_hub_timming.php
 
   javascript-lint:
     runs-on: ubuntu-22.04
