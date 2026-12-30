@@ -114,12 +114,6 @@ return array (
     array (
     ),
   ),
-  'roleshow/<by?>-<letter?>-<level?>-<order?>-<page?>-<rid?>' => 
-  array (
-    0 => 'role/show',
-    1 => 
-    array (
-    ),
     2 => 
     array (
     ),
