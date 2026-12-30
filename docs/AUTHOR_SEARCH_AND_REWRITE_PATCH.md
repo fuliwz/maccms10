@@ -13,7 +13,7 @@ This change restores clean URL rewriting and adds author-based article discovery
 ## Rewrite rules
 
 - Apache: copy the repository-root `.htaccess` into the website document root.
-- Nginx (宝塔): include `nginx-rewrite.conf` inside the site's existing `server { }` block, preserving the current PHP-FPM and static-file locations, then test and reload Nginx.
-- The Nginx file is a location snippet, not a complete virtual-host configuration.
+- Nginx (宝塔): add the directives from `nginx-rewrite.conf` inside the site's existing `location / { }` block (or include that file from inside the existing block). Do not add a duplicate `location /` block. Preserve the current PHP-FPM and static-file locations, then test and reload Nginx.
+- The Nginx file is a location-body snippet, not a complete virtual-host configuration.
 
 After replacing the listed PHP/template/JS files, clear the ThinkPHP runtime cache and browser cache. Do not reinstall the CMS or import install.sql.

@@ -2166,17 +2166,15 @@ diff --git a/.htaccess b/.htaccess
 diff --git a/nginx-rewrite.conf b/nginx-rewrite.conf
 --- /dev/null
 +++ b/nginx-rewrite.conf
-@@ -0,0 +1,11 @@
-+# Include this file inside the site's server { } block.
-+# Keep the existing PHP-FPM location and static-file handling in your vhost.
-+location / {
-+    if (!-e $request_filename) {
-+        rewrite ^/index.php(.*)$ /index.php?s=$1 last;
-+        rewrite ^/admin.php(.*)$ /admin.php?s=$1 last;
-+        rewrite ^/api.php(.*)$ /api.php?s=$1 last;
-+        rewrite ^(.*)$ /index.php?s=$1 last;
-+        break;
-+    }
+@@ -0,0 +1,9 @@
++# Paste these directives into the site's existing location / { } block,
++# or include this file from inside that existing location block.
++# Do not add a second location / block to the same server.
++if (!-e $request_filename) {
++    rewrite ^/index.php(.*)$ /index.php?s=$1 last;
++    rewrite ^/admin.php(.*)$ /admin.php?s=$1 last;
++    rewrite ^/api.php(.*)$ /api.php?s=$1 last;
++    rewrite ^(.*)$ /index.php?s=$1 last;
 +}
 diff --git a/template/default/html/art/author.html b/template/default/html/art/author.html
 --- /dev/null
@@ -2273,7 +2271,7 @@ diff --git a/tests/regression/author_search_and_rewrite.php b/tests/regression/a
 +    }
 +}
 +
-+if (strpos($model, "['art_author'] = ['eq', $author]") === false) {
++if (strpos($model, '$where[\\'art_author\\'] = [\\'eq\\', $author]') === false) {
 +    throw new RuntimeException('Author must filter the existing art_author column exactly');
 +}
 +
@@ -2297,7 +2295,7 @@ diff --git a/docs/AUTHOR_SEARCH_AND_REWRITE_PATCH.md b/docs/AUTHOR_SEARCH_AND_RE
 +## Rewrite rules
 +
 +- Apache: copy the repository-root `.htaccess` into the website document root.
-+- Nginx (宝塔): include `nginx-rewrite.conf` inside the site's existing `server { }` block, preserving the current PHP-FPM and static-file locations, then test and reload Nginx.
-+- The Nginx file is a location snippet, not a complete virtual-host configuration.
++- Nginx (宝塔): add the directives from `nginx-rewrite.conf` inside the site's existing `location / { }` block (or include that file from inside the existing block). Do not add a duplicate `location /` block. Preserve the current PHP-FPM and static-file locations, then test and reload Nginx.
++- The Nginx file is a location-body snippet, not a complete virtual-host configuration.
 +
 +After replacing the listed PHP/template/JS files, clear the ThinkPHP runtime cache and browser cache. Do not reinstall the CMS or import install.sql.
