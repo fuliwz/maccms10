@@ -37,7 +37,8 @@ foreach ($checks as [$content, $needle, $label]) {
     }
 }
 
-if (strpos($model, '$where[\\'art_author\\'] = [\\'eq\\', $author]') === false) {
+$authorFilterNeedle = '$where[' . "'art_author'" . '] = [' . "'eq'" . ', $author]';
+if (strpos($model, $authorFilterNeedle) === false) {
     throw new RuntimeException('Author must filter the existing art_author column exactly');
 }
 

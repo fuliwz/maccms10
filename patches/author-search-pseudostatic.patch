@@ -2231,7 +2231,7 @@ diff --git a/template/default/html/art/author.html b/template/default/html/art/a
 diff --git a/tests/regression/author_search_and_rewrite.php b/tests/regression/author_search_and_rewrite.php
 --- /dev/null
 +++ b/tests/regression/author_search_and_rewrite.php
-@@ -0,0 +1,44 @@
+@@ -0,0 +1,45 @@
 +<?php
 +declare(strict_types=1);
 +
@@ -2271,7 +2271,8 @@ diff --git a/tests/regression/author_search_and_rewrite.php b/tests/regression/a
 +    }
 +}
 +
-+if (strpos($model, '$where[\\'art_author\\'] = [\\'eq\\', $author]') === false) {
++$authorFilterNeedle = '$where[' . "'art_author'" . '] = [' . "'eq'" . ', $author]';
++if (strpos($model, $authorFilterNeedle) === false) {
 +    throw new RuntimeException('Author must filter the existing art_author column exactly');
 +}
 +
