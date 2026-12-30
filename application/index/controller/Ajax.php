@@ -971,5 +971,4 @@ class Ajax extends Base
         return json(['code'=>1,'msg'=>lang('ok')]);
     }
 
-    // AI chat search endpoint for custom chat template
 }
