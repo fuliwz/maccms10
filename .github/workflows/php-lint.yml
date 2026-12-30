@@ -4,7 +4,7 @@ on:
   push:
     branches: [master, lite]
   pull_request:
-    branches: [master]
+    branches: [master, lite]
 
 jobs:
   php-lint:
