@@ -249,16 +249,8 @@ class Index extends Base
         }
 
         $url = url($url);
-    $mid = 1;
-    if ($tab == 'art') {
-        $mid = 2;
-    } elseif ($tab == 'actor') {
-        $mid = 8;
-    } elseif ($tab == 'website') {
-        $mid = 11;
-    } elseif ($tab == 'manga') {
-        $mid = 12;
-    }
+    // 精简版仅保留文章（小说 / 图片）内容分类。
+    $mid = 2;
         $this->assign('mid', $mid);
 
         if ($tpl == 'select_type') {
@@ -814,9 +806,7 @@ class Index extends Base
         $todayEnd = $todayStart + 86399;
 
         return [
-            'vod_count' => number_format((int)model('Vod')->count(), 0, '.', ','),
             'art_count' => number_format((int)model('Art')->count(), 0, '.', ','),
-            'today_vod_count' => number_format((int)model('Vod')->where('vod_time', 'between', $todayStart . ',' . $todayEnd)->count(), 0, '.', ','),
             'today_art_count' => number_format((int)model('Art')->where('art_time', 'between', $todayStart . ',' . $todayEnd)->count(), 0, '.', ','),
         ];
     }

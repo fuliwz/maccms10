@@ -1,37 +1,17 @@
 {include file="../../../application/admin/view_new/public/head" /}
 
 <div class="page-container main-body space-y-5">
-    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div class="cont-Card-body">
             <div class="cont-Card-info">
-                <h2 class="cont-Card-H2">{:lang('menu/vod_data')}</h2>
-                <div class="cont-Card-textinfo">
-                    <h3 class="cont-Card-H3">{$dashboard_data['vod_count']}</h3>
-                </div>
+                <h2 class="cont-Card-H2">小说 / 图片内容总数</h2>
+                <div class="cont-Card-textinfo"><h3 class="cont-Card-H3">{$dashboard_data['art_count']}</h3></div>
             </div>
         </div>
         <div class="cont-Card-body">
             <div class="cont-Card-info">
-                <h2 class="cont-Card-H2">{:lang('menu/art_data')}</h2>
-                <div class="cont-Card-textinfo">
-                    <h3 class="cont-Card-H3">{$dashboard_data['art_count']}</h3>
-                </div>
-            </div>
-        </div>
-        <div class="cont-Card-body">
-            <div class="cont-Card-info">
-                <h2 class="cont-Card-H2">今日新增视频</h2>
-                <div class="cont-Card-textinfo">
-                    <h3 class="cont-Card-H3">{$dashboard_data['today_vod_count']}</h3>
-                </div>
-            </div>
-        </div>
-        <div class="cont-Card-body">
-            <div class="cont-Card-info">
-                <h2 class="cont-Card-H2">今日新增文章</h2>
-                <div class="cont-Card-textinfo">
-                    <h3 class="cont-Card-H3">{$dashboard_data['today_art_count']}</h3>
-                </div>
+                <h2 class="cont-Card-H2">今日新增内容</h2>
+                <div class="cont-Card-textinfo"><h3 class="cont-Card-H3">{$dashboard_data['today_art_count']}</h3></div>
             </div>
         </div>
     </div>
@@ -42,15 +22,11 @@
             <div class="grid grid-cols-2 gap-4">
                 <div class="rounded-lg bg-gray-50 p-4">
                     <div class="text-sm text-gray-500">CPU</div>
-                    <div class="text-xl font-semibold mt-1">
-                        {if condition="!empty($os_data['cpu_usage'])"}{$os_data['cpu_usage']}%{else /}—{/if}
-                    </div>
+                    <div class="text-xl font-semibold mt-1">{if condition="!empty($os_data['cpu_usage'])"}{$os_data['cpu_usage']}%{else /}—{/if}</div>
                 </div>
                 <div class="rounded-lg bg-gray-50 p-4">
                     <div class="text-sm text-gray-500">RAM</div>
-                    <div class="text-xl font-semibold mt-1">
-                        {if condition="!empty($os_data['mem_usage'])"}{$os_data['mem_usage']}%{else /}—{/if}
-                    </div>
+                    <div class="text-xl font-semibold mt-1">{if condition="!empty($os_data['mem_usage'])"}{$os_data['mem_usage']}%{else /}—{/if}</div>
                 </div>
                 <div class="rounded-lg bg-gray-50 p-4">
                     <div class="text-sm text-gray-500">{:lang('admin/index/welcome/filed_last_login_time')}</div>
