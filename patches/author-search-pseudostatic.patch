@@ -1,0 +1,2303 @@
+diff --git a/application/route.php b/application/route.php
+--- a/application/route.php
++++ b/application/route.php
+@@ -1,207 +1,218 @@
+-<?php
+-return array (
+-  '__pattern__' => 
+-  array (
+-    'id' => '[\\s\\S]*?',
+-    'ids' => '[\\s\\S]*?',
+-    'wd' => '[\\s\\S]*',
+-    'en' => '[\\s\\S]*?',
+-    'state' => '[\\s\\S]*?',
+-    'area' => '[\\s\\S]*',
+-    'year' => '[\\s\\S]*?',
+-    'lang' => '[\\s\\S]*?',
+-    'letter' => '[\\s\\S]*?',
+-    'director' => '[\\s\\S]*?',
+-    'tag' => '[\\s\\S]*?',
+-    'class' => '[\\s\\S]*?',
+-    'order' => '[\\s\\S]*?',
+-    'by' => '[\\s\\S]*?',
+-    'file' => '[\\s\\S]*?',
+-    'name' => '[\\s\\S]*?',
+-    'url' => '[\\s\\S]*?',
+-    'type' => '[\\s\\S]*?',
+-    'version' => '[\\s\\S]*?',
+-    'page' => '\\d+',
+-    'ajax' => '\\d+',
+-    'tid' => '\\d+',
+-    'mid' => '\\d+',
+-    'rid' => '\\d+',
+-    'pid' => '\\d+',
+-    'sid' => '\\d+',
+-    'nid' => '\\d+',
+-    'uid' => '\\d+',
+-    'level' => '\\d+',
+-    'score' => '\\d+',
+-    'limit' => '\\d+',
+-  ),
+-  'sitehome' =>
+-  array (
+-    0 => 'index/home',
+-    1 =>
+-    array (
+-    ),
+-    2 =>
+-    array (
+-    ),
+-  ),
+-  'map' => 
+-  array (
+-    0 => 'map/index',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'rss' => 
+-  array (
+-    0 => 'rss/index',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'index-<page?>' => 
+-  array (
+-    0 => 'index/index',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'topic-<page?>' => 
+-  array (
+-    0 => 'topic/index',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'topic$' => 
+-  array (
+-    0 => 'topic/index',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'topicdetail-<id>' => 
+-  array (
+-    0 => 'topic/detail',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'arttype/<id>-<page?>' => 
+-  array (
+-    0 => 'art/type',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'arttype/<id>' => 
+-  array (
+-    0 => 'art/type',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'artshow-<id>' => 
+-  array (
+-    0 => 'art/show',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'artdetail-<id>-<page?>' => 
+-  array (
+-    0 => 'art/detail',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'artdetail-<id>' => 
+-  array (
+-    0 => 'art/detail',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'artrss-<id>-<page>' => 
+-  array (
+-    0 => 'art/rss',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'artshow/<id>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
+-  array (
+-    0 => 'art/show',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'artsearch/<wd?>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
+-  array (
+-    0 => 'art/search',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-  'artread/<id>-<page?>' =>
+-  array(
+-    0 => 'art/read',
+-    1 =>
+-    array(
+-    ),
+-    2 =>
+-    array(
+-    ),
+-  ),
+-  'label-<file>' => 
+-  array (
+-    0 => 'label/index',
+-    1 => 
+-    array (
+-    ),
+-    2 => 
+-    array (
+-    ),
+-  ),
+-);
++<?php
++return array (
++  '__pattern__' => 
++  array (
++    'id' => '[\\s\\S]*?',
++    'ids' => '[\\s\\S]*?',
++    'wd' => '[\\s\\S]*',
++    'en' => '[\\s\\S]*?',
++    'state' => '[\\s\\S]*?',
++    'area' => '[\\s\\S]*',
++    'year' => '[\\s\\S]*?',
++    'lang' => '[\\s\\S]*?',
++    'letter' => '[\\s\\S]*?',
++    'director' => '[\\s\\S]*?',
++    'tag' => '[\\s\\S]*?',
++    'class' => '[\\s\\S]*?',
++    'order' => '[\\s\\S]*?',
++    'by' => '[\\s\\S]*?',
++    'file' => '[\\s\\S]*?',
++    'name' => '[\\s\\S]*?',
++    'author' => '[^/]+?',
++    'url' => '[\\s\\S]*?',
++    'type' => '[\\s\\S]*?',
++    'version' => '[\\s\\S]*?',
++    'page' => '\\d+',
++    'ajax' => '\\d+',
++    'tid' => '\\d+',
++    'mid' => '\\d+',
++    'rid' => '\\d+',
++    'pid' => '\\d+',
++    'sid' => '\\d+',
++    'nid' => '\\d+',
++    'uid' => '\\d+',
++    'level' => '\\d+',
++    'score' => '\\d+',
++    'limit' => '\\d+',
++  ),
++  'sitehome' =>
++  array (
++    0 => 'index/home',
++    1 =>
++    array (
++    ),
++    2 =>
++    array (
++    ),
++  ),
++  'map' => 
++  array (
++    0 => 'map/index',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'rss' => 
++  array (
++    0 => 'rss/index',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'index-<page?>' => 
++  array (
++    0 => 'index/index',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'topic-<page?>' => 
++  array (
++    0 => 'topic/index',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'topic$' => 
++  array (
++    0 => 'topic/index',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'topicdetail-<id>' => 
++  array (
++    0 => 'topic/detail',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'arttype/<id>-<page?>' => 
++  array (
++    0 => 'art/type',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'arttype/<id>' => 
++  array (
++    0 => 'art/type',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'artshow-<id>' => 
++  array (
++    0 => 'art/show',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'artdetail-<id>-<page?>' => 
++  array (
++    0 => 'art/detail',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'artdetail-<id>' => 
++  array (
++    0 => 'art/detail',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'artrss-<id>-<page>' => 
++  array (
++    0 => 'art/rss',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'artshow/<id>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
++  array (
++    0 => 'art/show',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'artsearch/<wd?>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
++  array (
++    0 => 'art/search',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++  'author/<author>-<page?>' =>
++  array (
++    0 => 'art/author',
++    1 =>
++    array (
++    ),
++    2 =>
++    array (
++    ),
++  ),
++  'artread/<id>-<page?>' =>
++  array(
++    0 => 'art/read',
++    1 =>
++    array(
++    ),
++    2 =>
++    array(
++    ),
++  ),
++  'label-<file>' => 
++  array (
++    0 => 'label/index',
++    1 => 
++    array (
++    ),
++    2 => 
++    array (
++    ),
++  ),
++);
+diff --git a/application/index/controller/Art.php b/application/index/controller/Art.php
+--- a/application/index/controller/Art.php
++++ b/application/index/controller/Art.php
+@@ -1,97 +1,120 @@
+-<?php
+-namespace app\index\controller;
+-use think\Controller;
+-use app\common\util\SearchService;
+-
+-class Art extends Base
+-{
+-    public function __construct()
+-    {
+-        parent::__construct();
+-    }
+-
+-    public function index()
+-    {
+-        return $this->label_fetch('art/index');
+-    }
+-
+-    public function type()
+-    {
+-        $info = $this->label_type();
+-        return $this->label_fetch( mac_tpl_fetch('art',$info['type_tpl'],'type') );
+-    }
+-
+-    public function show()
+-    {
+-        $this->check_show();
+-        $info = $this->label_type();
+-        return $this->label_fetch( mac_tpl_fetch('art',$info['type_tpl_list'],'show') );
+-    }
+-
+-    public function ajax_show()
+-    {
+-        $this->check_ajax();
+-        $this->check_show(1);
+-        $info = $this->label_type();
+-        return $this->label_fetch('art/ajax_show');
+-    }
+-
+-    public function search()
+-    {
+-        $param = mac_param_url();
+-        $this->check_search($param);
+-        SearchService::logFromParam(2, $param);
+-        $this->label_search($param);
+-        return $this->label_fetch('art/search');
+-    }
+-
+-    public function ajax_search()
+-    {
+-        $param = mac_param_url();
+-        $this->check_ajax();
+-        $this->check_search($param,1);
+-        SearchService::logFromParam(2, $param);
+-        $this->label_search($param);
+-        return $this->label_fetch('art/ajax_search');
+-    }
+-
+-    public function detail()
+-    {
+-        $info = $this->label_art_detail([],2);
+-        if(!empty($info['art_pwd']) && session('2-1-'.$info['art_id'])!='1'){
+-            return $this->label_fetch('art/detail_pwd');
+-        }
+-        $tpl = mac_tpl_fetch('art',$info['art_tpl'],'detail');
+-        $tplFile = isset($GLOBALS['MAC_ROOT_TEMPLATE']) ? $GLOBALS['MAC_ROOT_TEMPLATE'] . $tpl . '.html' : '';
+-        if (empty($tplFile) || !is_file($tplFile)) {
+-            $tpl = 'art/detail';
+-        }
+-        return $this->label_fetch($tpl);
+-    }
+-
+-    public function ajax_detail()
+-    {
+-        $this->check_ajax();
+-        $info = $this->label_art_detail();
+-        return $this->label_fetch('art/ajax_detail');
+-    }
+-
+-    public function rss()
+-    {
+-        $info = $this->label_art_detail();
+-        return $this->label_fetch('art/rss');
+-    }
+-
+-    /**
+-     * 小说阅读器视图：以文章分页为章节进行阅读
+-     */
+-    public function read()
+-    {
+-        $info = $this->label_art_detail([], 0, true);
+-        if(!empty($info['art_pwd']) && session('2-1-'.$info['art_id'])!='1'){
+-            return $this->label_fetch('art/detail_pwd');
+-        }
+-        return $this->label_fetch('art/read');
+-    }
+-
+-}
++<?php
++namespace app\index\controller;
++use think\Controller;
++use app\common\util\SearchService;
++
++class Art extends Base
++{
++    public function __construct()
++    {
++        parent::__construct();
++    }
++
++    public function index()
++    {
++        return $this->label_fetch('art/index');
++    }
++
++    public function type()
++    {
++        $info = $this->label_type();
++        return $this->label_fetch( mac_tpl_fetch('art',$info['type_tpl'],'type') );
++    }
++
++    public function show()
++    {
++        $this->check_show();
++        $info = $this->label_type();
++        return $this->label_fetch( mac_tpl_fetch('art',$info['type_tpl_list'],'show') );
++    }
++
++    public function ajax_show()
++    {
++        $this->check_ajax();
++        $this->check_show(1);
++        $info = $this->label_type();
++        return $this->label_fetch('art/ajax_show');
++    }
++
++    /**
++     * 作者作品列表：直接使用文章表 art_author，不恢复演员模块。
++     */
++    public function author()
++    {
++        $param = mac_param_url();
++        $param = mac_filter_words($param);
++        $param = mac_search_len_check($param);
++
++        $author = trim((string) ($param['author'] ?? ''));
++        $author = preg_replace('/[\\x00-\\x1F\\x7F\\/\\\\]/u', '', $author);
++        if ($author === '' || strlen($author) > 120) {
++            return $this->page_error(lang('param_err'));
++        }
++
++        $param['author'] = $author;
++        $this->assign('param', $param);
++        $this->assign('author', $author);
++        $this->assign('author_title', htmlspecialchars($author, ENT_QUOTES, 'UTF-8'));
++
++        return $this->label_fetch('art/author');
++    }
++
++    public function search()
++    {
++        $param = mac_param_url();
++        $this->check_search($param);
++        SearchService::logFromParam(2, $param);
++        $this->label_search($param);
++        return $this->label_fetch('art/search');
++    }
++
++    public function ajax_search()
++    {
++        $param = mac_param_url();
++        $this->check_ajax();
++        $this->check_search($param,1);
++        SearchService::logFromParam(2, $param);
++        $this->label_search($param);
++        return $this->label_fetch('art/ajax_search');
++    }
++
++    public function detail()
++    {
++        $info = $this->label_art_detail([],2);
++        if(!empty($info['art_pwd']) && session('2-1-'.$info['art_id'])!='1'){
++            return $this->label_fetch('art/detail_pwd');
++        }
++        $tpl = mac_tpl_fetch('art',$info['art_tpl'],'detail');
++        $tplFile = isset($GLOBALS['MAC_ROOT_TEMPLATE']) ? $GLOBALS['MAC_ROOT_TEMPLATE'] . $tpl . '.html' : '';
++        if (empty($tplFile) || !is_file($tplFile)) {
++            $tpl = 'art/detail';
++        }
++        return $this->label_fetch($tpl);
++    }
++
++    public function ajax_detail()
++    {
++        $this->check_ajax();
++        $info = $this->label_art_detail();
++        return $this->label_fetch('art/ajax_detail');
++    }
++
++    public function rss()
++    {
++        $info = $this->label_art_detail();
++        return $this->label_fetch('art/rss');
++    }
++
++    /**
++     * 小说阅读器视图：以文章分页为章节进行阅读
++     */
++    public function read()
++    {
++        $info = $this->label_art_detail([], 0, true);
++        if(!empty($info['art_pwd']) && session('2-1-'.$info['art_id'])!='1'){
++            return $this->label_fetch('art/detail_pwd');
++        }
++        return $this->label_fetch('art/read');
++    }
++
++}
+diff --git a/application/common/model/Art.php b/application/common/model/Art.php
+--- a/application/common/model/Art.php
++++ b/application/common/model/Art.php
+@@ -1,671 +1,679 @@
+-<?php
+-namespace app\common\model;
+-use think\Db;
+-use think\Cache;
+-use app\common\util\Pinyin;
+-use app\common\util\MeilisearchService;
+-use app\common\util\MeilisearchListBridge;
+-use app\common\util\MeilisearchSync;
+-
+-class Art extends Base {
+-    use RecycleBinTrait;
+-
+-    // 设置数据表（不含前缀）
+-    protected $name = 'art';
+-
+-    protected function getRecycleTimeField(): string
+-    {
+-        return 'art_recycle_time';
+-    }
+-
+-    // 定义时间戳字段名
+-    protected $createTime = '';
+-    protected $updateTime = '';
+-
+-    // 自动完成
+-    protected $auto       = [];
+-    protected $insert     = [];
+-    protected $update     = [];
+-
+-    public function getArtStatusTextAttr($val,$data)
+-    {
+-        $arr = [0=>lang('disable'),1=>lang('enable')];
+-        return $arr[$data['art_status']];
+-    }
+-
+-    public function getArtContentTextAttr($val,$data)
+-    {
+-        $arr = explode('$$$',$data['art_content']);
+-        return $arr;
+-    }
+-
+-    public function countData($where)
+-    {
+-        $this->ensureRecycleColumnExists();
+-        if(!is_array($where)){
+-            $where = json_decode($where,true);
+-        }
+-        $where = $this->mergeRecycleWhere($where);
+-        $total = $this->where($where)->count();
+-        return $total;
+-    }
+-
+-    public function listData($where,$order,$page=1,$limit=20,$start=0,$field='*',$addition=1,$totalshow=1)
+-    {
+-        $this->ensureRecycleColumnExists();
+-        $page = $page > 0 ? (int)$page : 1;
+-        $limit = $limit ? (int)$limit : 20;
+-        $start = $start ? (int)$start : 0;
+-        if(!is_array($where)){
+-            $where = json_decode($where,true);
+-        }
+-        $where = $this->mergeRecycleWhere($where);
+-        $where2='';
+-        if(!empty($where['_string'])){
+-            $where2 = $where['_string'];
+-            unset($where['_string']);
+-        }
+-
+-        $limit_str = ($limit * ($page-1) + $start) .",".$limit;
+-        $total = 0;
+-        if($totalshow==1) {
+-            $total = $this->where($where)->count();
+-        }
+-        $list = Db::name('Art')->field($field)->where($where)->where($where2)->order($order)->limit($limit_str)->select();
+-        //dump($where);die;
+-        //echo $this->getLastSql();die;
+-        // 分类信息；小说与图片内容公开展示，不读取前台会员组。
+-        $type_list = model('Type')->getCache('type_list');
+-        foreach($list as $k=>$v){
+-            $list[$k]['type_is_vip_exclusive'] = 0;
+-            if(isset($v['art_remarks'], $v['art_content'])) {
+-                $list[$k]['art_remarks'] = mac_art_chapter_remarks($v['art_remarks'], $v['art_content']);
+-            }
+-            if($addition==1 && !empty($v['type_id'])) {
+-                $list[$k]['type'] = $type_list[$v['type_id']] ?? [];
+-                $parentId = (int)($list[$k]['type']['type_pid'] ?? 0);
+-                $list[$k]['type_1'] = $type_list[$parentId] ?? [];
+-            }
+-        }
+-        return ['code'=>1,'msg'=>lang('data_list'),'page'=>$page,'pagecount'=>ceil($total/$limit),'limit'=>$limit,'total'=>$total,'list'=>$list];
+-    }
+-
+-    public function listRepeatData($where,$order,$page=1,$limit=20,$start=0,$field='*',$addition=1)
+-    {
+-        $this->ensureRecycleColumnExists();
+-        $page = $page > 0 ? (int)$page : 1;
+-        $limit = $limit ? (int)$limit : 20;
+-        $start = $start ? (int)$start : 0;
+-        if(!is_array($where)){
+-            $where = json_decode($where,true);
+-        }
+-        $where = $this->mergeRecycleWhere($where);
+-        $limit_str = ($limit * ($page-1) + $start) .",".$limit;
+-
+-        $total = $this
+-            ->join('tmpart t','t.name1 = art_name')
+-            ->where($where)
+-            ->count();
+-
+-        $list = Db::name('Art')
+-            ->join('tmpart t','t.name1 = art_name')
+-            ->field($field)
+-            ->where($where)
+-            ->order($order)
+-            ->limit($limit_str)
+-            ->select();
+-
+-        //dump($where);die;
+-        //echo $this->getLastSql();die;
+-        // 分类信息；小说与图片内容公开展示，不读取前台会员组。
+-        $type_list = model('Type')->getCache('type_list');
+-        foreach($list as $k=>$v){
+-            $list[$k]['type_is_vip_exclusive'] = 0;
+-            if(isset($v['art_remarks'], $v['art_content'])) {
+-                $list[$k]['art_remarks'] = mac_art_chapter_remarks($v['art_remarks'], $v['art_content']);
+-            }
+-            if($addition==1 && !empty($v['type_id'])) {
+-                $list[$k]['type'] = $type_list[$v['type_id']] ?? [];
+-                $parentId = (int)($list[$k]['type']['type_pid'] ?? 0);
+-                $list[$k]['type_1'] = $type_list[$parentId] ?? [];
+-            }
+-        }
+-        return ['code'=>1,'msg'=>lang('data_list'),'page'=>$page,'pagecount'=>ceil($total/$limit),'limit'=>$limit,'total'=>$total,'list'=>$list];
+-    }
+-
+-    public function listCacheData($lp)
+-    {
+-        if (!is_array($lp)) {
+-            $lp = json_decode($lp, true);
+-        }
+-
+-        $order = $lp['order'];
+-        $by = $lp['by'];
+-        $type = $lp['type'];
+-        $ids = $lp['ids'];
+-        $rel = $lp['rel'];
+-        $paging = $lp['paging'];
+-        $pageurl = $lp['pageurl'];
+-        $level = $lp['level'];
+-        $wd = $lp['wd'];
+-        $tag = $lp['tag'];
+-        $class = $lp['class'];
+-        $letter = $lp['letter'];
+-        $start = abs(intval($lp['start']));
+-        $num = abs(intval($lp['num']));
+-        $half = abs(intval($lp['half']));
+-        $timeadd = $lp['timeadd'];
+-        $timehits = $lp['timehits'];
+-        $time = $lp['time'];
+-        $hitsmonth = $lp['hitsmonth'];
+-        $hitsweek = $lp['hitsweek'];
+-        $hitsday = $lp['hitsday'];
+-        $hits = $lp['hits'];
+-        $not = $lp['not'];
+-        $cachetime = $lp['cachetime'];
+-        $typenot = $lp['typenot'];
+-        $name = $lp['name'];
+-        $page = 1;
+-        $where = [];
+-        $totalshow=0;
+-
+-        if(empty($num)){
+-            $num = 20;
+-        }
+-        if($start>1){
+-            $start--;
+-        }
+-        if(!in_array($paging, ['yes', 'no'])) {
+-            $paging = 'no';
+-        }
+-        $param = mac_param_url();
+-        if($paging=='yes') {
+-            $param = mac_search_len_check($param);
+-            $totalshow = 1;
+-            if(!empty($param['id'])) {
+-                //$type = intval($param['id']);
+-            }
+-            if(!empty($param['ids'])){
+-                $ids = $param['ids'];
+-            }
+-            if(!empty($param['tid'])) {
+-                $tid = intval($param['tid']);
+-            }
+-            if(!empty($param['level'])) {
+-                $level = $param['level'];
+-            }
+-            if(!empty($param['letter'])) {
+-                $letter = $param['letter'];
+-            }
+-            if(!empty($param['wd'])) {
+-                $wd = $param['wd'];
+-            }
+-            if(!empty($param['name'])) {
+-                $name = $param['name'];
+-            }
+-            if(!empty($param['tag'])) {
+-                $tag = $param['tag'];
+-            }
+-            if(!empty($param['class'])) {
+-                $class = $param['class'];
+-            }
+-            if(!empty($param['by'])){
+-                $by = $param['by'];
+-            }
+-            if(!empty($param['order'])){
+-                $order = $param['order'];
+-            }
+-            if(!empty($param['page'])){
+-                $page = intval($param['page']);
+-            }
+-            foreach($param as $k=>$v){
+-                if(empty($v)){
+-                    unset($param[$k]);
+-                }
+-            }
+-            if(empty($pageurl)){
+-                $pageurl = 'art/type';
+-            }
+-            $param['page'] = 'PAGELINK';
+-
+-            if($pageurl=='art/type' || $pageurl=='art/show'){
+-                $type = intval( $GLOBALS['type_id'] );
+-                $type_list = model('Type')->getCache('type_list');
+-                $type_info = $type_list[$type];
+-                $flag='type';
+-                if($pageurl == 'art/show'){
+-                    $flag='show';
+-                }
+-                // 无分类 id 的跨分类列表页（如 art/show.html）取不到 type_info，mac_url_type 会回落成 vod 分页链接
+-                $pageurl = !empty($type_info) ? mac_url_type($type_info,$param,$flag) : mac_url('art/'.$flag,$param);
+-            }
+-            else{
+-                $pageurl = mac_url($pageurl,$param);
+-            }
+-
+-        }
+-
+-        $where['art_status'] = ['eq',1];
+-        if(!empty($level)) {
+-            if($level=='all'){
+-                $level = '1,2,3,4,5,6,7,8,9';
+-            }
+-            $where['art_level'] = ['in',explode(',',$level)];
+-        }
+-        if(!empty($ids)) {
+-            if($ids!='all'){
+-                $where['art_id'] = ['in',explode(',',$ids)];
+-            }
+-        }
+-        if(!empty($not)){
+-            $where['art_id'] = ['not in',explode(',',$not)];
+-        }
+-        if(!empty($rel)){
+-            $tmp = explode(',',$rel);
+-            if(is_numeric($rel) || mac_array_check_num($tmp)==true ){
+-                $where['art_id'] = ['in',$tmp];
+-            }
+-            else{
+-                $where['art_rel_art'] = ['like', mac_like_arr($rel),'OR'];
+-            }
+-        }
+-        if(!empty($letter)){
+-            if(substr($letter,0,1)=='0' && substr($letter,2,1)=='9'){
+-                $letter='0,1,2,3,4,5,6,7,8,9';
+-            }
+-            $where['art_letter'] = ['in',explode(',',$letter)];
+-        }
+-        if(!empty($timeadd)){
+-            $s = intval(strtotime($timeadd));
+-            $where['art_time_add'] =['gt',$s];
+-        }
+-        if(!empty($timehits)){
+-            $s = intval(strtotime($timehits));
+-            $where['art_time_hits'] =['gt',$s];
+-        }
+-        if(!empty($time)){
+-            $s = intval(strtotime($time));
+-            $where['art_time'] =['gt',$s];
+-        }
+-        if(!empty($type)) {
+-            if($type=='current'){
+-                $type = intval( $GLOBALS['type_id'] );
+-            }
+-            if($type!='all') {
+-                $tmp_arr = explode(',', $type);
+-                $type_list = model('Type')->getCache('type_list');
+-                $type = [];
+-                foreach ($type_list as $k2 => $v2) {
+-                    if (in_array($v2['type_id'] . '', $tmp_arr) || in_array($v2['type_pid'] . '', $tmp_arr)) {
+-                        $type[] = $v2['type_id'];
+-                    }
+-                }
+-                $type = array_unique($type);
+-                $where['type_id'] = ['in', array_values(array_map('intval', $type))];
+-            }
+-        }
+-        if(!empty($typenot)){
+-            $where['type_id'] = ['not in', array_map('intval', explode(',', $typenot))];
+-        }
+-        if(!empty($tid)) {
+-            $where['type_id|type_id_1'] = ['eq',$tid];
+-        }
+-        if(!empty($hitsmonth)){
+-            $tmp = explode(' ',$hitsmonth);
+-            if(count($tmp)==1){
+-                $where['art_hits_month'] = ['gt', $tmp];
+-            }
+-            else{
+-                $where['art_hits_month'] = [$tmp[0],$tmp[1]];
+-            }
+-        }
+-        if(!empty($hitsweek)){
+-            $tmp = explode(' ',$hitsweek);
+-            if(count($tmp)==1){
+-                $where['art_hits_week'] = ['gt', $tmp];
+-            }
+-            else{
+-                $where['art_hits_week'] = [$tmp[0],$tmp[1]];
+-            }
+-        }
+-        if(!empty($hitsday)){
+-            $tmp = explode(' ',$hitsday);
+-            if(count($tmp)==1){
+-                $where['art_hits_day'] = ['gt', $tmp];
+-            }
+-            else{
+-                $where['art_hits_day'] = [$tmp[0],$tmp[1]];
+-            }
+-        }
+-        if(!empty($hits)){
+-            $tmp = explode(' ',$hits);
+-            if(count($tmp)==1){
+-                $where['art_hits'] = ['gt', $tmp];
+-            }
+-            else{
+-                $where['art_hits'] = [$tmp[0],$tmp[1]];
+-            }
+-        }
+-
+-        if(!empty($wd)) {
+-            $role = 'art_name';
+-            if(!empty($GLOBALS['config']['app']['search_art_rule'])){
+-                $role .= '|'.$GLOBALS['config']['app']['search_art_rule'];
+-            }
+-            $where[$role] = ['like', '%' . $wd . '%'];
+-        }
+-        if(!empty($name)) {
+-            $where['art_name'] = ['like', mac_like_arr($name),'OR'];
+-        }
+-        if(!empty($tag)) {
+-            $where['art_tag'] = ['like', mac_like_arr($tag),'OR'];
+-        }
+-        if(!empty($class)) {
+-            $where['art_class'] = ['like',mac_like_arr($class),'OR'];
+-        }
+-        // 前台文章分类不再按会员组屏蔽。
+-        $use_rnd_order = ($by == 'rnd');
+-        if (!$use_rnd_order) {
+-            if (!in_array($by, ['id', 'time', 'time_add', 'score', 'hits', 'hits_day', 'hits_week', 'hits_month', 'up', 'down', 'level', 'rnd'])) {
+-                $by = 'time';
+-            }
+-        }
+-        if (!in_array($order, ['asc', 'desc'])) {
+-            $order = 'desc';
+-        }
+-        if ($use_rnd_order) {
+-            $order = ['[rand]' => '[rand]'];
+-        } else {
+-            $order = 'art_' . $by . ' ' . $order;
+-        }
+-        $meili = null;
+-        if (!$use_rnd_order && MeilisearchService::enabled()) {
+-            $meili = MeilisearchListBridge::applyForArt(
+-                $where,
+-                (string)$wd,
+-                (string)$name,
+-                (string)$tag,
+-                (string)$class,
+-                $page,
+-                $num,
+-                $start,
+-                $order
+-            );
+-            if ($meili !== null) {
+-                $where = $meili['where'];
+-                $order = $meili['order'];
+-            }
+-        }
+-        $where_cache = $where;
+-        if ($use_rnd_order) {
+-            unset($where_cache['art_id']);
+-            $where_cache['order'] = 'rnd';
+-        }
+-        $order_cache_key = ($meili !== null) ? 'meilisearch_relevance' : (is_array($order) ? 'sql_rand' : $order);
+-        $cach_name = $GLOBALS['config']['app']['cache_flag']. '_' .md5('art_listcache_'.http_build_query($where_cache).'_'.$order_cache_key.'_'.$page.'_'.$num.'_'.$start.'_'.$pageurl);
+-        $res = $use_rnd_order ? null : Cache::get($cach_name);
+-        if(empty($cachetime)){
+-            $cachetime = $GLOBALS['config']['app']['cache_time'];
+-        }
+-        if($GLOBALS['config']['app']['cache_core']==0 || empty($res)) {
+-            if ($meili !== null) {
+-                $res = $this->listData($where, $order, $page, $num, $start, '*', 1, 0);
+-                if ($totalshow == 1) {
+-                    $res['total'] = $meili['total'];
+-                    $res['pagecount'] = $num > 0 ? (int)ceil($meili['total'] / $num) : 0;
+-                }
+-            } else {
+-                $res = $this->listData($where,$order,$page,$num,$start,'*',1,$totalshow);
+-            }
+-            if($GLOBALS['config']['app']['cache_core']==1 && !$use_rnd_order) {
+-                // 打上表名标签，写路径才能定点作废这一族列表缓存（见 Base::clearListCache()）
+-                Cache::tag($this->name)->set($cach_name, $res, $cachetime);
+-            }
+-        }
+-        // 缓存里的 type/type_1 是建缓存时的快照，按当前分类缓存重挂（见 Base::refreshTypeRelation()）
+-        $res = $this->refreshListTypeRelation($res);
+-        $res['pageurl'] = $pageurl;
+-        $res['half'] = $half;
+-        return $res;
+-    }
+-
+-    public function infoData($where,$field='*',$cache=0)
+-    {
+-        if(empty($where) || !is_array($where)){
+-            return ['code'=>1001,'msg'=>lang('param_err')];
+-        }
+-        $this->ensureRecycleColumnExists();
+-        $where = $this->mergeRecycleWhere($where);
+-        $data_cache = false;
+-        $key = $GLOBALS['config']['app']['cache_flag']. '_'.'art_detail_'.$where['art_id'][1].'_'.$where['art_en'][1];
+-        if($where['art_id'][0]=='eq' || $where['art_en'][0]=='eq'){
+-            $data_cache = true;
+-        }
+-        if($GLOBALS['config']['app']['cache_core']==1 && $data_cache) {
+-            $info = Cache::get($key);
+-        }
+-        if($GLOBALS['config']['app']['cache_core']==0 || $cache==0 || empty($info['art_id'])) {
+-            $info = $this->field($field)->where($where)->find();
+-            if (empty($info)) {
+-                return ['code' => 1002, 'msg' => lang('obtain_err')];
+-            }
+-            $info = $info->toArray();
+-            if(!empty($info['art_pic_screenshot'])){
+-                $info['art_pic_screenshot_list'] = mac_screenshot_list($info['art_pic_screenshot']);
+-            }
+-            //分类
+-            if (!empty($info['type_id'])) {
+-                $type_list = model('Type')->getCache('type_list');
+-                $info['type'] = $type_list[$info['type_id']];
+-                $info['type_1'] = $type_list[$info['type']['type_pid']];
+-            }
+-
+-            // 文章内容不再受会员组或 VIP 专属分类限制。
+-            $info['type_is_vip_exclusive'] = 0;
+-            if($GLOBALS['config']['app']['cache_core']==1 && $data_cache && $cache==1) {
+-                Cache::set($key, $info);
+-            }
+-        }
+-        $info = $this->refreshTypeRelation($info);
+-        $info = mac_content_lang_overlay('art', $info);
+-        if (!empty($info['art_content'])) {
+-            $info['art_page_list'] = mac_art_list($info['art_title'], $info['art_note'], $info['art_content']);
+-            $info['art_page_total'] = count($info['art_page_list']);
+-            $info['art_remarks'] = mac_art_chapter_remarks($info['art_remarks'] ?? '', $info['art_content']);
+-        }
+-        return ['code'=>1,'msg'=>lang('obtain_ok'),'info'=>$info];
+-    }
+-
+-    public function saveData($data)
+-    {
+-        $validate = \think\Loader::validate('Art');
+-        if(!$validate->check($data)){
+-            return ['code'=>1001,'msg'=>lang('param_err').'：'.$validate->getError() ];
+-        }
+-
+-        $this->clearDetailCache($data['art_id'], $data['art_en']);
+-
+-
+-        $type_list = model('Type')->getCache('type_list');
+-        $type_info = $type_list[$data['type_id']];
+-        $data['type_id_1'] = $type_info['type_pid'];
+-
+-        if(empty($data['art_en'])){
+-            $data['art_en'] = Pinyin::get($data['art_name']);
+-        }
+-        if(empty($data['art_letter'])){
+-            $data['art_letter'] = strtoupper(substr($data['art_en'],0,1));
+-        }
+-        if(!empty($data['art_pic_screenshot'])){
+-            $data['art_pic_screenshot'] = str_replace( array(chr(10),chr(13)), array('','#'),$data['art_pic_screenshot']);
+-        }
+-        if(!empty($data['art_content'])) {
+-            $data['art_content'] = join('$$$', $data['art_content']);
+-            $data['art_title'] = join('$$$', $data['art_title']);
+-            $data['art_note'] = join('$$$', $data['art_note']);
+-
+-            $pattern_src = '/<img[\s\S]*?src\s*=\s*[\"|\'](.*?)[\"|\'][\s\S]*?>/';
+-            @preg_match_all($pattern_src, $data['art_content'], $match_src1);
+-            if (!empty($match_src1)) {
+-                foreach ($match_src1[1] as $v1) {
+-                    $v2 = str_replace($GLOBALS['config']['upload']['protocol'] . ':', 'mac:', $v1);
+-                    $data['art_content'] = str_replace($v1, $v2, $data['art_content']);
+-                }
+-                if (empty($data['art_pic'])) {
+-                    $data['art_pic'] = (string)$match_src1[1][0];
+-                }
+-            }
+-            unset($match_src1);
+-        }
+-
+-        if(empty($data['art_blurb'])){
+-            $data['art_blurb'] = mac_substring( str_replace('$$$','', strip_tags($data['art_content'])),100);
+-        }
+-        $data['art_remarks'] = mac_art_chapter_remarks($data['art_remarks'] ?? '', $data['art_content'] ?? '');
+-
+-        if($data['uptime']==1){
+-            $data['art_time'] = time();
+-        }
+-        if($data['uptag']==1){
+-            $data['art_tag'] = mac_get_tag($data['art_name'], $data['art_content']);
+-        }
+-        unset($data['uptime']);
+-        unset($data['uptag']);
+-
+-        // xss过滤
+-        $filter_fields = [
+-            'art_name',
+-            'art_sub',
+-            'art_en',
+-            'art_color',
+-            'art_from',
+-            'art_author',
+-            'art_tag',
+-            'art_class',
+-            'art_pic',
+-            'art_pic_thumb',
+-            'art_pic_slide',
+-            'art_blurb',
+-            'art_remarks',
+-            'art_jumpurl',
+-            'art_tpl',
+-            'art_rel_art',
+-            'art_rel_vod',
+-            'art_pwd',
+-            'art_pwd_url',
+-        ];
+-        foreach ($filter_fields as $filter_field) {
+-            if (!isset($data[$filter_field])) {
+-                continue;
+-            }
+-            $data[$filter_field] = mac_filter_xss($data[$filter_field]);
+-        }
+-
+-        $seoObjId = 0;
+-        if(!empty($data['art_id'])){
+-            $where=[];
+-            $where['art_id'] = ['eq',$data['art_id']];
+-            $res = $this->allowField(true)->where($where)->update($data);
+-            $seoObjId = intval($data['art_id']);
+-        }
+-        else{
+-            $data['art_time_add'] = time();
+-            $data['art_time'] = time();
+-            $res = $this->allowField(true)->insert($data);
+-            if ($res) {
+-                $seoObjId = intval($this->getLastInsID());
+-            }
+-        }
+-        if(false === $res){
+-            return ['code'=>1002,'msg'=>lang('save_err').'：'.$this->getError() ];
+-        }
+-
+-        $ixArtId = $seoObjId > 0 ? $seoObjId : intval($data['art_id'] ?? 0);
+-        if ($ixArtId <= 0) {
+-            $ixArtId = intval($this->getLastInsID());
+-        }
+-        MeilisearchSync::afterArtSave($ixArtId);
+-
+-        $this->clearListCache();
+-        return ['code'=>1,'msg'=>lang('save_ok'),'art_id'=>$ixArtId];
+-    }
+-
+-    public function delData($where)
+-    {
+-        if(!is_array($where)){
+-            $where = json_decode($where,true);
+-        }
+-        if(!is_array($where)){
+-            return ['code'=>1001,'msg'=>lang('param_err')];
+-        }
+-        $where['_recycle'] = 'all';
+-        $list = $this->listData($where,'',1,9999);
+-        if($list['code'] !==1){
+-            return ['code'=>1001,'msg'=>lang('del_err').'：'.$this->getError() ];
+-        }
+-        $where = $this->mergeRecycleWhere($where);
+-        $path = './';
+-        $delIds = [];
+-        foreach($list['list'] as $k=>$v){
+-            $delIds[] = intval($v['art_id']);
+-            MeilisearchSync::deleteArt(intval($v['art_id']));
+-            mac_safe_unlink_upload($v['art_pic']);
+-            mac_safe_unlink_upload($v['art_pic_thumb']);
+-            mac_safe_unlink_upload($v['art_pic_slide']);
+-            if($GLOBALS['config']['view']['art_detail'] ==2 ){
+-                $lnk = mac_url_art_detail($v);
+-                $lnk = reset_html_filename($lnk);
+-                if(file_exists($lnk)){
+-                    unlink($lnk);
+-                }
+-            }
+-        }
+-        $res = $this->where($where)->delete();
+-        if($res===false){
+-            return ['code'=>1001,'msg'=>lang('del_err').'：'.$this->getError() ];
+-        }
+-        \app\common\model\ContentLang::deleteByContent('art', $delIds);
+-
+-        $this->clearListCache();
+-        return ['code'=>1,'msg'=>lang('del_ok')];
+-    }
+-
+-    public function fieldData($where,$update)
+-    {
+-        if(!is_array($update)){
+-            return ['code'=>1001,'msg'=>lang('param_err')];
+-        }
+-        $res = $this->allowField(true)->where($where)->update($update);
+-        if($res===false){
+-            return ['code'=>1001,'msg'=>lang('set_err').'：'.$this->getError() ];
+-        }
+-
+-        $list = $this->field('art_id,art_name,art_en')->where($where)->select();
+-        foreach($list as $k=>$v){
+-            $this->clearDetailCache($v['art_id'], $v['art_en']);
+-        }
+-
+-        $this->clearListCache();
+-        return ['code'=>1,'msg'=>lang('set_ok')];
+-    }
+-
+-    public function updateToday($flag='art')
+-    {
+-        $today = strtotime(date('Y-m-d'));
+-        $where = [];
+-        $where['art_time'] = ['gt',$today];
+-        if($flag=='type'){
+-            $ids = $this->where($where)->column('type_id');
+-        }
+-        else{
+-            $ids = $this->where($where)->column('art_id');
+-        }
+-        if(empty($ids)){
+-            $ids = [];
+-        }else{
+-            $ids = array_unique($ids);
+-        }
+-        return ['code'=>1,'msg'=>lang('obtain_ok'),'data'=> join(',',$ids) ];
+-    }
+-
+-}
++<?php
++namespace app\common\model;
++use think\Db;
++use think\Cache;
++use app\common\util\Pinyin;
++use app\common\util\MeilisearchService;
++use app\common\util\MeilisearchListBridge;
++use app\common\util\MeilisearchSync;
++
++class Art extends Base {
++    use RecycleBinTrait;
++
++    // 设置数据表（不含前缀）
++    protected $name = 'art';
++
++    protected function getRecycleTimeField(): string
++    {
++        return 'art_recycle_time';
++    }
++
++    // 定义时间戳字段名
++    protected $createTime = '';
++    protected $updateTime = '';
++
++    // 自动完成
++    protected $auto       = [];
++    protected $insert     = [];
++    protected $update     = [];
++
++    public function getArtStatusTextAttr($val,$data)
++    {
++        $arr = [0=>lang('disable'),1=>lang('enable')];
++        return $arr[$data['art_status']];
++    }
++
++    public function getArtContentTextAttr($val,$data)
++    {
++        $arr = explode('$$$',$data['art_content']);
++        return $arr;
++    }
++
++    public function countData($where)
++    {
++        $this->ensureRecycleColumnExists();
++        if(!is_array($where)){
++            $where = json_decode($where,true);
++        }
++        $where = $this->mergeRecycleWhere($where);
++        $total = $this->where($where)->count();
++        return $total;
++    }
++
++    public function listData($where,$order,$page=1,$limit=20,$start=0,$field='*',$addition=1,$totalshow=1)
++    {
++        $this->ensureRecycleColumnExists();
++        $page = $page > 0 ? (int)$page : 1;
++        $limit = $limit ? (int)$limit : 20;
++        $start = $start ? (int)$start : 0;
++        if(!is_array($where)){
++            $where = json_decode($where,true);
++        }
++        $where = $this->mergeRecycleWhere($where);
++        $where2='';
++        if(!empty($where['_string'])){
++            $where2 = $where['_string'];
++            unset($where['_string']);
++        }
++
++        $limit_str = ($limit * ($page-1) + $start) .",".$limit;
++        $total = 0;
++        if($totalshow==1) {
++            $total = $this->where($where)->count();
++        }
++        $list = Db::name('Art')->field($field)->where($where)->where($where2)->order($order)->limit($limit_str)->select();
++        //dump($where);die;
++        //echo $this->getLastSql();die;
++        // 分类信息；小说与图片内容公开展示，不读取前台会员组。
++        $type_list = model('Type')->getCache('type_list');
++        foreach($list as $k=>$v){
++            $list[$k]['type_is_vip_exclusive'] = 0;
++            if(isset($v['art_remarks'], $v['art_content'])) {
++                $list[$k]['art_remarks'] = mac_art_chapter_remarks($v['art_remarks'], $v['art_content']);
++            }
++            if($addition==1 && !empty($v['type_id'])) {
++                $list[$k]['type'] = $type_list[$v['type_id']] ?? [];
++                $parentId = (int)($list[$k]['type']['type_pid'] ?? 0);
++                $list[$k]['type_1'] = $type_list[$parentId] ?? [];
++            }
++        }
++        return ['code'=>1,'msg'=>lang('data_list'),'page'=>$page,'pagecount'=>ceil($total/$limit),'limit'=>$limit,'total'=>$total,'list'=>$list];
++    }
++
++    public function listRepeatData($where,$order,$page=1,$limit=20,$start=0,$field='*',$addition=1)
++    {
++        $this->ensureRecycleColumnExists();
++        $page = $page > 0 ? (int)$page : 1;
++        $limit = $limit ? (int)$limit : 20;
++        $start = $start ? (int)$start : 0;
++        if(!is_array($where)){
++            $where = json_decode($where,true);
++        }
++        $where = $this->mergeRecycleWhere($where);
++        $limit_str = ($limit * ($page-1) + $start) .",".$limit;
++
++        $total = $this
++            ->join('tmpart t','t.name1 = art_name')
++            ->where($where)
++            ->count();
++
++        $list = Db::name('Art')
++            ->join('tmpart t','t.name1 = art_name')
++            ->field($field)
++            ->where($where)
++            ->order($order)
++            ->limit($limit_str)
++            ->select();
++
++        //dump($where);die;
++        //echo $this->getLastSql();die;
++        // 分类信息；小说与图片内容公开展示，不读取前台会员组。
++        $type_list = model('Type')->getCache('type_list');
++        foreach($list as $k=>$v){
++            $list[$k]['type_is_vip_exclusive'] = 0;
++            if(isset($v['art_remarks'], $v['art_content'])) {
++                $list[$k]['art_remarks'] = mac_art_chapter_remarks($v['art_remarks'], $v['art_content']);
++            }
++            if($addition==1 && !empty($v['type_id'])) {
++                $list[$k]['type'] = $type_list[$v['type_id']] ?? [];
++                $parentId = (int)($list[$k]['type']['type_pid'] ?? 0);
++                $list[$k]['type_1'] = $type_list[$parentId] ?? [];
++            }
++        }
++        return ['code'=>1,'msg'=>lang('data_list'),'page'=>$page,'pagecount'=>ceil($total/$limit),'limit'=>$limit,'total'=>$total,'list'=>$list];
++    }
++
++    public function listCacheData($lp)
++    {
++        if (!is_array($lp)) {
++            $lp = json_decode($lp, true);
++        }
++
++        $order = $lp['order'];
++        $by = $lp['by'];
++        $type = $lp['type'];
++        $ids = $lp['ids'];
++        $rel = $lp['rel'];
++        $paging = $lp['paging'];
++        $pageurl = $lp['pageurl'];
++        $level = $lp['level'];
++        $wd = $lp['wd'];
++        $tag = $lp['tag'];
++        $class = $lp['class'];
++        $author = isset($lp['author']) ? trim((string) $lp['author']) : '';
++        $letter = $lp['letter'];
++        $start = abs(intval($lp['start']));
++        $num = abs(intval($lp['num']));
++        $half = abs(intval($lp['half']));
++        $timeadd = $lp['timeadd'];
++        $timehits = $lp['timehits'];
++        $time = $lp['time'];
++        $hitsmonth = $lp['hitsmonth'];
++        $hitsweek = $lp['hitsweek'];
++        $hitsday = $lp['hitsday'];
++        $hits = $lp['hits'];
++        $not = $lp['not'];
++        $cachetime = $lp['cachetime'];
++        $typenot = $lp['typenot'];
++        $name = $lp['name'];
++        $page = 1;
++        $where = [];
++        $totalshow=0;
++
++        if(empty($num)){
++            $num = 20;
++        }
++        if($start>1){
++            $start--;
++        }
++        if(!in_array($paging, ['yes', 'no'])) {
++            $paging = 'no';
++        }
++        $param = mac_param_url();
++        if($paging=='yes') {
++            $param = mac_search_len_check($param);
++            $totalshow = 1;
++            if(!empty($param['id'])) {
++                //$type = intval($param['id']);
++            }
++            if(!empty($param['ids'])){
++                $ids = $param['ids'];
++            }
++            if(!empty($param['tid'])) {
++                $tid = intval($param['tid']);
++            }
++            if(!empty($param['level'])) {
++                $level = $param['level'];
++            }
++            if(!empty($param['letter'])) {
++                $letter = $param['letter'];
++            }
++            if(!empty($param['wd'])) {
++                $wd = $param['wd'];
++            }
++            if(!empty($param['name'])) {
++                $name = $param['name'];
++            }
++            if(!empty($param['tag'])) {
++                $tag = $param['tag'];
++            }
++            if(!empty($param['class'])) {
++                $class = $param['class'];
++            }
++            if (!empty($param['author'])) {
++                $author = trim((string) $param['author']);
++            }
++            if(!empty($param['by'])){
++                $by = $param['by'];
++            }
++            if(!empty($param['order'])){
++                $order = $param['order'];
++            }
++            if(!empty($param['page'])){
++                $page = intval($param['page']);
++            }
++            foreach($param as $k=>$v){
++                if(empty($v)){
++                    unset($param[$k]);
++                }
++            }
++            if(empty($pageurl)){
++                $pageurl = 'art/type';
++            }
++            $param['page'] = 'PAGELINK';
++
++            if($pageurl=='art/type' || $pageurl=='art/show'){
++                $type = intval( $GLOBALS['type_id'] );
++                $type_list = model('Type')->getCache('type_list');
++                $type_info = $type_list[$type];
++                $flag='type';
++                if($pageurl == 'art/show'){
++                    $flag='show';
++                }
++                // 无分类 id 的跨分类列表页（如 art/show.html）取不到 type_info，mac_url_type 会回落成 vod 分页链接
++                $pageurl = !empty($type_info) ? mac_url_type($type_info,$param,$flag) : mac_url('art/'.$flag,$param);
++            }
++            else{
++                $pageurl = mac_url($pageurl,$param);
++            }
++
++        }
++
++        $where['art_status'] = ['eq',1];
++        if(!empty($level)) {
++            if($level=='all'){
++                $level = '1,2,3,4,5,6,7,8,9';
++            }
++            $where['art_level'] = ['in',explode(',',$level)];
++        }
++        if(!empty($ids)) {
++            if($ids!='all'){
++                $where['art_id'] = ['in',explode(',',$ids)];
++            }
++        }
++        if(!empty($not)){
++            $where['art_id'] = ['not in',explode(',',$not)];
++        }
++        if(!empty($rel)){
++            $tmp = explode(',',$rel);
++            if(is_numeric($rel) || mac_array_check_num($tmp)==true ){
++                $where['art_id'] = ['in',$tmp];
++            }
++            else{
++                $where['art_rel_art'] = ['like', mac_like_arr($rel),'OR'];
++            }
++        }
++        if(!empty($letter)){
++            if(substr($letter,0,1)=='0' && substr($letter,2,1)=='9'){
++                $letter='0,1,2,3,4,5,6,7,8,9';
++            }
++            $where['art_letter'] = ['in',explode(',',$letter)];
++        }
++        if(!empty($timeadd)){
++            $s = intval(strtotime($timeadd));
++            $where['art_time_add'] =['gt',$s];
++        }
++        if(!empty($timehits)){
++            $s = intval(strtotime($timehits));
++            $where['art_time_hits'] =['gt',$s];
++        }
++        if(!empty($time)){
++            $s = intval(strtotime($time));
++            $where['art_time'] =['gt',$s];
++        }
++        if(!empty($type)) {
++            if($type=='current'){
++                $type = intval( $GLOBALS['type_id'] );
++            }
++            if($type!='all') {
++                $tmp_arr = explode(',', $type);
++                $type_list = model('Type')->getCache('type_list');
++                $type = [];
++                foreach ($type_list as $k2 => $v2) {
++                    if (in_array($v2['type_id'] . '', $tmp_arr) || in_array($v2['type_pid'] . '', $tmp_arr)) {
++                        $type[] = $v2['type_id'];
++                    }
++                }
++                $type = array_unique($type);
++                $where['type_id'] = ['in', array_values(array_map('intval', $type))];
++            }
++        }
++        if(!empty($typenot)){
++            $where['type_id'] = ['not in', array_map('intval', explode(',', $typenot))];
++        }
++        if(!empty($tid)) {
++            $where['type_id|type_id_1'] = ['eq',$tid];
++        }
++        if(!empty($hitsmonth)){
++            $tmp = explode(' ',$hitsmonth);
++            if(count($tmp)==1){
++                $where['art_hits_month'] = ['gt', $tmp];
++            }
++            else{
++                $where['art_hits_month'] = [$tmp[0],$tmp[1]];
++            }
++        }
++        if(!empty($hitsweek)){
++            $tmp = explode(' ',$hitsweek);
++            if(count($tmp)==1){
++                $where['art_hits_week'] = ['gt', $tmp];
++            }
++            else{
++                $where['art_hits_week'] = [$tmp[0],$tmp[1]];
++            }
++        }
++        if(!empty($hitsday)){
++            $tmp = explode(' ',$hitsday);
++            if(count($tmp)==1){
++                $where['art_hits_day'] = ['gt', $tmp];
++            }
++            else{
++                $where['art_hits_day'] = [$tmp[0],$tmp[1]];
++            }
++        }
++        if(!empty($hits)){
++            $tmp = explode(' ',$hits);
++            if(count($tmp)==1){
++                $where['art_hits'] = ['gt', $tmp];
++            }
++            else{
++                $where['art_hits'] = [$tmp[0],$tmp[1]];
++            }
++        }
++
++        if(!empty($wd)) {
++            $role = 'art_name';
++            if(!empty($GLOBALS['config']['app']['search_art_rule'])){
++                $role .= '|'.$GLOBALS['config']['app']['search_art_rule'];
++            }
++            $where[$role] = ['like', '%' . $wd . '%'];
++        }
++        if(!empty($name)) {
++            $where['art_name'] = ['like', mac_like_arr($name),'OR'];
++        }
++        if(!empty($tag)) {
++            $where['art_tag'] = ['like', mac_like_arr($tag),'OR'];
++        }
++        if(!empty($class)) {
++            $where['art_class'] = ['like',mac_like_arr($class),'OR'];
++        }
++        // 作者使用文章表原生字段精确匹配；不依赖已移除的演员/角色模块。
++        if ($author !== '') {
++            $where['art_author'] = ['eq', $author];
++        }
++        // 前台文章分类不再按会员组屏蔽。
++        $use_rnd_order = ($by == 'rnd');
++        if (!$use_rnd_order) {
++            if (!in_array($by, ['id', 'time', 'time_add', 'score', 'hits', 'hits_day', 'hits_week', 'hits_month', 'up', 'down', 'level', 'rnd'])) {
++                $by = 'time';
++            }
++        }
++        if (!in_array($order, ['asc', 'desc'])) {
++            $order = 'desc';
++        }
++        if ($use_rnd_order) {
++            $order = ['[rand]' => '[rand]'];
++        } else {
++            $order = 'art_' . $by . ' ' . $order;
++        }
++        $meili = null;
++        if (!$use_rnd_order && $author === '' && MeilisearchService::enabled()) {
++            $meili = MeilisearchListBridge::applyForArt(
++                $where,
++                (string)$wd,
++                (string)$name,
++                (string)$tag,
++                (string)$class,
++                $page,
++                $num,
++                $start,
++                $order
++            );
++            if ($meili !== null) {
++                $where = $meili['where'];
++                $order = $meili['order'];
++            }
++        }
++        $where_cache = $where;
++        if ($use_rnd_order) {
++            unset($where_cache['art_id']);
++            $where_cache['order'] = 'rnd';
++        }
++        $order_cache_key = ($meili !== null) ? 'meilisearch_relevance' : (is_array($order) ? 'sql_rand' : $order);
++        $cach_name = $GLOBALS['config']['app']['cache_flag']. '_' .md5('art_listcache_'.http_build_query($where_cache).'_'.$order_cache_key.'_'.$page.'_'.$num.'_'.$start.'_'.$pageurl);
++        $res = $use_rnd_order ? null : Cache::get($cach_name);
++        if(empty($cachetime)){
++            $cachetime = $GLOBALS['config']['app']['cache_time'];
++        }
++        if($GLOBALS['config']['app']['cache_core']==0 || empty($res)) {
++            if ($meili !== null) {
++                $res = $this->listData($where, $order, $page, $num, $start, '*', 1, 0);
++                if ($totalshow == 1) {
++                    $res['total'] = $meili['total'];
++                    $res['pagecount'] = $num > 0 ? (int)ceil($meili['total'] / $num) : 0;
++                }
++            } else {
++                $res = $this->listData($where,$order,$page,$num,$start,'*',1,$totalshow);
++            }
++            if($GLOBALS['config']['app']['cache_core']==1 && !$use_rnd_order) {
++                // 打上表名标签，写路径才能定点作废这一族列表缓存（见 Base::clearListCache()）
++                Cache::tag($this->name)->set($cach_name, $res, $cachetime);
++            }
++        }
++        // 缓存里的 type/type_1 是建缓存时的快照，按当前分类缓存重挂（见 Base::refreshTypeRelation()）
++        $res = $this->refreshListTypeRelation($res);
++        $res['pageurl'] = $pageurl;
++        $res['half'] = $half;
++        return $res;
++    }
++
++    public function infoData($where,$field='*',$cache=0)
++    {
++        if(empty($where) || !is_array($where)){
++            return ['code'=>1001,'msg'=>lang('param_err')];
++        }
++        $this->ensureRecycleColumnExists();
++        $where = $this->mergeRecycleWhere($where);
++        $data_cache = false;
++        $key = $GLOBALS['config']['app']['cache_flag']. '_'.'art_detail_'.$where['art_id'][1].'_'.$where['art_en'][1];
++        if($where['art_id'][0]=='eq' || $where['art_en'][0]=='eq'){
++            $data_cache = true;
++        }
++        if($GLOBALS['config']['app']['cache_core']==1 && $data_cache) {
++            $info = Cache::get($key);
++        }
++        if($GLOBALS['config']['app']['cache_core']==0 || $cache==0 || empty($info['art_id'])) {
++            $info = $this->field($field)->where($where)->find();
++            if (empty($info)) {
++                return ['code' => 1002, 'msg' => lang('obtain_err')];
++            }
++            $info = $info->toArray();
++            if(!empty($info['art_pic_screenshot'])){
++                $info['art_pic_screenshot_list'] = mac_screenshot_list($info['art_pic_screenshot']);
++            }
++            //分类
++            if (!empty($info['type_id'])) {
++                $type_list = model('Type')->getCache('type_list');
++                $info['type'] = $type_list[$info['type_id']];
++                $info['type_1'] = $type_list[$info['type']['type_pid']];
++            }
++
++            // 文章内容不再受会员组或 VIP 专属分类限制。
++            $info['type_is_vip_exclusive'] = 0;
++            if($GLOBALS['config']['app']['cache_core']==1 && $data_cache && $cache==1) {
++                Cache::set($key, $info);
++            }
++        }
++        $info = $this->refreshTypeRelation($info);
++        $info = mac_content_lang_overlay('art', $info);
++        if (!empty($info['art_content'])) {
++            $info['art_page_list'] = mac_art_list($info['art_title'], $info['art_note'], $info['art_content']);
++            $info['art_page_total'] = count($info['art_page_list']);
++            $info['art_remarks'] = mac_art_chapter_remarks($info['art_remarks'] ?? '', $info['art_content']);
++        }
++        return ['code'=>1,'msg'=>lang('obtain_ok'),'info'=>$info];
++    }
++
++    public function saveData($data)
++    {
++        $validate = \think\Loader::validate('Art');
++        if(!$validate->check($data)){
++            return ['code'=>1001,'msg'=>lang('param_err').'：'.$validate->getError() ];
++        }
++
++        $this->clearDetailCache($data['art_id'], $data['art_en']);
++
++
++        $type_list = model('Type')->getCache('type_list');
++        $type_info = $type_list[$data['type_id']];
++        $data['type_id_1'] = $type_info['type_pid'];
++
++        if(empty($data['art_en'])){
++            $data['art_en'] = Pinyin::get($data['art_name']);
++        }
++        if(empty($data['art_letter'])){
++            $data['art_letter'] = strtoupper(substr($data['art_en'],0,1));
++        }
++        if(!empty($data['art_pic_screenshot'])){
++            $data['art_pic_screenshot'] = str_replace( array(chr(10),chr(13)), array('','#'),$data['art_pic_screenshot']);
++        }
++        if(!empty($data['art_content'])) {
++            $data['art_content'] = join('$$$', $data['art_content']);
++            $data['art_title'] = join('$$$', $data['art_title']);
++            $data['art_note'] = join('$$$', $data['art_note']);
++
++            $pattern_src = '/<img[\s\S]*?src\s*=\s*[\"|\'](.*?)[\"|\'][\s\S]*?>/';
++            @preg_match_all($pattern_src, $data['art_content'], $match_src1);
++            if (!empty($match_src1)) {
++                foreach ($match_src1[1] as $v1) {
++                    $v2 = str_replace($GLOBALS['config']['upload']['protocol'] . ':', 'mac:', $v1);
++                    $data['art_content'] = str_replace($v1, $v2, $data['art_content']);
++                }
++                if (empty($data['art_pic'])) {
++                    $data['art_pic'] = (string)$match_src1[1][0];
++                }
++            }
++            unset($match_src1);
++        }
++
++        if(empty($data['art_blurb'])){
++            $data['art_blurb'] = mac_substring( str_replace('$$$','', strip_tags($data['art_content'])),100);
++        }
++        $data['art_remarks'] = mac_art_chapter_remarks($data['art_remarks'] ?? '', $data['art_content'] ?? '');
++
++        if($data['uptime']==1){
++            $data['art_time'] = time();
++        }
++        if($data['uptag']==1){
++            $data['art_tag'] = mac_get_tag($data['art_name'], $data['art_content']);
++        }
++        unset($data['uptime']);
++        unset($data['uptag']);
++
++        // xss过滤
++        $filter_fields = [
++            'art_name',
++            'art_sub',
++            'art_en',
++            'art_color',
++            'art_from',
++            'art_author',
++            'art_tag',
++            'art_class',
++            'art_pic',
++            'art_pic_thumb',
++            'art_pic_slide',
++            'art_blurb',
++            'art_remarks',
++            'art_jumpurl',
++            'art_tpl',
++            'art_rel_art',
++            'art_rel_vod',
++            'art_pwd',
++            'art_pwd_url',
++        ];
++        foreach ($filter_fields as $filter_field) {
++            if (!isset($data[$filter_field])) {
++                continue;
++            }
++            $data[$filter_field] = mac_filter_xss($data[$filter_field]);
++        }
++
++        $seoObjId = 0;
++        if(!empty($data['art_id'])){
++            $where=[];
++            $where['art_id'] = ['eq',$data['art_id']];
++            $res = $this->allowField(true)->where($where)->update($data);
++            $seoObjId = intval($data['art_id']);
++        }
++        else{
++            $data['art_time_add'] = time();
++            $data['art_time'] = time();
++            $res = $this->allowField(true)->insert($data);
++            if ($res) {
++                $seoObjId = intval($this->getLastInsID());
++            }
++        }
++        if(false === $res){
++            return ['code'=>1002,'msg'=>lang('save_err').'：'.$this->getError() ];
++        }
++
++        $ixArtId = $seoObjId > 0 ? $seoObjId : intval($data['art_id'] ?? 0);
++        if ($ixArtId <= 0) {
++            $ixArtId = intval($this->getLastInsID());
++        }
++        MeilisearchSync::afterArtSave($ixArtId);
++
++        $this->clearListCache();
++        return ['code'=>1,'msg'=>lang('save_ok'),'art_id'=>$ixArtId];
++    }
++
++    public function delData($where)
++    {
++        if(!is_array($where)){
++            $where = json_decode($where,true);
++        }
++        if(!is_array($where)){
++            return ['code'=>1001,'msg'=>lang('param_err')];
++        }
++        $where['_recycle'] = 'all';
++        $list = $this->listData($where,'',1,9999);
++        if($list['code'] !==1){
++            return ['code'=>1001,'msg'=>lang('del_err').'：'.$this->getError() ];
++        }
++        $where = $this->mergeRecycleWhere($where);
++        $path = './';
++        $delIds = [];
++        foreach($list['list'] as $k=>$v){
++            $delIds[] = intval($v['art_id']);
++            MeilisearchSync::deleteArt(intval($v['art_id']));
++            mac_safe_unlink_upload($v['art_pic']);
++            mac_safe_unlink_upload($v['art_pic_thumb']);
++            mac_safe_unlink_upload($v['art_pic_slide']);
++            if($GLOBALS['config']['view']['art_detail'] ==2 ){
++                $lnk = mac_url_art_detail($v);
++                $lnk = reset_html_filename($lnk);
++                if(file_exists($lnk)){
++                    unlink($lnk);
++                }
++            }
++        }
++        $res = $this->where($where)->delete();
++        if($res===false){
++            return ['code'=>1001,'msg'=>lang('del_err').'：'.$this->getError() ];
++        }
++        \app\common\model\ContentLang::deleteByContent('art', $delIds);
++
++        $this->clearListCache();
++        return ['code'=>1,'msg'=>lang('del_ok')];
++    }
++
++    public function fieldData($where,$update)
++    {
++        if(!is_array($update)){
++            return ['code'=>1001,'msg'=>lang('param_err')];
++        }
++        $res = $this->allowField(true)->where($where)->update($update);
++        if($res===false){
++            return ['code'=>1001,'msg'=>lang('set_err').'：'.$this->getError() ];
++        }
++
++        $list = $this->field('art_id,art_name,art_en')->where($where)->select();
++        foreach($list as $k=>$v){
++            $this->clearDetailCache($v['art_id'], $v['art_en']);
++        }
++
++        $this->clearListCache();
++        return ['code'=>1,'msg'=>lang('set_ok')];
++    }
++
++    public function updateToday($flag='art')
++    {
++        $today = strtotime(date('Y-m-d'));
++        $where = [];
++        $where['art_time'] = ['gt',$today];
++        if($flag=='type'){
++            $ids = $this->where($where)->column('type_id');
++        }
++        else{
++            $ids = $this->where($where)->column('art_id');
++        }
++        if(empty($ids)){
++            $ids = [];
++        }else{
++            $ids = array_unique($ids);
++        }
++        return ['code'=>1,'msg'=>lang('obtain_ok'),'data'=> join(',',$ids) ];
++    }
++
++}
+diff --git a/template/default/asset/js/art-detail-ajax-render.js b/template/default/asset/js/art-detail-ajax-render.js
+--- a/template/default/asset/js/art-detail-ajax-render.js
++++ b/template/default/asset/js/art-detail-ajax-render.js
+@@ -1,1 +1,1 @@
+-(function(n,p){"use strict";function h(){var t=n.maccms&&maccms.path?String(maccms.path):"";return t.replace(/\/+$/,"")}function rt(){var t=n.maccms&&maccms.path_tpl?String(maccms.path_tpl).replace(/\/+$/,""):"";if(t)return t+"/images/svg/jinbi.svg";var e=h();return(e?e+"/":"/")+"template/default/images/svg/jinbi.svg"}function at(t){var e=h();return(e?e+"/":"/")+"api.php/"+t.replace(/^\/+/,"")}function f(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function it(t){var e=String(t||"").split(/[\s,，、]+/).map(function(r){return r.trim()}).filter(Boolean);return e.length?e.map(function(r){return'<span class="cd-tag">'+f(r)+"</span>"}).join(""):""}function nt(t){var e=t.querySelector(".content-detail-intro-vod .content_desc.context");if(!e)return;var r=e.querySelector(".js-art-intro-short"),a=e.querySelector(".show_btn");if(!r||!a)return;function i(){var s=r.scrollHeight>r.clientHeight+2||r.scrollHeight>50;a.style.display=s?"block":"none"}typeof n.requestAnimationFrame=="function"?n.requestAnimationFrame(i):setTimeout(i,0)}function lt(t){if(n.MacCatalogMedia&&typeof n.MacCatalogMedia.normalizePicUrl=="function")return n.MacCatalogMedia.normalizePicUrl(t);if(!t)return"";var e=String(t).trim();if(/^https?:\/\//i.test(e)||e.substr(0,2)==="//")return e;var r=h();return r?e.charAt(0)==="/"?r+e:r+"/"+e:e}function k(t,e){if(t=parseInt(t,10)||0,e=parseInt(e,10)||1,t<=0)return"#";var r=h();return(r?r+"/":"/")+"index.php/art/read/id/"+t+"/page/"+e+".html"}function st(t){var e=parseInt(t,10);if(!e||isNaN(e))return"";var r=new Date(e*1e3);function a(i){return i<10?"0"+i:i}return r.getFullYear()+"-"+a(r.getMonth()+1)+"-"+a(r.getDate())+" "+a(r.getHours())+":"+a(r.getMinutes())+":"+a(r.getSeconds())}function ot(t){var e=parseInt(t,10);if(!e||isNaN(e))return"";var r=new Date(e*1e3);function a(i){return i<10?"0"+i:i}return r.getFullYear()+"-"+a(r.getMonth()+1)+"-"+a(r.getDate())}function ut(t,e){if(t){if(n.MacHomeCardRender&&typeof n.MacHomeCardRender.renderTopRightBadge=="function"){t.outerHTML=n.MacHomeCardRender.renderTopRightBadge(e,"art");return}var r="";Number(e.type_is_vip_exclusive)===1&&(r+='<span class="mac_vip_badge">VIP</span>');var a=parseInt(e.art_points,10);!isNaN(a)&&a>0&&(r+='<span class="mac_jinbi_badge" title="'+f(a)+'\u91D1\u5E01\u8D2D\u4E70"><img class="mac_jinbi_svg" src="'+f(rt())+'" alt=""></span>'),t.innerHTML=r}}function ct(t,e,r){if(t){var a="";n.MacHomeCardRender&&typeof n.MacHomeCardRender.renderBottomRightBadge=="function"&&(a=n.MacHomeCardRender.renderBottomRightBadge(e,r)||""),a?t.outerHTML=a:t.parentNode&&t.parentNode.removeChild(t)}}var dt=6;function q(t){!t||typeof jQuery=="undefined"||!jQuery.i18n||!jQuery.i18n.map||jQuery(t).find("[data-lang]").each(function(){var e=jQuery(this).attr("data-lang");e&&jQuery.i18n.map[e]&&jQuery(this).text(jQuery.i18n.map[e])})}function j(t,e,r){if(typeof jQuery!="undefined"&&jQuery.i18n&&jQuery.i18n.map&&jQuery.i18n.map[t])return jQuery.i18n.map[t];try{if(localStorage.getItem("lang")==="1")return r}catch(a){}return e}function pt(t,e){if(!(!t||!e)){var r=t.querySelector(".js-art-digg-label"),a=Number(e.user_has_up||0)===1;a?(t.classList.add("is_click"),r&&(r.setAttribute("data-lang","string_detail_up_done"),r.textContent=j("string_detail_up_done","\u5DF2\u8D5E","Liked"))):(t.classList.remove("is_click"),r&&(r.setAttribute("data-lang","string_art_zan"),r.textContent=j("string_art_zan","\u8D5E","like")))}}function ft(t,e){if(!(!t||!e)){var r=t.querySelector(".js-art-fav-label");if(r){var a=Number(e.is_fav||0)===1,i=e.fav_ulog_id!=null?parseInt(e.fav_ulog_id,10):0;a?(t.classList.add("is_fav"),i>0?t.setAttribute("data-uid",String(i)):t.setAttribute("data-uid",""),r.setAttribute("data-lang","art_fav_done"),r.textContent=j("art_fav_done","\u5DF2\u6536\u85CF","Collected")):(t.classList.remove("is_fav"),t.setAttribute("data-uid",""),r.setAttribute("data-lang","art_add_fav"),r.textContent=j("art_add_fav","\u52A0\u5165\u6536\u85CF","Add to favorites"))}}}function yt(t,e){var r=t.querySelector(".js-art-toc-marquee"),a=t.querySelector(".js-art-toc-marquee-track");!r||!a||(r.setAttribute("data-marquee-ready","1"),a.innerHTML=e+e,q(a),requestAnimationFrame(function(){requestAnimationFrame(function(){var i=r.querySelector(".player_infotip__viewport"),s=a.querySelector(".player_infotip__chunk");if(!(!i||!s)){var u=s.scrollWidth>i.clientWidth+4;u?r.classList.add("player_infotip--scroll"):(r.classList.remove("player_infotip--scroll"),a.innerHTML=e,q(a))}})}))}function _t(t){var e=t.querySelector(".js-art-toc-marquee"),r=t.querySelector(".js-art-toc-marquee-track");!e||!r||(e.setAttribute("data-marquee-ready","1"),e.classList.remove("player_infotip--scroll"),r.innerHTML='<span class="player_infotip__chunk player_infotip__chunk--static"><span data-lang="string_no_have">\u6682\u65E0</span></span>',q(r))}function vt(t,e){var r=parseInt(e,10)||0,a='<span class="player_infotip__chunk"><i class="iconfont player_infotip__ico">&#xe62d;</i> <span data-lang="art_read_chapter_total">\u5171</span> '+r+' <span data-lang="art_read_chapter_unit">\u7AE0</span></span>';yt(t,a)}function gt(t,e){if(t){var r=t.querySelector(".vod-playlist-expand-label"),a=e?"string_vod_pull":"string_play_zkqb";r&&r.setAttribute("data-lang",a),t.setAttribute("aria-expanded",e?"true":"false"),r&&typeof jQuery!="undefined"&&jQuery.i18n&&jQuery.i18n.map&&jQuery.i18n.map[a]?r.textContent=jQuery.i18n.map[a]:r&&(r.textContent=e?"\u6536\u8D77\u5168\u90E8":"\u5C55\u5F00\u5168\u90E8")}}function mt(t){for(var e=t||p,r=e.querySelectorAll(".js-vod-playlist-expand"),a=0;a<r.length;a++)(function(i){i.getAttribute("data-expand-bound")!=="1"&&(i.setAttribute("data-expand-bound","1"),i.addEventListener("click",function(){var s=i.closest(".playlist_notfull");if(s){s.classList.toggle("is-collapsed");var u=s.classList.contains("is-collapsed");gt(i,!u)}}))})(r[a])}function St(t,e){var r=t.querySelector(".js-art-toc-content");if(r){var a=parseInt(e.art_page_total,10)||0,i=e.art_page_list||{},s=e.art_id,u=e.art_name||"";if(a<=0){r.innerHTML="";return}for(var c=a>dt,o="playlist_notfull"+(c?" playlist_notfull--collapsible is-collapsed":""),y="",l=1;l<=a;l++){var d=i[l]||i[String(l)]||{},v=d.title?String(d.title):"\u7B2C"+l+"\u7AE0",g=k(s,l);y+='<li><a href="'+f(g)+'" title="'+f(u+" "+v)+'">'+f(v)+"</a></li>"}var _='<div class="play_list_box show"><div class="'+o+'"><ul class="content_playlist list_scroll">'+y+"</ul>";c&&(_+='<button type="button" class="vod-playlist-expand js-vod-playlist-expand" aria-expanded="false"><i class="iconfont vod-playlist-expand-ico">&#xe63a;</i> <span class="vod-playlist-expand-label" data-lang="string_play_zkqb">\u5C55\u5F00\u5168\u90E8</span></button>'),_+="</div></div>",r.innerHTML='<div class="js-art-play-source-body">'+_+"</div>",vt(t,a),mt(r),q(r)}}function bt(t){var e=t.querySelector(".content-detail-guess"),r=t.querySelector(".content-detail-guess-scroll");if(!(!e||!r)){var a=e.getAttribute("data-art-id")||"",i=e.getAttribute("data-type-id")||"",s=e.getAttribute("data-guess-url")||"";if(!(!s||!a)){var u=new XMLHttpRequest;u.open("GET",s+(s.indexOf("?")>=0?"&":"?")+"id="+encodeURIComponent(a)+"&tid="+encodeURIComponent(i)+"&num=9"),u.onload=function(){try{var c=JSON.parse(u.responseText);if(c.code===1&&c.list&&c.list.length){for(var o="",y=0;y<c.list.length;y++){var l=c.list[y];o+='<div class="guess-card"><a href="'+f(l.link||"#")+'" title="'+f(l.art_name||"")+'">',o+='<div class="guess-thumb"><img class="lazyload" src="'+f(l.art_pic||"")+'" data-original="'+f(l.art_pic||"")+'" alt="">',l.page_total>0&&(o+='<span class="guess-ep">'+l.page_total+'<span data-lang="art_read_chapter_unit">\u7AE0</span></span>'),o+='</div><div class="guess-title">'+f(l.art_name||"")+"</div></a></div>"}r.innerHTML=o,n.MacCatalogMedia&&n.MacCatalogMedia.triggerLazyload&&n.MacCatalogMedia.triggerLazyload(r)}}catch(d){}},u.send()}}}function ht(t){var e=p.getElementById("artcon_page");if(e){p.title=(t.art_name||"\u6587\u7AE0")+(n.maccms&&maccms.site_name?" - "+maccms.site_name:"");var r=t.type&&t.type.type_id!=null?parseInt(t.type.type_id,10):0,a=e.querySelector(".js-art-digg-wrap");a&&(a.style.display=r===17?"none":"block");var i=e.querySelector(".js-art-prevnext");if(i)if(r===17)i.style.display="none";else{var s=t.art_prev&&t.art_prev.art_link||t.art_next&&t.art_next.art_link;i.style.display=s?"flex":"none"}var u=e.querySelector(".content-detail-guess");u&&(u.setAttribute("data-art-id",String(t.art_id||"")),u.setAttribute("data-type-id",String(t.type_id||"")));var c=e.querySelector(".js-art-hero-link"),o=e.querySelector(".js-art-hero-img"),y=e.querySelector(".js-art-hero-placeholder"),l=k(t.art_id,1);c&&(c.setAttribute("href",l),c.setAttribute("title",t.art_name||""));for(var d=parseInt(t.art_page_total,10)||0,v=e.querySelectorAll(".js-art-chapter-badge"),g=0;g<v.length;g++)v[g].innerHTML=d>0?d+'<span data-lang="art_read_chapter_unit">\u7AE0</span>':"";ct(e.querySelector(".js-art-serial-badge"),t,"art"),t.art_pic?(o&&(o.style.display="",o.setAttribute("data-original",lt(t.art_pic)),o.setAttribute("alt",t.art_name||""),n.MacCatalogMedia&&n.MacCatalogMedia.triggerLazyload&&n.MacCatalogMedia.triggerLazyload(o.parentNode||e)),y&&(y.style.display="none")):(o&&(o.style.display="none"),y&&(y.style.display="")),ut(e.querySelector(".js-art-hero-badge"),t);var _=e.querySelector(".js-art-title");_&&(_.textContent=t.art_name||"");var E=e.querySelector(".js-art-hits");E&&(E.textContent=String(t.art_hits!=null?t.art_hits:"0"));var Q=e.querySelector(".js-art-date");Q&&(Q.textContent=st(t.art_time));var z=e.querySelector(".js-art-type-name");z&&(z.textContent=t.type&&t.type.type_name?t.type.type_name:"");var F=e.querySelector(".js-art-author-name");F&&(F.textContent=t.art_author&&String(t.art_author).trim()?String(t.art_author).trim():"\u2014");var P=e.querySelector(".js-art-tags");if(P){var qt=(t.art_class||"").toString().trim(),jt=(t.art_tag||"").toString().trim(),B=[qt,jt].filter(Boolean).join(" ");P.innerHTML=B?it(B):""}var m=n.maccms&&maccms.mid!=null?parseInt(maccms.mid,10):2;isNaN(m)&&(m=2);var D=p.getElementById("js-art-rating");if(D&&n.MacRatingSvgRender&&typeof n.MacRatingSvgRender.render=="function"){var A=Number(t.art_score||0);(!isFinite(A)||A<0)&&(A=0),D.innerHTML=n.MacRatingSvgRender.render({mid:m,id:parseInt(t.art_id,10)||0,score:A.toFixed(1),people:0,showLabel:0,showPeople:0,showWordHint:0})}var H=e.querySelector(".js-art-intro-short"),T=e.querySelector(".js-art-intro-full");if(H&&T){if(t.art_blurb){var U=String(t.art_blurb).replace(/<[^>]*>/g,"");H.textContent=U,T.textContent=U}else{var W='<span data-lang="no_string_vod_jj">\u6682\u65E0\u7B80\u4ECB</span>';H.innerHTML=W,T.innerHTML=W}var O=e.querySelector(".content-detail-intro-vod .content_desc.context"),Y=e.querySelector(".content-detail-intro-vod .content_desc.full_text");O&&(O.style.display="block"),Y&&(Y.style.display="none"),nt(e)}var G=p.getElementById("artReadBtn");G&&G.setAttribute("href",l);var x=e.querySelector(".js-art-detail-rows"),M=e.querySelector("#art-playlist-panel")||e.querySelector(".js-art-playlist-panel");if(d>0){x&&(x.style.display="");var V=e.querySelector(".js-art-latest-sub"),I=t.art_page_list||{},At=I[d]&&I[d].title?I[d].title:"\u7B2C"+d+"\u7AE0";V&&(V.textContent=At);var $=e.querySelector(".js-art-row-latest");$&&$.setAttribute("href",k(t.art_id,d));var J=e.querySelector(".js-art-latest-date");J&&(J.textContent=ot(t.art_time)),M&&(M.style.display=""),St(e,t)}else{x&&(x.style.display="none"),M&&(M.style.display="none");var X=e.querySelector(".js-art-toc-content");X&&(X.innerHTML=""),_t(e)}var S=e.querySelector(".js-art-prev"),b=e.querySelector(".js-art-next");if(S)if(t.art_prev&&t.art_prev.art_link){S.style.display="",S.setAttribute("href",t.art_prev.art_link);var K=S.querySelector(".art_name_prev");K&&(K.textContent=t.art_prev.art_name||"")}else S.style.display="none";if(b)if(t.art_next&&t.art_next.art_link){b.style.display="",b.setAttribute("href",t.art_next.art_link);var Z=b.querySelector(".art_name_next");Z&&(Z.textContent=t.art_next.art_name||"")}else b.style.display="none";var w=e.querySelector(".js-art-digg-num");w&&(w.textContent=String(t.art_up!=null?t.art_up:"0"));var C=e.querySelector(".js-art-digg-link");C&&(C.setAttribute("data-id",String(t.art_id||"")),C.setAttribute("data-mid",String(m)),pt(C,t));var L=e.querySelector(".js-art-fav");L&&(L.setAttribute("data-id",String(t.art_id||"")),L.setAttribute("data-mid",String(m)),ft(L,t));var tt=p.querySelector("#pinglun .mac_comment");tt&&tt.setAttribute("data-id",String(t.art_id||""));for(var et=e.querySelectorAll(".content-detail-hit-tracker"),R=0;R<et.length;R++)et[R].setAttribute("data-id",String(t.art_id||""));bt(e)}}function N(){var t=p.body,e=parseInt(t.getAttribute("data-detail-id"),10)||0;e<=0||fetch(at("art/get_detail")+"?art_id="+e,{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(r){if(!r||Number(r.code)!==1||!r.info||!r.info.art_id){var a=p.querySelector(".js-art-title");a&&(a.textContent="\u6587\u7AE0\u4E0D\u5B58\u5728\u6216\u5DF2\u4E0B\u67B6");return}ht(r.info)}).catch(function(){var r=p.querySelector(".js-art-title");r&&(r.textContent="\u52A0\u8F7D\u5931\u8D25")})}p.readyState==="loading"?p.addEventListener("DOMContentLoaded",N):N()})(window,document);
++(function(n,p){"use strict";function h(){var t=n.maccms&&maccms.path?String(maccms.path):"";return t.replace(/\/+$/,"")}function rt(){var t=n.maccms&&maccms.path_tpl?String(maccms.path_tpl).replace(/\/+$/,""):"";if(t)return t+"/images/svg/jinbi.svg";var e=h();return(e?e+"/":"/")+"template/default/images/svg/jinbi.svg"}function at(t){var e=h();return(e?e+"/":"/")+"api.php/"+t.replace(/^\/+/,"")}function f(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function it(t){var e=String(t||"").split(/[\s,，、]+/).map(function(r){return r.trim()}).filter(Boolean);return e.length?e.map(function(r){return'<span class="cd-tag">'+f(r)+"</span>"}).join(""):""}function nt(t){var e=t.querySelector(".content-detail-intro-vod .content_desc.context");if(!e)return;var r=e.querySelector(".js-art-intro-short"),a=e.querySelector(".show_btn");if(!r||!a)return;function i(){var s=r.scrollHeight>r.clientHeight+2||r.scrollHeight>50;a.style.display=s?"block":"none"}typeof n.requestAnimationFrame=="function"?n.requestAnimationFrame(i):setTimeout(i,0)}function lt(t){if(n.MacCatalogMedia&&typeof n.MacCatalogMedia.normalizePicUrl=="function")return n.MacCatalogMedia.normalizePicUrl(t);if(!t)return"";var e=String(t).trim();if(/^https?:\/\//i.test(e)||e.substr(0,2)==="//")return e;var r=h();return r?e.charAt(0)==="/"?r+e:r+"/"+e:e}function k(t,e){if(t=parseInt(t,10)||0,e=parseInt(e,10)||1,t<=0)return"#";var r=h();return(r?r+"/":"/")+"index.php/art/read/id/"+t+"/page/"+e+".html"}function st(t){var e=parseInt(t,10);if(!e||isNaN(e))return"";var r=new Date(e*1e3);function a(i){return i<10?"0"+i:i}return r.getFullYear()+"-"+a(r.getMonth()+1)+"-"+a(r.getDate())+" "+a(r.getHours())+":"+a(r.getMinutes())+":"+a(r.getSeconds())}function ot(t){var e=parseInt(t,10);if(!e||isNaN(e))return"";var r=new Date(e*1e3);function a(i){return i<10?"0"+i:i}return r.getFullYear()+"-"+a(r.getMonth()+1)+"-"+a(r.getDate())}function ut(t,e){if(t){if(n.MacHomeCardRender&&typeof n.MacHomeCardRender.renderTopRightBadge=="function"){t.outerHTML=n.MacHomeCardRender.renderTopRightBadge(e,"art");return}var r="";Number(e.type_is_vip_exclusive)===1&&(r+='<span class="mac_vip_badge">VIP</span>');var a=parseInt(e.art_points,10);!isNaN(a)&&a>0&&(r+='<span class="mac_jinbi_badge" title="'+f(a)+'\u91D1\u5E01\u8D2D\u4E70"><img class="mac_jinbi_svg" src="'+f(rt())+'" alt=""></span>'),t.innerHTML=r}}function ct(t,e,r){if(t){var a="";n.MacHomeCardRender&&typeof n.MacHomeCardRender.renderBottomRightBadge=="function"&&(a=n.MacHomeCardRender.renderBottomRightBadge(e,r)||""),a?t.outerHTML=a:t.parentNode&&t.parentNode.removeChild(t)}}var dt=6;function q(t){!t||typeof jQuery=="undefined"||!jQuery.i18n||!jQuery.i18n.map||jQuery(t).find("[data-lang]").each(function(){var e=jQuery(this).attr("data-lang");e&&jQuery.i18n.map[e]&&jQuery(this).text(jQuery.i18n.map[e])})}function j(t,e,r){if(typeof jQuery!="undefined"&&jQuery.i18n&&jQuery.i18n.map&&jQuery.i18n.map[t])return jQuery.i18n.map[t];try{if(localStorage.getItem("lang")==="1")return r}catch(a){}return e}function pt(t,e){if(!(!t||!e)){var r=t.querySelector(".js-art-digg-label"),a=Number(e.user_has_up||0)===1;a?(t.classList.add("is_click"),r&&(r.setAttribute("data-lang","string_detail_up_done"),r.textContent=j("string_detail_up_done","\u5DF2\u8D5E","Liked"))):(t.classList.remove("is_click"),r&&(r.setAttribute("data-lang","string_art_zan"),r.textContent=j("string_art_zan","\u8D5E","like")))}}function ft(t,e){if(!(!t||!e)){var r=t.querySelector(".js-art-fav-label");if(r){var a=Number(e.is_fav||0)===1,i=e.fav_ulog_id!=null?parseInt(e.fav_ulog_id,10):0;a?(t.classList.add("is_fav"),i>0?t.setAttribute("data-uid",String(i)):t.setAttribute("data-uid",""),r.setAttribute("data-lang","art_fav_done"),r.textContent=j("art_fav_done","\u5DF2\u6536\u85CF","Collected")):(t.classList.remove("is_fav"),t.setAttribute("data-uid",""),r.setAttribute("data-lang","art_add_fav"),r.textContent=j("art_add_fav","\u52A0\u5165\u6536\u85CF","Add to favorites"))}}}function yt(t,e){var r=t.querySelector(".js-art-toc-marquee"),a=t.querySelector(".js-art-toc-marquee-track");!r||!a||(r.setAttribute("data-marquee-ready","1"),a.innerHTML=e+e,q(a),requestAnimationFrame(function(){requestAnimationFrame(function(){var i=r.querySelector(".player_infotip__viewport"),s=a.querySelector(".player_infotip__chunk");if(!(!i||!s)){var u=s.scrollWidth>i.clientWidth+4;u?r.classList.add("player_infotip--scroll"):(r.classList.remove("player_infotip--scroll"),a.innerHTML=e,q(a))}})}))}function _t(t){var e=t.querySelector(".js-art-toc-marquee"),r=t.querySelector(".js-art-toc-marquee-track");!e||!r||(e.setAttribute("data-marquee-ready","1"),e.classList.remove("player_infotip--scroll"),r.innerHTML='<span class="player_infotip__chunk player_infotip__chunk--static"><span data-lang="string_no_have">\u6682\u65E0</span></span>',q(r))}function vt(t,e){var r=parseInt(e,10)||0,a='<span class="player_infotip__chunk"><i class="iconfont player_infotip__ico">&#xe62d;</i> <span data-lang="art_read_chapter_total">\u5171</span> '+r+' <span data-lang="art_read_chapter_unit">\u7AE0</span></span>';yt(t,a)}function gt(t,e){if(t){var r=t.querySelector(".vod-playlist-expand-label"),a=e?"string_vod_pull":"string_play_zkqb";r&&r.setAttribute("data-lang",a),t.setAttribute("aria-expanded",e?"true":"false"),r&&typeof jQuery!="undefined"&&jQuery.i18n&&jQuery.i18n.map&&jQuery.i18n.map[a]?r.textContent=jQuery.i18n.map[a]:r&&(r.textContent=e?"\u6536\u8D77\u5168\u90E8":"\u5C55\u5F00\u5168\u90E8")}}function mt(t){for(var e=t||p,r=e.querySelectorAll(".js-vod-playlist-expand"),a=0;a<r.length;a++)(function(i){i.getAttribute("data-expand-bound")!=="1"&&(i.setAttribute("data-expand-bound","1"),i.addEventListener("click",function(){var s=i.closest(".playlist_notfull");if(s){s.classList.toggle("is-collapsed");var u=s.classList.contains("is-collapsed");gt(i,!u)}}))})(r[a])}function St(t,e){var r=t.querySelector(".js-art-toc-content");if(r){var a=parseInt(e.art_page_total,10)||0,i=e.art_page_list||{},s=e.art_id,u=e.art_name||"";if(a<=0){r.innerHTML="";return}for(var c=a>dt,o="playlist_notfull"+(c?" playlist_notfull--collapsible is-collapsed":""),y="",l=1;l<=a;l++){var d=i[l]||i[String(l)]||{},v=d.title?String(d.title):"\u7B2C"+l+"\u7AE0",g=k(s,l);y+='<li><a href="'+f(g)+'" title="'+f(u+" "+v)+'">'+f(v)+"</a></li>"}var _='<div class="play_list_box show"><div class="'+o+'"><ul class="content_playlist list_scroll">'+y+"</ul>";c&&(_+='<button type="button" class="vod-playlist-expand js-vod-playlist-expand" aria-expanded="false"><i class="iconfont vod-playlist-expand-ico">&#xe63a;</i> <span class="vod-playlist-expand-label" data-lang="string_play_zkqb">\u5C55\u5F00\u5168\u90E8</span></button>'),_+="</div></div>",r.innerHTML='<div class="js-art-play-source-body">'+_+"</div>",vt(t,a),mt(r),q(r)}}function bt(t){var e=t.querySelector(".content-detail-guess"),r=t.querySelector(".content-detail-guess-scroll");if(!(!e||!r)){var a=e.getAttribute("data-art-id")||"",i=e.getAttribute("data-type-id")||"",s=e.getAttribute("data-guess-url")||"";if(!(!s||!a)){var u=new XMLHttpRequest;u.open("GET",s+(s.indexOf("?")>=0?"&":"?")+"id="+encodeURIComponent(a)+"&tid="+encodeURIComponent(i)+"&num=9"),u.onload=function(){try{var c=JSON.parse(u.responseText);if(c.code===1&&c.list&&c.list.length){for(var o="",y=0;y<c.list.length;y++){var l=c.list[y];o+='<div class="guess-card"><a href="'+f(l.link||"#")+'" title="'+f(l.art_name||"")+'">',o+='<div class="guess-thumb"><img class="lazyload" src="'+f(l.art_pic||"")+'" data-original="'+f(l.art_pic||"")+'" alt="">',l.page_total>0&&(o+='<span class="guess-ep">'+l.page_total+'<span data-lang="art_read_chapter_unit">\u7AE0</span></span>'),o+='</div><div class="guess-title">'+f(l.art_name||"")+"</div></a></div>"}r.innerHTML=o,n.MacCatalogMedia&&n.MacCatalogMedia.triggerLazyload&&n.MacCatalogMedia.triggerLazyload(r)}}catch(d){}},u.send()}}}function ht(t){var e=p.getElementById("artcon_page");if(e){p.title=(t.art_name||"\u6587\u7AE0")+(n.maccms&&maccms.site_name?" - "+maccms.site_name:"");var r=t.type&&t.type.type_id!=null?parseInt(t.type.type_id,10):0,a=e.querySelector(".js-art-digg-wrap");a&&(a.style.display=r===17?"none":"block");var i=e.querySelector(".js-art-prevnext");if(i)if(r===17)i.style.display="none";else{var s=t.art_prev&&t.art_prev.art_link||t.art_next&&t.art_next.art_link;i.style.display=s?"flex":"none"}var u=e.querySelector(".content-detail-guess");u&&(u.setAttribute("data-art-id",String(t.art_id||"")),u.setAttribute("data-type-id",String(t.type_id||"")));var c=e.querySelector(".js-art-hero-link"),o=e.querySelector(".js-art-hero-img"),y=e.querySelector(".js-art-hero-placeholder"),l=k(t.art_id,1);c&&(c.setAttribute("href",l),c.setAttribute("title",t.art_name||""));for(var d=parseInt(t.art_page_total,10)||0,v=e.querySelectorAll(".js-art-chapter-badge"),g=0;g<v.length;g++)v[g].innerHTML=d>0?d+'<span data-lang="art_read_chapter_unit">\u7AE0</span>':"";ct(e.querySelector(".js-art-serial-badge"),t,"art"),t.art_pic?(o&&(o.style.display="",o.setAttribute("data-original",lt(t.art_pic)),o.setAttribute("alt",t.art_name||""),n.MacCatalogMedia&&n.MacCatalogMedia.triggerLazyload&&n.MacCatalogMedia.triggerLazyload(o.parentNode||e)),y&&(y.style.display="none")):(o&&(o.style.display="none"),y&&(y.style.display="")),ut(e.querySelector(".js-art-hero-badge"),t);var _=e.querySelector(".js-art-title");_&&(_.textContent=t.art_name||"");var E=e.querySelector(".js-art-hits");E&&(E.textContent=String(t.art_hits!=null?t.art_hits:"0"));var Q=e.querySelector(".js-art-date");Q&&(Q.textContent=st(t.art_time));var z=e.querySelector(".js-art-type-name");z&&(z.textContent=t.type&&t.type.type_name?t.type.type_name:"");var F=e.querySelector(".js-art-author-name");if(F){var author=t.art_author&&String(t.art_author).trim()?String(t.art_author).trim():"";F.textContent=author||"\u2014";if(author){var authorLink=document.createElement("a");var authorBase=n.maccms&&maccms.path?String(maccms.path).replace(/\/+$/,""):"";authorLink.href=authorBase+"/author/"+encodeURIComponent(author)+".html";authorLink.textContent=author;authorLink.className="js-art-author-link";authorLink.rel="tag";F.textContent="";F.appendChild(authorLink);}}var P=e.querySelector(".js-art-tags");if(P){var qt=(t.art_class||"").toString().trim(),jt=(t.art_tag||"").toString().trim(),B=[qt,jt].filter(Boolean).join(" ");P.innerHTML=B?it(B):""}var m=n.maccms&&maccms.mid!=null?parseInt(maccms.mid,10):2;isNaN(m)&&(m=2);var D=p.getElementById("js-art-rating");if(D&&n.MacRatingSvgRender&&typeof n.MacRatingSvgRender.render=="function"){var A=Number(t.art_score||0);(!isFinite(A)||A<0)&&(A=0),D.innerHTML=n.MacRatingSvgRender.render({mid:m,id:parseInt(t.art_id,10)||0,score:A.toFixed(1),people:0,showLabel:0,showPeople:0,showWordHint:0})}var H=e.querySelector(".js-art-intro-short"),T=e.querySelector(".js-art-intro-full");if(H&&T){if(t.art_blurb){var U=String(t.art_blurb).replace(/<[^>]*>/g,"");H.textContent=U,T.textContent=U}else{var W='<span data-lang="no_string_vod_jj">\u6682\u65E0\u7B80\u4ECB</span>';H.innerHTML=W,T.innerHTML=W}var O=e.querySelector(".content-detail-intro-vod .content_desc.context"),Y=e.querySelector(".content-detail-intro-vod .content_desc.full_text");O&&(O.style.display="block"),Y&&(Y.style.display="none"),nt(e)}var G=p.getElementById("artReadBtn");G&&G.setAttribute("href",l);var x=e.querySelector(".js-art-detail-rows"),M=e.querySelector("#art-playlist-panel")||e.querySelector(".js-art-playlist-panel");if(d>0){x&&(x.style.display="");var V=e.querySelector(".js-art-latest-sub"),I=t.art_page_list||{},At=I[d]&&I[d].title?I[d].title:"\u7B2C"+d+"\u7AE0";V&&(V.textContent=At);var $=e.querySelector(".js-art-row-latest");$&&$.setAttribute("href",k(t.art_id,d));var J=e.querySelector(".js-art-latest-date");J&&(J.textContent=ot(t.art_time)),M&&(M.style.display=""),St(e,t)}else{x&&(x.style.display="none"),M&&(M.style.display="none");var X=e.querySelector(".js-art-toc-content");X&&(X.innerHTML=""),_t(e)}var S=e.querySelector(".js-art-prev"),b=e.querySelector(".js-art-next");if(S)if(t.art_prev&&t.art_prev.art_link){S.style.display="",S.setAttribute("href",t.art_prev.art_link);var K=S.querySelector(".art_name_prev");K&&(K.textContent=t.art_prev.art_name||"")}else S.style.display="none";if(b)if(t.art_next&&t.art_next.art_link){b.style.display="",b.setAttribute("href",t.art_next.art_link);var Z=b.querySelector(".art_name_next");Z&&(Z.textContent=t.art_next.art_name||"")}else b.style.display="none";var w=e.querySelector(".js-art-digg-num");w&&(w.textContent=String(t.art_up!=null?t.art_up:"0"));var C=e.querySelector(".js-art-digg-link");C&&(C.setAttribute("data-id",String(t.art_id||"")),C.setAttribute("data-mid",String(m)),pt(C,t));var L=e.querySelector(".js-art-fav");L&&(L.setAttribute("data-id",String(t.art_id||"")),L.setAttribute("data-mid",String(m)),ft(L,t));var tt=p.querySelector("#pinglun .mac_comment");tt&&tt.setAttribute("data-id",String(t.art_id||""));for(var et=e.querySelectorAll(".content-detail-hit-tracker"),R=0;R<et.length;R++)et[R].setAttribute("data-id",String(t.art_id||""));bt(e)}}function N(){var t=p.body,e=parseInt(t.getAttribute("data-detail-id"),10)||0;e<=0||fetch(at("art/get_detail")+"?art_id="+e,{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(r){if(!r||Number(r.code)!==1||!r.info||!r.info.art_id){var a=p.querySelector(".js-art-title");a&&(a.textContent="\u6587\u7AE0\u4E0D\u5B58\u5728\u6216\u5DF2\u4E0B\u67B6");return}ht(r.info)}).catch(function(){var r=p.querySelector(".js-art-title");r&&(r.textContent="\u52A0\u8F7D\u5931\u8D25")})}p.readyState==="loading"?p.addEventListener("DOMContentLoaded",N):N()})(window,document);
+diff --git a/.github/workflows/php-lint.yml b/.github/workflows/php-lint.yml
+--- a/.github/workflows/php-lint.yml
++++ b/.github/workflows/php-lint.yml
+@@ -1,69 +1,70 @@
+-name: PHP syntax and regression checks
+-
+-on:
+-  push:
+-    branches: [master, "phase2/**", "phase3/**", "phase4/**"]
+-  pull_request:
+-    branches: [master]
+-
+-jobs:
+-  php-lint:
+-    runs-on: ubuntu-22.04
+-    container:
+-      image: php:8.0-cli
+-    steps:
+-      - uses: actions/checkout@v4
+-      - name: Show PHP runtime
+-        run: php -v
+-      - name: Lint PHP source
+-        shell: bash
+-        run: |
+-          set -euo pipefail
+-          find application addons extend tests -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
+-          php -l index.php
+-          php -l admin.php
+-          php -l api.php
+-          php -l install.php
+-
+-  php-regression:
+-    runs-on: ubuntu-22.04
+-    container:
+-      image: php:8.0-cli
+-    steps:
+-      - uses: actions/checkout@v4
+-      - name: Run regressions retained by the slim build
+-        shell: bash
+-        run: |
+-          set -euo pipefail
+-          tests=(
+-            tests/regression/actor_order_binding.php
+-            tests/regression/admin_write_csrf.php
+-            tests/regression/api_num_clamp.php
+-            tests/regression/collect_probe_safety.php
+-            tests/regression/collect_source_policy.php
+-            tests/regression/comment_tag.php
+-            tests/regression/editable_template_syntax.php
+-            tests/regression/index_path_info.php
+-            tests/regression/no_request_ddl.php
+-            tests/regression/no_ai_modules.php
+-            tests/regression/no_legacy_modules.php
+-            tests/regression/novel_reader_guest_access.php
+-            tests/regression/timming_config.php
+-            tests/regression/timming_save.php
+-            tests/regression/website_order_binding.php
+-          )
+-          for test_file in "${tests[@]}"; do
+-            php "$test_file"
+-          done
+-
+-  javascript-lint:
+-    runs-on: ubuntu-22.04
+-    steps:
+-      - uses: actions/checkout@v4
+-      - uses: actions/setup-node@v4
+-        with:
+-          node-version: 22
+-      - name: Validate update notice JavaScript
+-        run: |
+-          node --check static_new/js/update.js
+-          node --check static_new/ueditor/ueditor.config.js
++name: PHP syntax and regression checks
++
++on:
++  push:
++    branches: [master, "phase2/**", "phase3/**", "phase4/**"]
++  pull_request:
++    branches: [master]
++
++jobs:
++  php-lint:
++    runs-on: ubuntu-22.04
++    container:
++      image: php:8.0-cli
++    steps:
++      - uses: actions/checkout@v4
++      - name: Show PHP runtime
++        run: php -v
++      - name: Lint PHP source
++        shell: bash
++        run: |
++          set -euo pipefail
++          find application addons extend tests -type f -name '*.php' -print0 | xargs -0 -r -n1 php -l
++          php -l index.php
++          php -l admin.php
++          php -l api.php
++          php -l install.php
++
++  php-regression:
++    runs-on: ubuntu-22.04
++    container:
++      image: php:8.0-cli
++    steps:
++      - uses: actions/checkout@v4
++      - name: Run regressions retained by the slim build
++        shell: bash
++        run: |
++          set -euo pipefail
++          tests=(
++            tests/regression/actor_order_binding.php
++            tests/regression/admin_write_csrf.php
++            tests/regression/api_num_clamp.php
++            tests/regression/collect_probe_safety.php
++            tests/regression/collect_source_policy.php
++            tests/regression/comment_tag.php
++            tests/regression/editable_template_syntax.php
++            tests/regression/index_path_info.php
++            tests/regression/no_request_ddl.php
++            tests/regression/no_ai_modules.php
++            tests/regression/no_legacy_modules.php
++            tests/regression/novel_reader_guest_access.php
++            tests/regression/author_search_and_rewrite.php
++            tests/regression/timming_config.php
++            tests/regression/timming_save.php
++            tests/regression/website_order_binding.php
++          )
++          for test_file in "${tests[@]}"; do
++            php "$test_file"
++          done
++
++  javascript-lint:
++    runs-on: ubuntu-22.04
++    steps:
++      - uses: actions/checkout@v4
++      - uses: actions/setup-node@v4
++        with:
++          node-version: 22
++      - name: Validate update notice JavaScript
++        run: |
++          node --check static_new/js/update.js
++          node --check static_new/ueditor/ueditor.config.js
+diff --git a/.htaccess b/.htaccess
+--- /dev/null
++++ b/.htaccess
+@@ -0,0 +1,8 @@
++<IfModule mod_rewrite.c>
++Options +FollowSymlinks -Multiviews
++RewriteEngine On
++
++RewriteCond %{REQUEST_FILENAME} !-d
++RewriteCond %{REQUEST_FILENAME} !-f
++RewriteRule ^(.*)$ index.php?/$1 [QSA,PT,L]
++</IfModule>
+diff --git a/nginx-rewrite.conf b/nginx-rewrite.conf
+--- /dev/null
++++ b/nginx-rewrite.conf
+@@ -0,0 +1,11 @@
++# Include this file inside the site's server { } block.
++# Keep the existing PHP-FPM location and static-file handling in your vhost.
++location / {
++    if (!-e $request_filename) {
++        rewrite ^/index.php(.*)$ /index.php?s=$1 last;
++        rewrite ^/admin.php(.*)$ /admin.php?s=$1 last;
++        rewrite ^/api.php(.*)$ /api.php?s=$1 last;
++        rewrite ^(.*)$ /index.php?s=$1 last;
++        break;
++    }
++}
+diff --git a/template/default/html/art/author.html b/template/default/html/art/author.html
+--- /dev/null
++++ b/template/default/html/art/author.html
+@@ -0,0 +1,48 @@
++<!DOCTYPE html>
++<html lang="zh-CN">
++<head>
++    {include file="public/include"}
++    <title>{$author_title}的作品 - {$maccms.site_name}</title>
++    <meta name="keywords" content="{$author_title},{$author_title}作品,{$maccms.site_name}" />
++    <meta name="description" content="{$maccms.site_name}收录的{$author_title}作品列表，按更新时间浏览该作者发布的小说与图集。" />
++    <link rel="stylesheet" type="text/css" href="{$maccms.path_tpl}/asset/css/type-show.css" />
++    <style>
++        .author-page{max-width:1280px;margin:0 auto;padding:24px 16px 48px}
++        .author-page__head{margin:8px 0 24px}
++        .author-page__title{font-size:26px;font-weight:700;margin:0 0 8px}
++        .author-page__desc{color:var(--text-muted,#999);font-size:14px}
++        .author-page__grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;list-style:none;padding:0;margin:0}
++        .author-page__card{min-width:0;overflow:hidden;border-radius:10px;background:var(--panel-bg,#181818)}
++        .author-page__card a{display:block;color:inherit;text-decoration:none}
++        .author-page__cover{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#222}
++        .author-page__name{padding:10px 12px 12px;font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
++        .author-page__empty{padding:36px 12px;text-align:center;color:var(--text-muted,#999)}
++        @media(max-width:480px){.author-page__grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
++    </style>
++</head>
++<body>
++    {include file="public/th" /}
++    {include file="public/head" /}
++    <main class="author-page">
++        <header class="author-page__head">
++            <h1 class="author-page__title">{$author_title} 的作品</h1>
++            <p class="author-page__desc">作者：{$author_title}　·　小说与图片图集</p>
++        </header>
++        <ul class="author-page__grid">
++            {maccms:art num="24" paging="yes" pageurl="art/author" order="desc" by="time"}
++            <li class="author-page__card">
++                <a href="{:mac_url('art/detail',['id'=>$vo.art_id])}" title="{$vo.art_name|mac_filter_html}">
++                    <img class="author-page__cover" src="{:mac_url_img($vo.art_pic)}" alt="{$vo.art_name|mac_filter_html}" loading="lazy" decoding="async">
++                    <div class="author-page__name">{$vo.art_name|mac_filter_html}</div>
++                </a>
++            </li>
++            {/maccms:art}
++        </ul>
++        {if condition="empty($__PAGING__['record_total'])"}
++        <div class="author-page__empty">暂未找到该作者的作品。</div>
++        {/if}
++        {include file="public/paging"}
++    </main>
++    {include file="public/foot"}
++</body>
++</html>
+diff --git a/tests/regression/author_search_and_rewrite.php b/tests/regression/author_search_and_rewrite.php
+--- /dev/null
++++ b/tests/regression/author_search_and_rewrite.php
+@@ -0,0 +1,44 @@
++<?php
++declare(strict_types=1);
++
++$root = dirname(__DIR__, 2);
++$read = static function (string $relative) use ($root): string {
++    $content = file_get_contents($root . '/' . $relative);
++    if ($content === false) {
++        throw new RuntimeException('Unable to read ' . $relative);
++    }
++    return $content;
++};
++
++$route = $read('application/route.php');
++$controller = $read('application/index/controller/Art.php');
++$model = $read('application/common/model/Art.php');
++$detailJs = $read('template/default/asset/js/art-detail-ajax-render.js');
++$template = $read('template/default/html/art/author.html');
++$apache = $read('.htaccess');
++$nginx = $read('nginx-rewrite.conf');
++
++$checks = [
++    [$route, "'author/<author>-<page?>'", 'author route'],
++    [$controller, 'public function author()', 'author controller'],
++    [$controller, "label_fetch('art/author')", 'author page rendering'],
++    [$model, '$where[\'art_author\']', 'article author filter'],
++    [$model, '$author === \'\' && MeilisearchService::enabled()', 'Meilisearch fallback safety for author filtering'],
++    [$detailJs, 'authorLink.href=authorBase+"/author/"+encodeURIComponent(author)+".html"', 'clickable author link'],
++    [$template, 'pageurl="art/author"', 'author pagination'],
++    [$template, 'maccms:art', 'author article listing'],
++    [$apache, 'RewriteRule ^(.*)$ index.php?/$1', 'Apache rewrite rule'],
++    [$nginx, 'rewrite ^(.*)$ /index.php?s=$1 last;', 'Nginx rewrite rule'],
++];
++
++foreach ($checks as [$content, $needle, $label]) {
++    if (strpos($content, $needle) === false) {
++        throw new RuntimeException('Missing ' . $label . ': ' . $needle);
++    }
++}
++
++if (strpos($model, "['art_author'] = ['eq', $author]") === false) {
++    throw new RuntimeException('Author must filter the existing art_author column exactly');
++}
++
++echo "PASS: author search route, filtering, SEO page, clickable author link, and rewrite configs\n";
+diff --git a/docs/AUTHOR_SEARCH_AND_REWRITE_PATCH.md b/docs/AUTHOR_SEARCH_AND_REWRITE_PATCH.md
+--- /dev/null
++++ b/docs/AUTHOR_SEARCH_AND_REWRITE_PATCH.md
+@@ -0,0 +1,19 @@
++# Author search and rewrite recovery
++
++This change restores clean URL rewriting and adds author-based article discovery without restoring actor/role modules or creating database tables.
++
++## Author search
++
++- Uses the existing `mac_art.art_author` column.
++- Clicking an author on an article detail page opens `/author/{encoded-author}.html`.
++- The author page lists matching articles and supports pagination.
++- Filtering is exact-match on `art_author`; author requests bypass the Meilisearch shortcut so it cannot discard the author constraint.
++- No database migration or full application redeployment is required.
++
++## Rewrite rules
++
++- Apache: copy the repository-root `.htaccess` into the website document root.
++- Nginx (宝塔): include `nginx-rewrite.conf` inside the site's existing `server { }` block, preserving the current PHP-FPM and static-file locations, then test and reload Nginx.
++- The Nginx file is a location snippet, not a complete virtual-host configuration.
++
++After replacing the listed PHP/template/JS files, clear the ThinkPHP runtime cache and browser cache. Do not reinstall the CMS or import install.sql.

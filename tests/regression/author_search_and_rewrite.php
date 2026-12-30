@@ -1,0 +1,44 @@
+<?php
+declare(strict_types=1);
+
+$root = dirname(__DIR__, 2);
+$read = static function (string $relative) use ($root): string {
+    $content = file_get_contents($root . '/' . $relative);
+    if ($content === false) {
+        throw new RuntimeException('Unable to read ' . $relative);
+    }
+    return $content;
+};
+
+$route = $read('application/route.php');
+$controller = $read('application/index/controller/Art.php');
+$model = $read('application/common/model/Art.php');
+$detailJs = $read('template/default/asset/js/art-detail-ajax-render.js');
+$template = $read('template/default/html/art/author.html');
+$apache = $read('.htaccess');
+$nginx = $read('nginx-rewrite.conf');
+
+$checks = [
+    [$route, "'author/<author>-<page?>'", 'author route'],
+    [$controller, 'public function author()', 'author controller'],
+    [$controller, "label_fetch('art/author')", 'author page rendering'],
+    [$model, '$where[\'art_author\']', 'article author filter'],
+    [$model, '$author === \'\' && MeilisearchService::enabled()', 'Meilisearch fallback safety for author filtering'],
+    [$detailJs, 'authorLink.href=authorBase+"/author/"+encodeURIComponent(author)+".html"', 'clickable author link'],
+    [$template, 'pageurl="art/author"', 'author pagination'],
+    [$template, 'maccms:art', 'author article listing'],
+    [$apache, 'RewriteRule ^(.*)$ index.php?/$1', 'Apache rewrite rule'],
+    [$nginx, 'rewrite ^(.*)$ /index.php?s=$1 last;', 'Nginx rewrite rule'],
+];
+
+foreach ($checks as [$content, $needle, $label]) {
+    if (strpos($content, $needle) === false) {
+        throw new RuntimeException('Missing ' . $label . ': ' . $needle);
+    }
+}
+
+if (strpos($model, "['art_author'] = ['eq', $author]") === false) {
+    throw new RuntimeException('Author must filter the existing art_author column exactly');
+}
+
+echo "PASS: author search route, filtering, SEO page, clickable author link, and rewrite configs\n";

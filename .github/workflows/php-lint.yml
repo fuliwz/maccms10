@@ -48,6 +48,7 @@ jobs:
             tests/regression/no_ai_modules.php
             tests/regression/no_legacy_modules.php
             tests/regression/novel_reader_guest_access.php
+            tests/regression/author_search_and_rewrite.php
             tests/regression/timming_config.php
             tests/regression/timming_save.php
             tests/regression/website_order_binding.php

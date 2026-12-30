@@ -1,0 +1,19 @@
+# Author search and rewrite recovery
+
+This change restores clean URL rewriting and adds author-based article discovery without restoring actor/role modules or creating database tables.
+
+## Author search
+
+- Uses the existing `mac_art.art_author` column.
+- Clicking an author on an article detail page opens `/author/{encoded-author}.html`.
+- The author page lists matching articles and supports pagination.
+- Filtering is exact-match on `art_author`; author requests bypass the Meilisearch shortcut so it cannot discard the author constraint.
+- No database migration or full application redeployment is required.
+
+## Rewrite rules
+
+- Apache: copy the repository-root `.htaccess` into the website document root.
+- Nginx (宝塔): include `nginx-rewrite.conf` inside the site's existing `server { }` block, preserving the current PHP-FPM and static-file locations, then test and reload Nginx.
+- The Nginx file is a location snippet, not a complete virtual-host configuration.
+
+After replacing the listed PHP/template/JS files, clear the ThinkPHP runtime cache and browser cache. Do not reinstall the CMS or import install.sql.

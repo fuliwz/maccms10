@@ -36,6 +36,29 @@ class Art extends Base
         return $this->label_fetch('art/ajax_show');
     }
 
+    /**
+     * 作者作品列表：直接使用文章表 art_author，不恢复演员模块。
+     */
+    public function author()
+    {
+        $param = mac_param_url();
+        $param = mac_filter_words($param);
+        $param = mac_search_len_check($param);
+
+        $author = trim((string) ($param['author'] ?? ''));
+        $author = preg_replace('/[\\x00-\\x1F\\x7F\\/\\\\]/u', '', $author);
+        if ($author === '' || strlen($author) > 120) {
+            return $this->page_error(lang('param_err'));
+        }
+
+        $param['author'] = $author;
+        $this->assign('param', $param);
+        $this->assign('author', $author);
+        $this->assign('author_title', htmlspecialchars($author, ENT_QUOTES, 'UTF-8'));
+
+        return $this->label_fetch('art/author');
+    }
+
     public function search()
     {
         $param = mac_param_url();

@@ -18,6 +18,7 @@ return array (
     'by' => '[\\s\\S]*?',
     'file' => '[\\s\\S]*?',
     'name' => '[\\s\\S]*?',
+    'author' => '[^/]+?',
     'url' => '[\\s\\S]*?',
     'type' => '[\\s\\S]*?',
     'version' => '[\\s\\S]*?',
@@ -181,6 +182,16 @@ return array (
     array (
     ),
     2 => 
+    array (
+    ),
+  ),
+  'author/<author>-<page?>' =>
+  array (
+    0 => 'art/author',
+    1 =>
+    array (
+    ),
+    2 =>
     array (
     ),
   ),

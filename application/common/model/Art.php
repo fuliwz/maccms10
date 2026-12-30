@@ -150,6 +150,7 @@ class Art extends Base {
         $wd = $lp['wd'];
         $tag = $lp['tag'];
         $class = $lp['class'];
+        $author = isset($lp['author']) ? trim((string) $lp['author']) : '';
         $letter = $lp['letter'];
         $start = abs(intval($lp['start']));
         $num = abs(intval($lp['num']));
@@ -208,6 +209,9 @@ class Art extends Base {
             }
             if(!empty($param['class'])) {
                 $class = $param['class'];
+            }
+            if (!empty($param['author'])) {
+                $author = trim((string) $param['author']);
             }
             if(!empty($param['by'])){
                 $by = $param['by'];
@@ -363,6 +367,10 @@ class Art extends Base {
         if(!empty($class)) {
             $where['art_class'] = ['like',mac_like_arr($class),'OR'];
         }
+        // 作者使用文章表原生字段精确匹配；不依赖已移除的演员/角色模块。
+        if ($author !== '') {
+            $where['art_author'] = ['eq', $author];
+        }
         // 前台文章分类不再按会员组屏蔽。
         $use_rnd_order = ($by == 'rnd');
         if (!$use_rnd_order) {
@@ -379,7 +387,7 @@ class Art extends Base {
             $order = 'art_' . $by . ' ' . $order;
         }
         $meili = null;
-        if (!$use_rnd_order && MeilisearchService::enabled()) {
+        if (!$use_rnd_order && $author === '' && MeilisearchService::enabled()) {
             $meili = MeilisearchListBridge::applyForArt(
                 $where,
                 (string)$wd,
