@@ -1,5 +1,5 @@
 {
-    "version": 47,
+    "version": 48,
     "generatedAt": "2026-08-30T04:30:00+00:00",
     "components": [
         "art_detail",
@@ -11,7 +11,6 @@
         "carousel-compact",
         "carousel-fullbleed",
         "channel_strip",
-        "cinema_detail_stage",
         "columns",
         "content_feed",
         "empty_state",
@@ -22,15 +21,6 @@
         "gbook_list",
         "grid",
         "header_decor",
-        "manga_detail",
-        "manga_genre_nav",
-        "manga_home_rank",
-        "manga_home_rank_tags",
-        "manga_home_row",
-        "manga_home_spotlight",
-        "manga_list",
-        "manga_mosaic_hero",
-        "manga_player",
         "media_intro_panel",
         "media_related_panel",
         "novel_chapter_catalog",
@@ -53,10 +43,6 @@
         "site_nav",
         "spacer",
         "topic_detail",
-        "topic_list",
-        "vod_carousel",
-        "vod_detail",
-        "vod_list",
-        "vod_player"
+        "topic_list"
     ]
 }
