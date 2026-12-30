@@ -27,4 +27,5 @@ jobs:
             -not -path './vendor/*' \
             -not -path './thinkphp/*' \
             -not -path './runtime/*' \
+            -not -path './extend/*/vendor/*' \
             -print0 | xargs -0 -n1 php -l
