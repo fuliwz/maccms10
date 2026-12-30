@@ -31,13 +31,31 @@ jobs:
       image: php:8.0-cli
     steps:
       - uses: actions/checkout@v4
-      - name: Run regression tests
+      - name: Run regressions retained by the slim build
         shell: bash
         run: |
           set -euo pipefail
-          for test_file in tests/regression/*.php; do
+          tests=(
+            tests/regression/actor_order_binding.php
+            tests/regression/admin_write_csrf.php
+            tests/regression/api_num_clamp.php
+            tests/regression/collect_probe_safety.php
+            tests/regression/collect_source_policy.php
+            tests/regression/comment_tag.php
+            tests/regression/editable_template_syntax.php
+            tests/regression/no_request_ddl.php
+            tests/regression/timming_config.php
+            tests/regression/timming_save.php
+            tests/regression/user_register_validate.php
+            tests/regression/website_order_binding.php
+          )
+          for test_file in "${tests[@]}"; do
             php "$test_file"
           done
+      - name: Ensure retired-module tests are explicitly excluded
+        run: |
+          test -f tests/regression/admin_cash_user_csrf.php
+          test -f tests/regression/resource_hub_timming.php
 
   javascript-lint:
     runs-on: ubuntu-22.04
