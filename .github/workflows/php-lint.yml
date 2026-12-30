@@ -66,4 +66,6 @@ jobs:
         with:
           node-version: 22
       - name: Validate update notice JavaScript
-        run: node --check static_new/js/update.js
+        run: |
+          node --check static_new/js/update.js
+          node --check static_new/ueditor/ueditor.config.js
