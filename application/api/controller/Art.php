@@ -254,8 +254,8 @@ class Art extends Base
             return json(['code' => 1003, 'msg' => lang('pass_empty'), 'info' => ['need_pwd' => 1, 'art_id' => $artId]]);
         }
 
-        $popParam = ['id' => $artId, 'page' => $page];
-        $popedom = ['code' => 1, 'msg' => 'ok', 'points' => 0];
+        // 正文不受会员组、积分或付费权限限制；文章密码仍由上方独立校验。
+        $popedom = ['code' => 1, 'msg' => 'ok'];
 
         $pageList  = $info['art_page_list'] ?? [];
         $pageTotal = count($pageList);
@@ -283,7 +283,6 @@ class Art extends Base
             'can_read'     => $canRead,
             'deny_code'    => (int) ($popedom['code'] ?? 0),
             'deny_msg'     => $canRead ? '' : (string) ($popedom['msg'] ?? ''),
-            'points_hint'  => isset($popedom['points']) ? (int) $popedom['points'] : 0,
             'art_id'       => $artId,
             'art_name'     => (string) ($info['art_name'] ?? ''),
             'art_jumpurl'  => (string) ($info['art_jumpurl'] ?? ''),

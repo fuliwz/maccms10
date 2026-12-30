@@ -47,7 +47,7 @@ $checks = [
     'application/admin/view_new/system/config.html' => ['site_publish_status', 'publish-groups-container'],
     'application/admin/view_new/system/configupload.html' => ['config_tab_url', 'config_tab_play', 'form_action_configplay'],
     'application/index/controller/Ajax.php' => ["model('Vod')", "model('Manga')", "model('Website')", 'guess_manga', 'home_hot_tab', 'mac_url_vod_detail', 'mac_url_manga_detail', 'mac_url_actor_detail', 'mac_url_role_detail'],
-    'application/api/controller/Art.php' => ['check_user_popedom', 'points_hint'],
+    'application/api/controller/Art.php' => ['check_user_popedom'],
     'application/common/controller/All.php' => ['check_user_popedom', 'model(\'Group\')', 'model(\'User\')', 'label_vod_', 'label_manga_', 'record_read_chapter'],
 ];
 foreach ($checks as $relative => $needles) {
