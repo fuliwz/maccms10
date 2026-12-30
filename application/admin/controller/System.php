@@ -402,169 +402,86 @@ class System extends Base
     }
 
     public function configapi()
-
     {
         if (Request()->isPost()) {
-            $config = input('','','htmlentities');
-
-            $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
+            $incoming = input('post.');
+            $validate = \\think\\Loader::validate('Token');
+            if (!$validate->check($incoming)) {
+                return $this->ajaxErrorWithFreshToken($validate->getError());
             }
-            unset($config['__token__']);
-
-            $config_new['api'] = $config['api'];
-
-            $config_new['api']['vod']['auth'] = mac_replace_text($config_new['api']['vod']['auth'], 2);
-            $config_new['api']['art']['auth'] = mac_replace_text($config_new['api']['art']['auth'], 2);
-            $config_new['api']['actor']['auth'] = mac_replace_text($config_new['api']['actor']['auth'], 2);
-            $config_new['api']['manga']['auth'] = mac_replace_text($config_new['api']['manga']['auth'], 2);
-            $config_new['api']['publicapi']['auth'] = mac_replace_text($config_new['api']['publicapi']['auth'], 2);
-
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
-
+            $art = isset($incoming['api']['art']) && is_array($incoming['api']['art']) ? $incoming['api']['art'] : [];
+            $config_new = config('maccms');
+            $api = isset($config_new['api']) && is_array($config_new['api']) ? $config_new['api'] : [];
+            $oldArt = isset($api['art']) && is_array($api['art']) ? $api['art'] : [];
+            $api['art'] = array_merge($oldArt, $art);
+            $api['art']['auth'] = mac_replace_text((string)($api['art']['auth'] ?? ''), 2);
+            $config_new['api'] = $api;
             $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
             if ($res === false) {
                 return $this->ajaxErrorWithFreshToken(lang('save_err'));
             }
             return $this->success(lang('save_ok'));
         }
-
-        return $this->redirect( url('configcollect', ['tab' => 'api']) );
+        return $this->redirect(url('configcollect', ['tab' => 'api']));
     }
 
     public function configinterface()
     {
         if (Request()->isPost()) {
-            $config = input('','','htmlentities');
-
-            $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
+            $incoming = input('post.');
+            $validate = \\think\\Loader::validate('Token');
+            if (!$validate->check($incoming)) {
+                return $this->ajaxErrorWithFreshToken($validate->getError());
             }
-            unset($config['__token__']);
-
-            if($config['interface']['status']==1 && strlen($config['interface']['pass']) < 16){
+            $interfaceInput = isset($incoming['interface']) && is_array($incoming['interface']) ? $incoming['interface'] : [];
+            $config_new = config('maccms');
+            $interface = isset($config_new['interface']) && is_array($config_new['interface']) ? $config_new['interface'] : [];
+            $interface = array_merge($interface, $interfaceInput);
+            if ((string)($interface['status'] ?? '0') === '1' && strlen((string)($interface['pass'] ?? '')) < 16) {
                 return $this->ajaxErrorWithFreshToken(lang('admin/system/configinterface/pass_check'));
             }
-
-            $config_new['interface'] = $config['interface'];
-            $config_new['interface']['vodtype'] = mac_replace_text($config_new['interface']['vodtype'], 2);
-            $config_new['interface']['arttype'] = mac_replace_text($config_new['interface']['arttype'], 2);
-
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
-
+            $interface['arttype'] = mac_replace_text((string)($interface['arttype'] ?? ''), 2);
+            $config_new['interface'] = $interface;
             $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
             if ($res === false) {
                 return $this->ajaxErrorWithFreshToken(lang('save_err'));
             }
-
-            //保存缓存
             mac_interface_type();
-
             return $this->success(lang('save_ok'));
         }
-
-        return $this->redirect( url('configcollect', ['tab' => 'interface']) );
+        return $this->redirect(url('configcollect', ['tab' => 'interface']));
     }
 
     public function configcollect()
     {
         if (Request()->isPost()) {
-            $config = input('','','htmlentities');
-            $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
+            $incoming = input('post.');
+            $validate = \\think\\Loader::validate('Token');
+            if (!$validate->check($incoming)) {
+                return $this->ajaxErrorWithFreshToken($validate->getError());
             }
-            unset($config['__token__']);
+            $artInput = isset($incoming['collect']['art']) && is_array($incoming['collect']['art']) ? $incoming['collect']['art'] : [];
+            $config_new = config('maccms');
+            $collect = isset($config_new['collect']) && is_array($config_new['collect']) ? $config_new['collect'] : [];
+            $art = isset($collect['art']) && is_array($collect['art']) ? array_merge($collect['art'], $artInput) : $artInput;
 
-            $config_new['collect'] = $config['collect'];
-            if (empty($config_new['collect']['vod']['inrule'])) {
-                $config_new['collect']['vod']['inrule'] = ['a'];
+            $inrule = isset($artInput['inrule']) && is_array($artInput['inrule']) ? $artInput['inrule'] : ['a'];
+            $uprule = isset($artInput['uprule']) && is_array($artInput['uprule']) ? $artInput['uprule'] : [];
+            $allowed = ['a', 'b', 'c', 'd', 'e', 'f'];
+            $inrule = array_values(array_intersect($allowed, array_unique(array_map('strval', $inrule))));
+            $uprule = array_values(array_intersect($allowed, array_unique(array_map('strval', $uprule))));
+            if (!$inrule) {
+                $inrule = ['a'];
             }
-            if (empty($config_new['collect']['vod']['uprule'])) {
-                $config_new['collect']['vod']['uprule'] = [];
+            $art['inrule'] = ',' . implode(',', $inrule);
+            $art['uprule'] = ',' . implode(',', $uprule);
+            foreach (['thesaurus', 'words'] as $field) {
+                if (isset($art[$field])) {
+                    $art[$field] = mac_replace_text((string)$art[$field], 2);
+                }
             }
-            if (empty($config_new['collect']['art']['inrule'])) {
-                $config_new['collect']['art']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['art']['uprule'])) {
-                $config_new['collect']['art']['uprule'] = [];
-            }
-            if (empty($config_new['collect']['actor']['inrule'])) {
-                $config_new['collect']['actor']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['actor']['uprule'])) {
-                $config_new['collect']['actor']['uprule'] = [];
-            }
-            if (empty($config_new['collect']['role']['inrule'])) {
-                $config_new['collect']['role']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['role']['uprule'])) {
-                $config_new['collect']['role']['uprule'] = [];
-            }
-            if (empty($config_new['collect']['website']['inrule'])) {
-                $config_new['collect']['website']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['website']['uprule'])) {
-                $config_new['collect']['website']['uprule'] = [];
-            }
-            if (empty($config_new['collect']['comment']['inrule'])) {
-                $config_new['collect']['comment']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['comment']['uprule'])) {
-                $config_new['collect']['comment']['uprule'] = [];
-            }
-            if (empty($config_new['collect']['manga']['inrule'])) {
-                $config_new['collect']['manga']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['manga']['uprule'])) {
-                $config_new['collect']['manga']['uprule'] = [];
-            }
-
-            $config_new['collect']['vod']['inrule'] = ',' . join(',', $config_new['collect']['vod']['inrule']);
-            $config_new['collect']['vod']['uprule'] = ',' . join(',', $config_new['collect']['vod']['uprule']);
-            $config_new['collect']['art']['inrule'] = ',' . join(',', $config_new['collect']['art']['inrule']);
-            $config_new['collect']['art']['uprule'] = ',' . join(',', $config_new['collect']['art']['uprule']);
-            $config_new['collect']['actor']['inrule'] = ',' . join(',', $config_new['collect']['actor']['inrule']);
-            $config_new['collect']['actor']['uprule'] = ',' . join(',', $config_new['collect']['actor']['uprule']);
-            $config_new['collect']['role']['inrule'] = ',' . join(',', $config_new['collect']['role']['inrule']);
-            $config_new['collect']['role']['uprule'] = ',' . join(',', $config_new['collect']['role']['uprule']);
-            $config_new['collect']['website']['inrule'] = ',' . join(',', $config_new['collect']['website']['inrule']);
-            $config_new['collect']['website']['uprule'] = ',' . join(',', $config_new['collect']['website']['uprule']);
-            $config_new['collect']['comment']['inrule'] = ',' . join(',', $config_new['collect']['comment']['inrule']);
-            $config_new['collect']['comment']['uprule'] = ',' . join(',', $config_new['collect']['comment']['uprule']);
-            $config_new['collect']['manga']['inrule'] = ',' . join(',', $config_new['collect']['manga']['inrule']);
-            $config_new['collect']['manga']['uprule'] = ',' . join(',', $config_new['collect']['manga']['uprule']);
-
-            $config_new['collect']['vod']['namewords'] = mac_replace_text($config_new['collect']['vod']['namewords'], 2);
-            $config_new['collect']['vod']['thesaurus'] = mac_replace_text($config_new['collect']['vod']['thesaurus'], 2);
-            $config_new['collect']['vod']['playerwords'] = mac_replace_text($config_new['collect']['vod']['playerwords'], 2);
-            $config_new['collect']['vod']['areawords'] = mac_replace_text($config_new['collect']['vod']['areawords'], 2);
-            $config_new['collect']['vod']['langwords'] = mac_replace_text($config_new['collect']['vod']['langwords'], 2);
-            $config_new['collect']['vod']['words'] = mac_replace_text($config_new['collect']['vod']['words'], 2);
-            $config_new['collect']['art']['thesaurus'] = mac_replace_text($config_new['collect']['art']['thesaurus'], 2);
-            $config_new['collect']['art']['words'] = mac_replace_text($config_new['collect']['art']['words'], 2);
-            $config_new['collect']['actor']['thesaurus'] = mac_replace_text($config_new['collect']['actor']['thesaurus'], 2);
-            $config_new['collect']['actor']['words'] = mac_replace_text($config_new['collect']['actor']['words'], 2);
-            $config_new['collect']['role']['thesaurus'] = mac_replace_text($config_new['collect']['role']['thesaurus'], 2);
-            $config_new['collect']['role']['words'] = mac_replace_text($config_new['collect']['role']['words'], 2);
-            $config_new['collect']['website']['thesaurus'] = mac_replace_text($config_new['collect']['website']['thesaurus'], 2);
-            $config_new['collect']['website']['words'] = mac_replace_text($config_new['collect']['website']['words'], 2);
-            $config_new['collect']['comment']['thesaurus'] = mac_replace_text($config_new['collect']['comment']['thesaurus'], 2);
-            $config_new['collect']['comment']['words'] = mac_replace_text($config_new['collect']['comment']['words'], 2);
-
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
-
+            $collect['art'] = $art;
+            $config_new['collect'] = $collect;
             $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
             if ($res === false) {
                 return $this->ajaxErrorWithFreshToken(lang('save_err'));
@@ -572,30 +489,10 @@ class System extends Base
             return $this->success(lang('save_ok'));
         }
 
-
         $config = config('maccms');
-        if (!isset($config['api']['publicapi'])) {
-            $config['api']['publicapi'] = [
-                'status' => '0',
-                'charge' => '0',
-                'auth' => '',
-            ];
-        }
-        if (!isset($config['api']['manga'])) {
-            $config['api']['manga'] = [
-                'status' => '0',
-                'charge' => '0',
-                'pagesize' => '20',
-                'imgurl' => '',
-                'typefilter' => '',
-                'datafilter' => 'manga_status=1',
-                'cachetime' => '',
-                'auth' => '',
-            ];
-        }
-        $this->assign('form_action_configinterface', (string) url('configinterface'));
-        $this->assign('form_action_configapi', (string) url('configapi'));
-        $tab = (string) input('tab', '');
+        $this->assign('form_action_configinterface', (string)url('configinterface'));
+        $this->assign('form_action_configapi', (string)url('configapi'));
+        $tab = (string)input('tab', '');
         $allowTab = ['', 'api', 'interface'];
         $this->assign('config_merge_tab', in_array($tab, $allowTab, true) ? $tab : '');
         $this->assign('config', $config);
