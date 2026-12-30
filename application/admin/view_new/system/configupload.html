@@ -230,12 +230,6 @@
         if ($.cookie('config_upload_tab') != null) {
             element.tabChange('tb_upload', $.cookie('config_upload_tab'));
         }
-
-        if ($.cookie('config_url_inner_tab') != null) {
-            setTimeout(function () {
-                element.tabChange('tb_configurl', $.cookie('config_url_inner_tab'));
-            }, 0);
-        }
     });
 
 
