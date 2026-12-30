@@ -60,26 +60,10 @@ class Ajax extends Base
                 unset($v[$pre.'_time_hits'],$v[$pre.'_time_make']);
                 $v[$pre.'_time'] = date('Y-m-d H:i:s',$v[$pre.'_time']);
                 $v[$pre.'_time_add'] = date('Y-m-d H:i:s',$v[$pre.'_time_add']);
-                if($mid=='1'){
-                    unset($v['vod_play_from'],$v['vod_play_server'],$v['vod_play_note'],$v['vod_play_url']);
-                    unset($v['vod_down_from'],$v['vod_down_server'],$v['vod_down_note'],$v['vod_down_url']);
-
-                    $v['detail_link'] = mac_url_vod_detail($v);
-                }
-                elseif($mid=='2'){
+                if ($mid === '2') {
                     $v['detail_link'] = mac_url_art_detail($v);
-                }
-                elseif($mid=='3'){
+                } else {
                     $v['detail_link'] = mac_url_topic_detail($v);
-                }
-                elseif($mid=='8'){
-                    $v['detail_link'] = mac_url_actor_detail($v);
-                }
-                elseif($mid=='9'){
-                    $v['detail_link'] = mac_url_role_detail($v);
-                }
-                elseif($mid=='11'){
-                    $v['detail_link'] = mac_url_website_detail($v);
                 }
                 $v[$pre.'_pic'] = mac_url_img($v[$pre.'_pic']);
                 $v[$pre.'_pic_thumb'] = mac_url_img($v[$pre.'_pic_thumb']);
