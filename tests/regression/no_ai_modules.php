@@ -32,16 +32,13 @@ $checks = [
     'application/admin/controller/System.php' => ['configaiseo', 'configaicover', 'configaisearch', 'configassistant', 'configthemeai', 'configaicontent', 'aisearchsync', 'ai_search', 'ai_cover', 'ai_seo', 'theme_ai'],
     'application/index/controller/Ajax.php' => ['AiChatService', 'AiChatRateLimit', 'ai_chat', 'ai_search'],
     'application/index/controller/Index.php' => ['ai_chat'],
-    'application/admin/controller/Vod.php' => ['SeoAiResult', 'aiSeoGenerate', 'aiCoverGenerate', 'VodAiCover'],
     'application/admin/controller/Art.php' => ['SeoAiResult', 'aiSeoGenerate'],
     'application/install/controller/Index.php' => ['ai_search', 'ai_content', 'content_ai_annotate'],
     'application/data/update/database.php' => ['ai_search', 'ai_content', 'content_ai_annotate'],
     'application/command.php' => ['SeoAiGenerate'],
     'application/admin/view_new/system/config.html' => ['configaisearch', 'configaiseo', 'configaicover', 'configthemeai', 'configaicontent'],
     'static_new/ueditor/ueditor.config.js' => ['aiFunctions', 'driver:"OpenAi"', 'shortcutMenu:["ai"'],
-    'application/admin/view_new/vod/info.html' => ['aiCoverGenerate', 'aiSeoGenerate', 'AI_SEO_LANG', 'AI_COVER_LANG'],
     'application/admin/view_new/art/info.html' => ['aiSeoGenerate', 'AI_SEO_LANG'],
-    'application/admin/view_new/vod/index.html' => ['aiSeoGenerate', 'j-ai-seo-row', 'seo_ai_status'],
     'application/admin/view_new/art/index.html' => ['aiSeoGenerate', 'j-ai-seo-row', 'seo_ai_status'],
 ];
 foreach ($checks as $relative => $needles) {

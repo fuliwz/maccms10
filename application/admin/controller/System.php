@@ -401,7 +401,7 @@ class System extends Base
     {
         if (Request()->isPost()) {
             $incoming = input('post.');
-            $validate = \\think\\Loader::validate('Token');
+            $validate = \think\Loader::validate('Token');
             if (!$validate->check($incoming)) {
                 return $this->ajaxErrorWithFreshToken($validate->getError());
             }
@@ -425,7 +425,7 @@ class System extends Base
     {
         if (Request()->isPost()) {
             $incoming = input('post.');
-            $validate = \\think\\Loader::validate('Token');
+            $validate = \think\Loader::validate('Token');
             if (!$validate->check($incoming)) {
                 return $this->ajaxErrorWithFreshToken($validate->getError());
             }
@@ -452,7 +452,7 @@ class System extends Base
     {
         if (Request()->isPost()) {
             $incoming = input('post.');
-            $validate = \\think\\Loader::validate('Token');
+            $validate = \think\Loader::validate('Token');
             if (!$validate->check($incoming)) {
                 return $this->ajaxErrorWithFreshToken($validate->getError());
             }
