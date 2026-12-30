@@ -252,31 +252,6 @@
 </div>
 {include file="../../../application/admin/view_new/public/foot" /}
 <script type="text/javascript">
-    function selectOnChange(id)
-    {
-        var flag = id;
-        var type_tpl = 'type.html';
-        var type_tpl_list = 'show.html';
-        var type_tpl_detail = 'detail.html';
-        var type_tpl_play = 'play.html';
-        var type_tpl_down = 'down.html';
-
-        if(flag != 1){
-            $(".vod-list").hide();
-            type_tpl_play = '';
-            type_tpl_down = '';
-        }
-        else{
-            $(".vod-list").show();
-        }
-        if($('input[name="type_id"]').val() ==''){
-            $('input[name="type_tpl"]').val(type_tpl);
-            $('input[name="type_tpl_list"]').val(type_tpl_list);
-            $('input[name="type_tpl_detail"]').val(type_tpl_detail);
-            $('input[name="type_tpl_play"]').val(type_tpl_play);
-            $('input[name="type_tpl_down"]').val(type_tpl_down);
-        }
-    }
     layui.use(['form','upload', 'layer'], function () {
         // 操作对象
         var form = layui.form
