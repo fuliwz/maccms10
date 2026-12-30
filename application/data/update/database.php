@@ -1352,13 +1352,18 @@ if (!empty($col_list[$pre . 'vod'])) {
     }
 }
 
-// 非 AI 网络信任配置：保留可信代理设置注入。
+// 可信代理与 PWA Web Push 配置注入（幂等）：仅补缺失键，不覆盖站长设置。
+{
+    $file = APP_PATH . 'extra/maccms.php';
+    if (is_file($file)) {
+        @chmod($file, 0777);
+        $config = config('maccms');
+        if (is_array($config)) {
+            $changed = false;
             if (!isset($config['trusted_proxies'])) {
                 $config['trusted_proxies'] = '';
                 $changed = true;
             }
-            // PWA Web Push 配置注入（幂等）：enable / vapid_public / vapid_private /
-            // vapid_subject。密钥留空由站长在“推送设置”页一键生成，不自动填充。
             if (!isset($config['push']) || !is_array($config['push'])) {
                 $config['push'] = [];
                 $changed = true;
