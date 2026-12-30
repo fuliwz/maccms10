@@ -44,16 +44,6 @@ return array (
     array (
     ),
   ),
-  'publish-<id>' =>
-  array (
-    0 => 'index/publish_group',
-    1 =>
-    array (
-    ),
-    2 =>
-    array (
-    ),
-  ),
   'map' => 
   array (
     0 => 'map/index',

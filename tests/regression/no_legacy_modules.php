@@ -14,6 +14,8 @@ $forbidden = [
     'application/api/controller/Task.php',
     'application/index/controller/Vod.php',
     'application/common/model/Live.php',
+    'application/common/util/PublishPage.php',
+    'application/index/view/site_publish/publish.html',
     'application/admin/view_new/group/index.html',
     'application/admin/view_new/system/configuser.html',
     'application/admin/view_new/system/configpay.html',
@@ -27,9 +29,12 @@ foreach ($forbidden as $relative) {
 }
 $checks = [
     'application/admin/common/auth.php' => ["'controller' => 'vod'", "'controller' => 'vodserver'", 'configconnect'],
-    'application/route.php' => ['vodtype/', 'voddetail/', 'vodplay/', 'roleshow/'],
+    'application/route.php' => ['vodtype/', 'voddetail/', 'vodplay/', 'roleshow/', 'publish-<id>'],
     'application/admin/controller/System.php' => ['function configuser(', 'function configpay(', 'function configconnect(', 'function configplay('],
     'application/admin/controller/Collect.php' => ['function vod('],
+    'application/admin/controller/System.php' => ['site_publish_groups', 'PublishPage'],
+    'application/index/controller/Index.php' => ['publish_group', 'PublishPage'],
+    'application/admin/view_new/system/config.html' => ['site_publish_status', 'publish-groups-container'],
     'application/admin/view_new/system/configupload.html' => ['config_tab_url', 'config_tab_play', 'form_action_configplay'],
 ];
 foreach ($checks as $relative => $needles) {
