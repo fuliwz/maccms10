@@ -84,6 +84,13 @@ return array (
         'controller' => 'system',
         'action' => 'configupload',
       ),
+      214 => 
+      array (
+        'show' => 1,
+        'name' => 'URL 地址设置',
+        'controller' => 'system',
+        'action' => 'configurl',
+      ),
       2151 =>
       array (
         'show' => 0,
