@@ -10,6 +10,12 @@ This change restores clean URL rewriting and adds author-based article discovery
 - Filtering is exact-match on `art_author`; author requests bypass the Meilisearch shortcut so it cannot discard the author constraint.
 - No database migration or full application redeployment is required.
 
+## Photo URL rewrite rules
+
+- Public picture URLs use the `photo` prefix: `phototype`, `photoshow`, `photodetail`, `photosearch`, `photoread`, and `photorss`.
+- Internal PHP controller names remain `art/*`; this is intentional and avoids renaming application modules or database fields.
+- The author landing page remains `/author/{author}-{page}.html`; its controller is still `art/author`.
+
 ## Rewrite rules
 
 - Apache: copy the repository-root `.htaccess` into the website document root.
