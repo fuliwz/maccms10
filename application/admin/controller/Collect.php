@@ -14,6 +14,19 @@ class Collect extends Base
         //header('X-Accel-Buffering: no');
     }
 
+    /**
+     * 读取采集分类绑定配置，避免依赖运行时 config() 缓存。
+     */
+    protected function loadBindConfig()
+    {
+        $file = APP_PATH . 'extra/bind.php';
+        if (!is_file($file)) {
+            return [];
+        }
+        $config = include $file;
+        return is_array($config) ? $config : [];
+    }
+
     public function index()
     {
         $param = input();
@@ -238,31 +251,39 @@ class Collect extends Base
     public function bind()
     {
         $param = input();
-        $ids = $param['ids'];
-        $col = $param['col'];
-        $val = $param['val'];
+        $col = isset($param['col']) ? trim((string)$param['col']) : '';
+        $val = isset($param['val']) ? intval($param['val']) : 0;
 
-        if(!empty($col)){
-            $config = $this->loadBindConfig();
-            $config[$col] = intval($val);
-            $data = [];
-            $data['id'] = $col;
-            $data['st'] = 0;
-            $data['local_type_id'] = $val;
-            $data['local_type_name'] = '';
-            if(intval($val)>0){
-                $data['st'] = 1;
-                $type_list = model('Type')->getCache('type_list');
-                $data['local_type_name'] = $type_list[$val]['type_name'];
-            }
-
-            $res = mac_arr2file( APP_PATH .'extra/bind.php', $config);
-            if($res===false){
-                return $this->error(lang('save_err'));
-            }
-            return $this->success(lang('save_ok'),null, $data);
+        // 绑定键格式：资源站 URL MD5 + 源分类 ID。
+        if ($col === '' || !preg_match('/^[a-f0-9]{32}_\\d+$/i', $col)) {
+            return $this->error(lang('param_err'));
         }
-        return $this->error(lang('param_err'));
+
+        $data = [
+            'id' => $col,
+            'st' => 0,
+            'local_type_id' => $val,
+            'local_type_name' => '',
+        ];
+
+        if ($val > 0) {
+            $type_list = model('Type')->getCache('type_list');
+            $localType = isset($type_list[$val]) ? $type_list[$val] : null;
+            if (empty($localType) || intval($localType['type_mid']) !== 2) {
+                return $this->error('目标分类不存在或不是文章分类，请重新选择。');
+            }
+            $data['st'] = 1;
+            $data['local_type_name'] = $localType['type_name'];
+        }
+
+        $config = $this->loadBindConfig();
+        $config[$col] = $val;
+        $res = mac_arr2file(APP_PATH . 'extra/bind.php', $config);
+        if ($res === false) {
+            return $this->error(lang('save_err'));
+        }
+
+        return $this->success(lang('save_ok'), null, $data);
     }
 
     public function art($param)
@@ -278,21 +299,20 @@ class Collect extends Base
 
         if($param['ac'] == 'list'){
 
-            $bind_list = config('bind');
+            $bind_list = $this->loadBindConfig();
             $type_list = model('Type')->getCache('type_list');
 
             foreach($res['type'] as $k=>$v){
                 $key = $param['cjflag'] . '_' . $v['type_id'];
                 $res['type'][$k]['isbind'] = 0;
-                $local_id = intval($bind_list[$key]);
-                if( $local_id>0 ){
+                $local_id = isset($bind_list[$key]) ? intval($bind_list[$key]) : 0;
+                $local_type = ($local_id > 0 && isset($type_list[$local_id])) ? $type_list[$local_id] : null;
+                if ($local_type && intval($local_type['type_mid']) === 2) {
                     $res['type'][$k]['isbind'] = 1;
                     $res['type'][$k]['local_type_id'] = $local_id;
-                    $type_name = $type_list[$local_id]['type_name'];
-                    if(empty($type_name)){
-                        $type_name = lang('unknown_type');
-                    }
-                    $res['type'][$k]['local_type_name'] = $type_name;
+                    $res['type'][$k]['local_type_name'] = !empty($local_type['type_name'])
+                        ? $local_type['type_name']
+                        : lang('unknown_type');
                 }
             }
 
