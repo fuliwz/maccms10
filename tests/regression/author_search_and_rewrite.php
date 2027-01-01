@@ -44,6 +44,21 @@ foreach ($checks as [$content, $needle, $label]) {
     }
 }
 
+$legacyPublicRules = [
+    "'arttype/",
+    "'artshow-",
+    "'artdetail-",
+    "'artrss-",
+    "'artshow/",
+    "'artsearch/",
+    "'artread/",
+];
+foreach ($legacyPublicRules as $legacyRule) {
+    if (strpos($route, $legacyRule) !== false) {
+        throw new RuntimeException('Legacy public art rewrite rule remains: ' . $legacyRule);
+    }
+}
+
 $authorFilterNeedle = '$where[' . "'art_author'" . '] = [' . "'eq'" . ', $author]';
 if (strpos($model, $authorFilterNeedle) === false) {
     throw new RuntimeException('Author must filter the existing art_author column exactly');
