@@ -20,6 +20,13 @@ $nginx = $read('nginx-rewrite.conf');
 
 $checks = [
     [$route, "'author/<author>-<page?>'", 'author route'],
+    [$route, "'phototype/<id>-<page?>'", 'photo category route'],
+    [$route, "'photodetail-<id>-<page?>'", 'photo detail pagination route'],
+    [$route, "'photodetail-<id>'", 'photo detail route'],
+    [$route, "'photoread/<id>-<page?>'", 'photo reader route'],
+    [$route, "'photosearch/<wd?>", 'photo search route'],
+    [$route, "'photoshow/<id>-", 'photo listing route'],
+    [$route, "'photorss-<id>-<page>'", 'photo RSS route'],
     [$controller, 'public function author()', 'author controller'],
     [$controller, "label_fetch('art/author')", 'author page rendering'],
     [$model, '$where[\'art_author\']', 'article author filter'],
