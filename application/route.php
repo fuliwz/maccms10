@@ -105,7 +105,7 @@ return array (
     array (
     ),
   ),
-  'arttype/<id>-<page?>' => 
+  'phototype/<id>-<page?>' => 
   array (
     0 => 'art/type',
     1 => 
@@ -115,7 +115,7 @@ return array (
     array (
     ),
   ),
-  'arttype/<id>' => 
+  'phototype/<id>' => 
   array (
     0 => 'art/type',
     1 => 
@@ -125,7 +125,7 @@ return array (
     array (
     ),
   ),
-  'artshow-<id>' => 
+  'photoshow-<id>' => 
   array (
     0 => 'art/show',
     1 => 
@@ -135,7 +135,7 @@ return array (
     array (
     ),
   ),
-  'artdetail-<id>-<page?>' => 
+  'photodetail-<id>-<page?>' => 
   array (
     0 => 'art/detail',
     1 => 
@@ -145,7 +145,7 @@ return array (
     array (
     ),
   ),
-  'artdetail-<id>' => 
+  'photodetail-<id>' => 
   array (
     0 => 'art/detail',
     1 => 
@@ -155,7 +155,7 @@ return array (
     array (
     ),
   ),
-  'artrss-<id>-<page>' => 
+  'photorss-<id>-<page>' => 
   array (
     0 => 'art/rss',
     1 => 
@@ -165,7 +165,7 @@ return array (
     array (
     ),
   ),
-  'artshow/<id>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
+  'photoshow/<id>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
   array (
     0 => 'art/show',
     1 => 
@@ -175,7 +175,7 @@ return array (
     array (
     ),
   ),
-  'artsearch/<wd?>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
+  'photosearch/<wd?>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
   array (
     0 => 'art/search',
     1 => 
@@ -195,7 +195,7 @@ return array (
     array (
     ),
   ),
-  'artread/<id>-<page?>' =>
+  'photoread/<id>-<page?>' =>
   array(
     0 => 'art/read',
     1 =>
