@@ -17,6 +17,9 @@ $detailJs = $read('template/default/asset/js/art-detail-ajax-render.js');
 $template = $read('template/default/html/art/author.html');
 $apache = $read('.htaccess');
 $nginx = $read('nginx-rewrite.conf');
+$systemAdmin = $read('application/admin/controller/System.php');
+$adminMenu = $read('application/admin/common/auth.php');
+$urlSettings = $read('application/admin/view_new/system/configurl.html');
 
 $checks = [
     [$route, "'author/<author>-<page?>'", 'author route'],
@@ -36,6 +39,13 @@ $checks = [
     [$template, 'maccms:art', 'author article listing'],
     [$apache, 'RewriteRule ^(.*)$ index.php?/$1', 'Apache rewrite rule'],
     [$nginx, 'rewrite ^(.*)$ /index.php?s=$1 last;', 'Nginx rewrite rule'],
+    [$systemAdmin, 'public function configurl()', 'URL settings controller action'],
+    [$systemAdmin, "$configNew['path'] = $pathOld", 'URL path settings persistence'],
+    [$systemAdmin, "$configNew['rewrite'] = $rewriteOld", 'rewrite settings persistence'],
+    [$adminMenu, "'action' => 'configurl'", 'URL settings admin menu entry'],
+    [$urlSettings, 'phototypehtml/', 'photo category URL preset'],
+    [$urlSettings, 'photohtml/', 'photo detail URL preset'],
+
 ];
 
 foreach ($checks as [$content, $needle, $label]) {
