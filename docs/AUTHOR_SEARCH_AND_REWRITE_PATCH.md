@@ -16,10 +16,17 @@ This change restores clean URL rewriting and adds author-based article discovery
 - Internal PHP controller names remain `art/*`; this is intentional and avoids renaming application modules or database fields.
 - The author landing page remains `/author/{author}-{page}.html`; its controller is still `art/author`.
 
+## Restored URL settings page
+
+- The compact admin menu previously removed the URL settings entry while leaving its view template behind; the corresponding controller action was also missing.
+- The URL settings page is restored at System → URL 地址设置. It saves only the supported `path` and `rewrite` keys and merges them into the existing configuration, preserving unrelated settings.
+- Internal configuration keys such as `path[art_type]`, `path[art_detail]`, and `rewrite[art_id]` intentionally retain their legacy names. They are consumed by existing CMS URL builders; the public route prefix and preset examples use `photo`.
+- The photo presets are `phototypehtml/{id}` and `photohtml/{id}`.
+
 ## Rewrite rules
 
 - Apache: copy the repository-root `.htaccess` into the website document root.
 - Nginx (宝塔): add the directives from `nginx-rewrite.conf` inside the site's existing `location / { }` block (or include that file from inside the existing block). Do not add a duplicate `location /` block. Preserve the current PHP-FPM and static-file locations, then test and reload Nginx.
 - The Nginx file is a location-body snippet, not a complete virtual-host configuration.
 
-After replacing the listed PHP/template/JS files, clear the ThinkPHP runtime cache and browser cache. Do not reinstall the CMS or import install.sql.
+After updating the files, clear the ThinkPHP runtime cache and browser cache. Do not reinstall the CMS or import install.sql.
