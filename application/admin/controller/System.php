@@ -240,7 +240,7 @@ class System extends Base
     {
         if (Request()->isPost()) {
             $incoming = input('post.');
-            $validate = \\think\\Loader::validate('Token');
+            $validate = \think\Loader::validate('Token');
             if (!$validate->check($incoming)) {
                 $err = $validate->getError();
                 $msg = is_scalar($err) ? (string)$err : lang('param_err');
