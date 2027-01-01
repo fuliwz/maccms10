@@ -232,6 +232,88 @@ class System extends Base
     }
 
 
+    /**
+     * Restore the URL and rewrite configuration page removed from the compact admin menu.
+     * Keep the legacy path/rewrite config keys because URL builders still consume them.
+     */
+    public function configurl()
+    {
+        if (Request()->isPost()) {
+            $incoming = input('post.');
+            $validate = \\think\\Loader::validate('Token');
+            if (!$validate->check($incoming)) {
+                $err = $validate->getError();
+                $msg = is_scalar($err) ? (string)$err : lang('param_err');
+                return $this->ajaxErrorWithFreshToken($msg);
+            }
+
+            $configNew = config('maccms');
+            $pathInput = isset($incoming['path']) && is_array($incoming['path']) ? $incoming['path'] : [];
+            $rewriteInput = isset($incoming['rewrite']) && is_array($incoming['rewrite']) ? $incoming['rewrite'] : [];
+            $pathOld = isset($configNew['path']) && is_array($configNew['path']) ? $configNew['path'] : [];
+            $rewriteOld = isset($configNew['rewrite']) && is_array($configNew['rewrite']) ? $configNew['rewrite'] : [];
+
+            // Only accept fields supported by the existing configurl form.
+            $allowedPath = [
+                'topic_index', 'topic_detail', 'vod_type', 'vod_detail', 'vod_play', 'vod_down',
+                'art_type', 'art_detail', 'manga_type', 'manga_detail', 'manga_read', 'manga_down',
+                'page_sp', 'suffix',
+            ];
+            foreach ($allowedPath as $key) {
+                if (array_key_exists($key, $pathInput) && is_scalar($pathInput[$key])) {
+                    $value = trim((string)$pathInput[$key]);
+                    if (in_array($key, ['page_sp', 'suffix'], true)) {
+                        if ($key === 'suffix' && !preg_match('/^[a-zA-Z0-9]{1,10}$/', $value)) {
+                            return $this->ajaxErrorWithFreshToken(lang('param_err'));
+                        }
+                        if ($key === 'page_sp' && !in_array($value, ['-', '_'], true)) {
+                            return $this->ajaxErrorWithFreshToken(lang('param_err'));
+                        }
+                    } elseif ($value !== '' && (strpos($value, '..') !== false || strpos($value, '\\\\') !== false || strpos($value, ':') !== false)) {
+                        return $this->ajaxErrorWithFreshToken(lang('param_err'));
+                    }
+                    $pathOld[$key] = $value;
+                }
+            }
+
+            $allowedRewrite = ['suffix_hide', 'route_status', 'status', 'encode_key', 'encode_len', 'vod_id', 'art_id', 'type_id', 'topic_id', 'actor_id', 'role_id', 'website_id', 'manga_id', 'route'];
+            foreach ($allowedRewrite as $key) {
+                if (array_key_exists($key, $rewriteInput) && is_scalar($rewriteInput[$key])) {
+                    $rewriteOld[$key] = trim((string)$rewriteInput[$key]);
+                }
+            }
+            foreach (['suffix_hide', 'route_status', 'status'] as $key) {
+                if (isset($rewriteOld[$key]) && !in_array((string)$rewriteOld[$key], ['0', '1'], true)) {
+                    return $this->ajaxErrorWithFreshToken(lang('param_err'));
+                }
+            }
+            foreach (['vod_id', 'art_id', 'type_id', 'topic_id', 'actor_id', 'role_id', 'website_id', 'manga_id'] as $key) {
+                if (isset($rewriteOld[$key]) && !in_array((string)$rewriteOld[$key], ['0', '1', '2'], true)) {
+                    return $this->ajaxErrorWithFreshToken(lang('param_err'));
+                }
+            }
+            if (isset($rewriteOld['encode_len']) && $rewriteOld['encode_len'] !== '' && !ctype_digit((string)$rewriteOld['encode_len'])) {
+                return $this->ajaxErrorWithFreshToken(lang('param_err'));
+            }
+
+            $configNew['path'] = $pathOld;
+            $configNew['rewrite'] = $rewriteOld;
+            $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $configNew);
+            if ($res === false) {
+                return $this->ajaxErrorWithFreshToken(lang('save_err'));
+            }
+            return $this->success(lang('save_ok'));
+        }
+
+        $config = config('maccms');
+        $config['path'] = isset($config['path']) && is_array($config['path']) ? $config['path'] : [];
+        $config['rewrite'] = isset($config['rewrite']) && is_array($config['rewrite']) ? $config['rewrite'] : [];
+        $this->assign('config', $config);
+        $this->assign('title', 'URL 地址设置');
+        return $this->fetch('admin@system/configurl');
+    }
+
+
     public function configupload()
     {
         $phar_status = file_exists(ROOT_PATH . 'extend/aws/src/Aws/aws.phar');
