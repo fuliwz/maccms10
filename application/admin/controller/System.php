@@ -2,9 +2,7 @@
 namespace app\admin\controller;
 use app\common\util\ExternalSyncRunner;
 use app\common\util\JwtService;
-use app\common\util\PublishPage;
 use app\common\util\SensitiveDataCrypto;
-use think\Db;
 use think\Config;
 use think\Cache;
 use think\View;
@@ -126,7 +124,6 @@ class System extends Base
                 $config['app']['cache_flag'] = substr(md5(time()),0,10);
             }
 
-            $config['app']['search_vod_rule'] = join('|', !empty($config['app']['search_vod_rule']) ? (array)$config['app']['search_vod_rule'] : []);
             $config['app']['search_art_rule'] = join('|', !empty($config['app']['search_art_rule']) ? (array)$config['app']['search_art_rule'] : []);
             $contentLangKnown = ['zh-cn', 'zh-tw', 'en-us', 'ja-jp', 'ko-kr', 'de-de', 'fr-fr', 'es-es', 'pt-pt'];
             if (empty($config['app']['content_lang_default']) || !in_array($config['app']['content_lang_default'], $contentLangKnown, true)) {
@@ -138,8 +135,6 @@ class System extends Base
                 $contentLangList[] = $config['app']['content_lang_default'];
             }
             $config['app']['content_lang_list'] = join('|', $contentLangList);
-            $config['app']['vod_search_optimise'] = join('|', !empty($config['app']['vod_search_optimise']) ? (array)$config['app']['vod_search_optimise'] : []);
-            $config['app']['vod_search_optimise_cache_minutes'] = (int)$config['app']['vod_search_optimise_cache_minutes'];
 
             $config_old_maccms = config('maccms');
             if (!isset($config['app']['admin_audit_crypto_secret']) || trim((string)$config['app']['admin_audit_crypto_secret']) === '') {
@@ -180,55 +175,11 @@ class System extends Base
             $config['site']['site_tj'] = html_entity_decode($config['site']['site_tj']);
 
             $config_old = config('maccms');
-            if (!isset($config['site']['site_publish_links']) && isset($config_old['site']['site_publish_links'])) {
-                $opl = $config_old['site']['site_publish_links'];
-                $config['site']['site_publish_links'] = is_scalar($opl) ? (string) $opl : '';
-            }
-
-            $pubStatus = isset($config['site']['site_publish_status']) ? (string) $config['site']['site_publish_status'] : '0';
-            $config['site']['site_publish_status'] = $pubStatus === '1' ? '1' : '0';
-            $permText = isset($config['site']['site_publish_permanent_text']) ? trim((string) $config['site']['site_publish_permanent_text']) : '';
-            $permUrlRaw = isset($config['site']['site_publish_permanent_url']) ? (string) $config['site']['site_publish_permanent_url'] : '';
-            $permUrl = PublishPage::sanitizeUrl($permUrlRaw);
-            if (mb_strlen($permText, 'UTF-8') > 200) {
-                return $this->ajaxErrorWithFreshToken(lang('admin/system/config/site_publish_err_perm_text_len'));
-            }
-            $config['site']['site_publish_permanent_text'] = $permText;
-            $config['site']['site_publish_permanent_url'] = $permUrl;
-            foreach (['site_publish_links', 'site_publish_groups'] as $pk) {
-                if (!isset($config['site'][$pk])) {
-                    $config['site'][$pk] = '';
-                } else {
-                    $config['site'][$pk] = is_scalar($config['site'][$pk]) ? (string) $config['site'][$pk] : '';
-                }
-            }
-            $gRaw = '';
-            if (isset($config['site']['publish_groups']) && is_array($config['site']['publish_groups'])) {
-                $pg = $config['site']['publish_groups'];
-                unset($pg['__sent'], $pg['_sent']);
-                $gRaw = PublishPage::buildGroupsJsonFromUiPost($pg);
-                unset($config['site']['publish_groups']);
-            } elseif (isset($config['site']['site_publish_groups'])) {
-                $gRaw = (string) $config['site']['site_publish_groups'];
-            }
-            if (strlen($gRaw) > 120000) {
-                return $this->ajaxErrorWithFreshToken(lang('admin/system/config/site_publish_err_groups_len'));
-            }
-            $groupsParsed = PublishPage::parseGroups($gRaw);
-            if ($gRaw !== '' && $gRaw !== '[]' && json_decode($gRaw, true) !== null && count($groupsParsed) < 1) {
-                return $this->ajaxErrorWithFreshToken(lang('admin/system/config/site_publish_err_groups_json'));
-            }
-            $config['site']['site_publish_groups'] = $gRaw;
-            $hasGroups = count($groupsParsed) > 0;
-            if ($config['site']['site_publish_status'] === '1' && !$hasGroups) {
-                return $this->ajaxErrorWithFreshToken(lang('admin/system/config/site_publish_err_links_or_groups'));
-            }
             $config_new['site'] = $config['site'];
             $config_new['app'] = $config['app'];
             $config_new['extra'] = $config['extra'];
 
             $config_new = array_merge($config_old, $config_new);
-            unset($config_new['site']['site_publish_home_pc'], $config_new['site']['site_publish_home_wap']);
 
             $tj = $config_new['site']['site_tj'];
             if(strpos($tj,'document.w') ===false){
@@ -265,21 +216,14 @@ class System extends Base
         }
         $this->assign('langs', $langs);
 
-        $usergroup = Db::name('group')->select();
-        $this->assign('usergroup', $usergroup);
-
         $editors = mac_extends_list('editor');
         $this->assign('editors',$editors);
 
         $config = config('maccms');
-        $pubGroupsRaw = isset($config['site']['site_publish_groups']) ? $config['site']['site_publish_groups'] : '';
-        $publish_groups_ui = PublishPage::parseGroups((string) $pubGroupsRaw);
-        $this->assign('publish_groups_ui', $publish_groups_ui);
         // 默认get+post
         if (!isset($config['app']['input_type'])) {
             $config['app']['input_type'] = 1;
         }
-        $config['app']['vod_search_optimise_cache_minutes'] = model('VodSearch')->getResultCacheMinutes($config);
         $this->assign('audit_crypto_gcm_supported', SensitiveDataCrypto::supportsAes256Gcm() ? 1 : 0);
         $this->assign('api_jwt_secret_strong', JwtService::hasStrongSecret() ? 1 : 0);
         $this->assign('config', $config);
@@ -288,131 +232,73 @@ class System extends Base
     }
 
 
+    /**
+     * Restore the URL and rewrite configuration page removed from the compact admin menu.
+     * Keep the legacy path/rewrite config keys because URL builders still consume them.
+     */
     public function configurl()
     {
         if (Request()->isPost()) {
-            $config = input();
-
+            $incoming = input('post.');
             $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
+            if (!$validate->check($incoming)) {
                 $err = $validate->getError();
                 $msg = is_scalar($err) ? (string)$err : lang('param_err');
                 return $this->ajaxErrorWithFreshToken($msg);
             }
-            unset($config['__token__']);
 
-            $config_new['view'] = $config['view'];
-            $config_new['path'] = $config['path'];
-            $config_new['rewrite'] = $config['rewrite'];
+            $configNew = config('maccms');
+            $pathInput = isset($incoming['path']) && is_array($incoming['path']) ? $incoming['path'] : [];
+            $rewriteInput = isset($incoming['rewrite']) && is_array($incoming['rewrite']) ? $incoming['rewrite'] : [];
+            $pathOld = isset($configNew['path']) && is_array($configNew['path']) ? $configNew['path'] : [];
+            $rewriteOld = isset($configNew['rewrite']) && is_array($configNew['rewrite']) ? $configNew['rewrite'] : [];
 
-            //写路由规则文件
-            $route = [];
-            $route['__pattern__'] = [
-
-                'id'=>'[\s\S]*?',
-                'ids'=>'[\s\S]*?',
-                'wd' => '[\s\S]*',
-                'en'=>'[\s\S]*?',
-                'state' => '[\s\S]*?',
-                'area' => '[\s\S]*',
-                'year'=>'[\s\S]*?',
-                'lang' => '[\s\S]*?',
-                'letter'=>'[\s\S]*?',
-                'actor' => '[\s\S]*?',
-                'director' => '[\s\S]*?',
-                'tag' => '[\s\S]*?',
-                'class' => '[\s\S]*?',
-                'order'=>'[\s\S]*?',
-                'by'=>'[\s\S]*?',
-                'file'=>'[\s\S]*?',
-                'name'=>'[\s\S]*?',
-                'url'=>'[\s\S]*?',
-                'type'=>'[\s\S]*?',
-                'sex' => '[\s\S]*?',
-                'version' => '[\s\S]*?',
-                'blood' => '[\s\S]*?',
-                'starsign' => '[\s\S]*?',
-                'page'=>'\d+',
-                'ajax'=>'\d+',
-                'tid'=>'\d+',
-                'mid'=>'\d+',
-                'rid'=>'\d+',
-                'pid'=>'\d+',
-                'sid'=>'\d+',
-                'nid'=>'\d+',
-                'uid'=>'\d+',
-                'level'=>'\d+',
-                'score'=>'\d+',
-                'limit'=>'\d+',
+            // Only accept fields supported by the existing configurl form.
+            $allowedPath = [
+                'topic_index', 'topic_detail', 'vod_type', 'vod_detail', 'vod_play', 'vod_down',
+                'art_type', 'art_detail', 'manga_type', 'manga_detail', 'manga_read', 'manga_down',
+                'page_sp', 'suffix',
             ];
-            $rows = explode(chr(13), str_replace(chr(10), '', $config['rewrite']['route']));
-            foreach ($rows as $r) {
-                if (strpos($r, '=>') !== false) {
-                    $a = explode('=>', $r);
-                    $rule = [];
-//                    if (strpos($a, ':id') !== false) {
-                        //$rule['id'] = '\w+';
-//                    }
-                    $route[trim($a[0])] = [trim($a[1]), [], $rule];
-                }
-            }
-
-            $pattern = isset($route['__pattern__']) ? $route['__pattern__'] : [];
-            unset($route['__pattern__']);
-            $route = PublishPage::mergePublishRoutes($route);
-            $route = ['__pattern__' => $pattern] + $route;
-
-            $res = mac_arr2file(APP_PATH . 'route.php', $route);
-            if ($res === false) {
-                return $this->ajaxErrorWithFreshToken(lang('write_err_route'));
-            }
-
-            //写扩展配置
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
-            $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
-            if ($res === false) {
-                return $this->ajaxErrorWithFreshToken(lang('write_err_config'));
-            }
-            return $this->success(lang('save_ok'));
-        }
-
-        return $this->redirect( url('configupload', ['tab' => 'url']) );
-    }
-
-    public function configuser()
-    {
-        if (Request()->isPost()) {
-            $config = input('','','htmlentities');
-
-            $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
-            }
-            unset($config['__token__']);
-
-            $config_new['user'] = $config['user'];
-            
-            if(isset($config['user']['invite_reward']) && is_array($config['user']['invite_reward'])) {
-                $invite_reward = [];
-                foreach($config['user']['invite_reward'] as $k => $v) {
-                    if(!empty($v['count'])) {
-                        $invite_reward[$v['count']] = [
-                            'group_id' => intval($v['group_id']),
-                            'long' => $v['long'],
-                            'points' => intval($v['points'])
-                        ];
+            foreach ($allowedPath as $key) {
+                if (array_key_exists($key, $pathInput) && is_scalar($pathInput[$key])) {
+                    $value = trim((string)$pathInput[$key]);
+                    if (in_array($key, ['page_sp', 'suffix'], true)) {
+                        if ($key === 'suffix' && !preg_match('/^[a-zA-Z0-9]{1,10}$/', $value)) {
+                            return $this->ajaxErrorWithFreshToken(lang('param_err'));
+                        }
+                        if ($key === 'page_sp' && !in_array($value, ['-', '_'], true)) {
+                            return $this->ajaxErrorWithFreshToken(lang('param_err'));
+                        }
+                    } elseif ($value !== '' && (strpos($value, '..') !== false || strpos($value, '\\\\') !== false || strpos($value, ':') !== false)) {
+                        return $this->ajaxErrorWithFreshToken(lang('param_err'));
                     }
+                    $pathOld[$key] = $value;
                 }
-                $config_new['user']['invite_reward'] = $invite_reward;
             }
-            
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
 
-            $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
+            $allowedRewrite = ['suffix_hide', 'route_status', 'status', 'encode_key', 'encode_len', 'vod_id', 'art_id', 'type_id', 'topic_id', 'actor_id', 'role_id', 'website_id', 'manga_id', 'route'];
+            foreach ($allowedRewrite as $key) {
+                if (array_key_exists($key, $rewriteInput) && is_scalar($rewriteInput[$key])) {
+                    $rewriteOld[$key] = trim((string)$rewriteInput[$key]);
+                }
+            }
+            foreach (['suffix_hide', 'route_status', 'status'] as $key) {
+                if (isset($rewriteOld[$key]) && !in_array((string)$rewriteOld[$key], ['0', '1'], true)) {
+                    return $this->ajaxErrorWithFreshToken(lang('param_err'));
+                }
+            }
+            foreach (['vod_id', 'art_id', 'type_id', 'topic_id', 'actor_id', 'role_id', 'website_id', 'manga_id'] as $key) {
+                if (isset($rewriteOld[$key]) && !in_array((string)$rewriteOld[$key], ['0', '1', '2'], true)) {
+                    return $this->ajaxErrorWithFreshToken(lang('param_err'));
+                }
+            }
+            if (isset($rewriteOld['encode_len']) && $rewriteOld['encode_len'] !== '' && !ctype_digit((string)$rewriteOld['encode_len'])) {
+                return $this->ajaxErrorWithFreshToken(lang('param_err'));
+            }
+
+            $configNew['path'] = $pathOld;
+            $configNew['rewrite'] = $rewriteOld;
+            $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $configNew);
             if ($res === false) {
                 return $this->ajaxErrorWithFreshToken(lang('save_err'));
             }
@@ -420,113 +306,13 @@ class System extends Base
         }
 
         $config = config('maccms');
-        
-        $invite_reward_form = [];
-        if(isset($config['user']['invite_reward']) && is_array($config['user']['invite_reward'])) {
-            foreach($config['user']['invite_reward'] as $count => $reward) {
-                $invite_reward_form[] = [
-                    'count' => $count,
-                    'group_id' => $reward['group_id'],
-                    'long' => $reward['long'],
-                    'points' => $reward['points']
-                ];
-            }
-        }
-        
-        while(count($invite_reward_form) < 3) {
-            $invite_reward_form[] = ['count' => '', 'group_id' => '3', 'long' => 'month', 'points' => 0];
-        }
-        $this->assign('invite_reward_form', $invite_reward_form);
-        
-        $group_list = \think\Db::name('group')->select();
-        $this->assign('group_list', $group_list);
-        
-        $this->assign('form_action_configcomment', (string) url('configcomment'));
-        $tab = (string) input('tab', '');
-        $allowTab = ['', 'comment'];
-        $this->assign('config_merge_tab', in_array($tab, $allowTab, true) ? $tab : '');
+        $config['path'] = isset($config['path']) && is_array($config['path']) ? $config['path'] : [];
+        $config['rewrite'] = isset($config['rewrite']) && is_array($config['rewrite']) ? $config['rewrite'] : [];
         $this->assign('config', $config);
-        $this->assign('title', lang('admin/system/configuser/title'));
-        return $this->fetch('admin@system/configuser');
+        $this->assign('title', 'URL 地址设置');
+        return $this->fetch('admin@system/configurl');
     }
 
-    /**
-     * 用户访问风控日志配置。
-     *
-     * 这 4 个键物理上仍存放在 maccms.php 的 monitor 段（与 UserAccessLog::cfg()
-     * 和定时任务 user_access_purge 的读取路径保持一致），此页仅负责在“系统”菜单
-     * 下呈现/回写这几个键；存档时用 array_merge 只覆盖这 4 个键，其余 monitor 键
-     * （cron_token / webhook 等）原样保留，避免误伤。
-     */
-    public function configuseraccess()
-    {
-        if (Request()->isPost()) {
-            $post = input('post.', '', 'htmlentities');
-            // 该页使用会话级稳定令牌，不能调用 ThinkPHP Token validator：
-            // validator 会消费并删除易变的 Session __token__，导致多标签页互相失效。
-            // 同时保留 legacy token 比对，兼容升级前已经打开的旧页面。
-            $submitted = isset($post['__token__']) && is_string($post['__token__'])
-                ? $post['__token__'] : '';
-            $stable = function_exists('mac_admin_csrf_token')
-                ? (string)mac_admin_csrf_token() : (string)\think\Session::get('admin_csrf');
-            $legacy = \think\Session::has('__token__') ? (string)\think\Session::get('__token__') : '';
-            $tokenOk = ($stable !== '' && hash_equals($stable, $submitted))
-                || ($legacy !== '' && hash_equals($legacy, $submitted));
-            if (!$tokenOk) {
-                return $this->error(lang('token_err'));
-            }
-            // 只有真正使用旧 token 时才消费它；稳定 token 可跨标签页重复使用。
-            if ($legacy !== '' && hash_equals($legacy, $submitted)) {
-                \think\Session::delete('__token__');
-            }
-            unset($post['__token__']);
-
-            $config_old = config('maccms');
-            $ua = isset($post['user_access']) && is_array($post['user_access']) ? $post['user_access'] : [];
-
-            $retain = max(1, min(365, intval(isset($ua['retain_user_access_days']) ? $ua['retain_user_access_days'] : 90)));
-            $anonymize = max(0, min(365, intval(isset($ua['user_access_anonymize_days']) ? $ua['user_access_anonymize_days'] : 30)));
-            // 不变量：匿名化期限必须早于删除期限。若站长误填 anonymize >= retain，
-            // 匿名化窗口（>=删除线 且 <匿名化线）恒为空，资料会在去识别化前就整行删除。
-            // 这里钳制为 retain-1（retain=1 时归 0，即等价关闭匿名化），与模型层 purge() 双重兜底。
-            if ($anonymize > 0 && $anonymize >= $retain) {
-                $anonymize = $retain - 1;
-            }
-
-            $row = [
-                'user_access_log_enabled'    => isset($ua['user_access_log_enabled']) && (string)$ua['user_access_log_enabled'] === '1' ? '1' : '0',
-                'user_access_throttle_min'   => (string)max(0, min(1440, intval(isset($ua['user_access_throttle_min']) ? $ua['user_access_throttle_min'] : 10))),
-                'retain_user_access_days'    => (string)$retain,
-                'user_access_anonymize_days' => (string)$anonymize,
-            ];
-
-            $old_monitor = (isset($config_old['monitor']) && is_array($config_old['monitor'])) ? $config_old['monitor'] : [];
-            $config_new = $config_old;
-            $config_new['monitor'] = array_merge($old_monitor, $row);
-
-            $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
-            if ($res === false) {
-                return $this->ajaxErrorWithFreshToken(lang('save_err'));
-            }
-            return $this->success(lang('save_ok'));
-        }
-
-        $config = config('maccms');
-        $mon = (isset($config['monitor']) && is_array($config['monitor'])) ? $config['monitor'] : [];
-        // 视图专用聚合键（仅用于渲染表单，存储位置仍是 monitor 段）
-        $config['user_access'] = [
-            'user_access_log_enabled'    => (string)(isset($mon['user_access_log_enabled']) ? $mon['user_access_log_enabled'] : '1'),
-            'user_access_throttle_min'   => (string)(isset($mon['user_access_throttle_min']) ? $mon['user_access_throttle_min'] : '10'),
-            'retain_user_access_days'    => (string)(isset($mon['retain_user_access_days']) ? $mon['retain_user_access_days'] : '90'),
-            'user_access_anonymize_days' => (string)(isset($mon['user_access_anonymize_days']) ? $mon['user_access_anonymize_days'] : '30'),
-        ];
-
-        // 仅承载于新版后台主题（view_new）；旧版 view/ 不再承载新功能（铁律 2）
-        $this->assign('config', $config);
-        $this->assign('title', lang('admin/system/configuseraccess'));
-        $this->view->config('view_path', APP_PATH . 'admin/view_new/');
-        return $this->fetch('system/configuseraccess');
-    }
 
     public function configupload()
     {
@@ -576,159 +362,8 @@ class System extends Base
         $extends = mac_extends_list('upload');
         $this->assign('extends',$extends);
 
-        $fp = './static/js/playerconfig.js';
-        if (!file_exists($fp)) {
-            $fp .= '.bak';
-        }
-        $fc = file_exists($fp) ? @file_get_contents($fp) : '';
-        $play = [];
-        if ($fc) {
-            $jsb = trim(mac_get_body($fc, '//参数开始', '//参数结束'));
-            if (strlen($jsb) > 17) {
-                $jsb = substr($jsb, 16, strlen($jsb) - 17);
-                $play = (array) json_decode($jsb, true);
-            }
-        }
-        $this->assign('play', $play);
-
-        $this->assign('form_action_configurl', (string) url('configurl'));
-        $this->assign('form_action_configplay', (string) url('configplay'));
-        $tab = (string) input('tab', '');
-        $allowTab = ['', 'url', 'play'];
-        $this->assign('config_merge_tab', in_array($tab, $allowTab, true) ? $tab : '');
         $this->assign('title', lang('admin/system/configupload/title'));
         return $this->fetch('admin@system/configupload');
-    }
-
-    public function configcomment()
-    {
-        if (Request()->isPost()) {
-            $config = input('','','htmlentities');
-            $invalidSubmitMsg = '提交数据不完整，请刷新页面后重试';
-            // 评论留言独立表单只提交 gbook / comment，不包含会员配置 user[*]
-            if (
-                !isset($config['gbook']) || !is_array($config['gbook']) ||
-                !isset($config['comment']) || !is_array($config['comment'])
-            ) {
-                return $this->error($invalidSubmitMsg);
-            }
-
-            $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
-            }
-            unset($config['__token__']);
-
-            $config_new['gbook'] = $config['gbook'];
-            $config_new['comment'] = $config['comment'];
-
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
-
-            $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
-            if ($res === false) {
-                return $this->ajaxErrorWithFreshToken(lang('save_err'));
-            }
-            return $this->success(lang('save_ok'));
-        }
-
-        return $this->redirect( url('configuser', ['tab' => 'comment']) );
-    }
-
-    public function configweixin()
-    {
-        if (Request()->isPost()) {
-            $config = input('','','htmlentities');
-
-            $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
-            }
-            unset($config['__token__']);
-
-            $config_new['weixin'] = $config['weixin'];
-
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
-
-            $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
-            if ($res === false) {
-                return $this->ajaxErrorWithFreshToken(lang('save_err'));
-            }
-            return $this->success(lang('save_ok'));
-        }
-
-        return $this->redirect( url('configconnect', ['tab' => 'weixin']) );
-    }
-
-    public function configpay()
-    {
-        if (Request()->isPost()) {
-            $config = input('','','htmlentities');
-
-            $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
-            }
-            unset($config['__token__']);
-
-            $config_new['pay'] = $config['pay'];
-
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
-
-            $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
-            if ($res === false) {
-                return $this->ajaxErrorWithFreshToken(lang('save_err'));
-            }
-            return $this->success(lang('save_ok'));
-        }
-
-        return $this->redirect( url('configconnect', ['tab' => 'pay']) );
-    }
-
-    public function configconnect()
-    {
-        if (Request()->isPost()) {
-            $config = input('','','htmlentities');
-
-            $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
-            }
-            unset($config['__token__']);
-
-            $config_new['connect'] = $config['connect'];
-
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
-
-            $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
-            if ($res === false) {
-                return $this->ajaxErrorWithFreshToken(lang('save_err'));
-            }
-            return $this->success(lang('save_ok'));
-        }
-
-        $this->assign('config', config('maccms'));
-        $this->assign('http_type', $GLOBALS['http_type']);
-        $extends = mac_extends_list('pay');
-        $this->assign('extends', $extends);
-        $this->assign('form_action_configweixin', (string) url('configweixin'));
-        $this->assign('form_action_configpay', (string) url('configpay'));
-        $tab = (string) input('tab', '');
-        $allowTab = ['', 'weixin', 'pay'];
-        $this->assign('config_merge_tab', in_array($tab, $allowTab, true) ? $tab : '');
-        $this->assign('title', lang('admin/system/configconnect/title'));
-        return $this->fetch('admin@system/configconnect');
     }
 
     public function configemail()
@@ -845,169 +480,86 @@ class System extends Base
     }
 
     public function configapi()
-
     {
         if (Request()->isPost()) {
-            $config = input('','','htmlentities');
-
+            $incoming = input('post.');
             $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
+            if (!$validate->check($incoming)) {
+                return $this->ajaxErrorWithFreshToken($validate->getError());
             }
-            unset($config['__token__']);
-
-            $config_new['api'] = $config['api'];
-
-            $config_new['api']['vod']['auth'] = mac_replace_text($config_new['api']['vod']['auth'], 2);
-            $config_new['api']['art']['auth'] = mac_replace_text($config_new['api']['art']['auth'], 2);
-            $config_new['api']['actor']['auth'] = mac_replace_text($config_new['api']['actor']['auth'], 2);
-            $config_new['api']['manga']['auth'] = mac_replace_text($config_new['api']['manga']['auth'], 2);
-            $config_new['api']['publicapi']['auth'] = mac_replace_text($config_new['api']['publicapi']['auth'], 2);
-
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
-
+            $art = isset($incoming['api']['art']) && is_array($incoming['api']['art']) ? $incoming['api']['art'] : [];
+            $config_new = config('maccms');
+            $api = isset($config_new['api']) && is_array($config_new['api']) ? $config_new['api'] : [];
+            $oldArt = isset($api['art']) && is_array($api['art']) ? $api['art'] : [];
+            $api['art'] = array_merge($oldArt, $art);
+            $api['art']['auth'] = mac_replace_text((string)($api['art']['auth'] ?? ''), 2);
+            $config_new['api'] = $api;
             $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
             if ($res === false) {
                 return $this->ajaxErrorWithFreshToken(lang('save_err'));
             }
             return $this->success(lang('save_ok'));
         }
-
-        return $this->redirect( url('configcollect', ['tab' => 'api']) );
+        return $this->redirect(url('configcollect', ['tab' => 'api']));
     }
 
     public function configinterface()
     {
         if (Request()->isPost()) {
-            $config = input('','','htmlentities');
-
+            $incoming = input('post.');
             $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
+            if (!$validate->check($incoming)) {
+                return $this->ajaxErrorWithFreshToken($validate->getError());
             }
-            unset($config['__token__']);
-
-            if($config['interface']['status']==1 && strlen($config['interface']['pass']) < 16){
+            $interfaceInput = isset($incoming['interface']) && is_array($incoming['interface']) ? $incoming['interface'] : [];
+            $config_new = config('maccms');
+            $interface = isset($config_new['interface']) && is_array($config_new['interface']) ? $config_new['interface'] : [];
+            $interface = array_merge($interface, $interfaceInput);
+            if ((string)($interface['status'] ?? '0') === '1' && strlen((string)($interface['pass'] ?? '')) < 16) {
                 return $this->ajaxErrorWithFreshToken(lang('admin/system/configinterface/pass_check'));
             }
-
-            $config_new['interface'] = $config['interface'];
-            $config_new['interface']['vodtype'] = mac_replace_text($config_new['interface']['vodtype'], 2);
-            $config_new['interface']['arttype'] = mac_replace_text($config_new['interface']['arttype'], 2);
-
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
-
+            $interface['arttype'] = mac_replace_text((string)($interface['arttype'] ?? ''), 2);
+            $config_new['interface'] = $interface;
             $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
             if ($res === false) {
                 return $this->ajaxErrorWithFreshToken(lang('save_err'));
             }
-
-            //保存缓存
             mac_interface_type();
-
             return $this->success(lang('save_ok'));
         }
-
-        return $this->redirect( url('configcollect', ['tab' => 'interface']) );
+        return $this->redirect(url('configcollect', ['tab' => 'interface']));
     }
 
     public function configcollect()
     {
         if (Request()->isPost()) {
-            $config = input('','','htmlentities');
+            $incoming = input('post.');
             $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
+            if (!$validate->check($incoming)) {
+                return $this->ajaxErrorWithFreshToken($validate->getError());
             }
-            unset($config['__token__']);
+            $artInput = isset($incoming['collect']['art']) && is_array($incoming['collect']['art']) ? $incoming['collect']['art'] : [];
+            $config_new = config('maccms');
+            $collect = isset($config_new['collect']) && is_array($config_new['collect']) ? $config_new['collect'] : [];
+            $art = isset($collect['art']) && is_array($collect['art']) ? array_merge($collect['art'], $artInput) : $artInput;
 
-            $config_new['collect'] = $config['collect'];
-            if (empty($config_new['collect']['vod']['inrule'])) {
-                $config_new['collect']['vod']['inrule'] = ['a'];
+            $inrule = isset($artInput['inrule']) && is_array($artInput['inrule']) ? $artInput['inrule'] : ['a'];
+            $uprule = isset($artInput['uprule']) && is_array($artInput['uprule']) ? $artInput['uprule'] : [];
+            $allowed = ['a', 'b', 'c', 'd', 'e', 'f'];
+            $inrule = array_values(array_intersect($allowed, array_unique(array_map('strval', $inrule))));
+            $uprule = array_values(array_intersect($allowed, array_unique(array_map('strval', $uprule))));
+            if (!$inrule) {
+                $inrule = ['a'];
             }
-            if (empty($config_new['collect']['vod']['uprule'])) {
-                $config_new['collect']['vod']['uprule'] = [];
+            $art['inrule'] = ',' . implode(',', $inrule);
+            $art['uprule'] = ',' . implode(',', $uprule);
+            foreach (['thesaurus', 'words'] as $field) {
+                if (isset($art[$field])) {
+                    $art[$field] = mac_replace_text((string)$art[$field], 2);
+                }
             }
-            if (empty($config_new['collect']['art']['inrule'])) {
-                $config_new['collect']['art']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['art']['uprule'])) {
-                $config_new['collect']['art']['uprule'] = [];
-            }
-            if (empty($config_new['collect']['actor']['inrule'])) {
-                $config_new['collect']['actor']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['actor']['uprule'])) {
-                $config_new['collect']['actor']['uprule'] = [];
-            }
-            if (empty($config_new['collect']['role']['inrule'])) {
-                $config_new['collect']['role']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['role']['uprule'])) {
-                $config_new['collect']['role']['uprule'] = [];
-            }
-            if (empty($config_new['collect']['website']['inrule'])) {
-                $config_new['collect']['website']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['website']['uprule'])) {
-                $config_new['collect']['website']['uprule'] = [];
-            }
-            if (empty($config_new['collect']['comment']['inrule'])) {
-                $config_new['collect']['comment']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['comment']['uprule'])) {
-                $config_new['collect']['comment']['uprule'] = [];
-            }
-            if (empty($config_new['collect']['manga']['inrule'])) {
-                $config_new['collect']['manga']['inrule'] = ['a'];
-            }
-            if (empty($config_new['collect']['manga']['uprule'])) {
-                $config_new['collect']['manga']['uprule'] = [];
-            }
-
-            $config_new['collect']['vod']['inrule'] = ',' . join(',', $config_new['collect']['vod']['inrule']);
-            $config_new['collect']['vod']['uprule'] = ',' . join(',', $config_new['collect']['vod']['uprule']);
-            $config_new['collect']['art']['inrule'] = ',' . join(',', $config_new['collect']['art']['inrule']);
-            $config_new['collect']['art']['uprule'] = ',' . join(',', $config_new['collect']['art']['uprule']);
-            $config_new['collect']['actor']['inrule'] = ',' . join(',', $config_new['collect']['actor']['inrule']);
-            $config_new['collect']['actor']['uprule'] = ',' . join(',', $config_new['collect']['actor']['uprule']);
-            $config_new['collect']['role']['inrule'] = ',' . join(',', $config_new['collect']['role']['inrule']);
-            $config_new['collect']['role']['uprule'] = ',' . join(',', $config_new['collect']['role']['uprule']);
-            $config_new['collect']['website']['inrule'] = ',' . join(',', $config_new['collect']['website']['inrule']);
-            $config_new['collect']['website']['uprule'] = ',' . join(',', $config_new['collect']['website']['uprule']);
-            $config_new['collect']['comment']['inrule'] = ',' . join(',', $config_new['collect']['comment']['inrule']);
-            $config_new['collect']['comment']['uprule'] = ',' . join(',', $config_new['collect']['comment']['uprule']);
-            $config_new['collect']['manga']['inrule'] = ',' . join(',', $config_new['collect']['manga']['inrule']);
-            $config_new['collect']['manga']['uprule'] = ',' . join(',', $config_new['collect']['manga']['uprule']);
-
-            $config_new['collect']['vod']['namewords'] = mac_replace_text($config_new['collect']['vod']['namewords'], 2);
-            $config_new['collect']['vod']['thesaurus'] = mac_replace_text($config_new['collect']['vod']['thesaurus'], 2);
-            $config_new['collect']['vod']['playerwords'] = mac_replace_text($config_new['collect']['vod']['playerwords'], 2);
-            $config_new['collect']['vod']['areawords'] = mac_replace_text($config_new['collect']['vod']['areawords'], 2);
-            $config_new['collect']['vod']['langwords'] = mac_replace_text($config_new['collect']['vod']['langwords'], 2);
-            $config_new['collect']['vod']['words'] = mac_replace_text($config_new['collect']['vod']['words'], 2);
-            $config_new['collect']['art']['thesaurus'] = mac_replace_text($config_new['collect']['art']['thesaurus'], 2);
-            $config_new['collect']['art']['words'] = mac_replace_text($config_new['collect']['art']['words'], 2);
-            $config_new['collect']['actor']['thesaurus'] = mac_replace_text($config_new['collect']['actor']['thesaurus'], 2);
-            $config_new['collect']['actor']['words'] = mac_replace_text($config_new['collect']['actor']['words'], 2);
-            $config_new['collect']['role']['thesaurus'] = mac_replace_text($config_new['collect']['role']['thesaurus'], 2);
-            $config_new['collect']['role']['words'] = mac_replace_text($config_new['collect']['role']['words'], 2);
-            $config_new['collect']['website']['thesaurus'] = mac_replace_text($config_new['collect']['website']['thesaurus'], 2);
-            $config_new['collect']['website']['words'] = mac_replace_text($config_new['collect']['website']['words'], 2);
-            $config_new['collect']['comment']['thesaurus'] = mac_replace_text($config_new['collect']['comment']['thesaurus'], 2);
-            $config_new['collect']['comment']['words'] = mac_replace_text($config_new['collect']['comment']['words'], 2);
-
-            $config_old = config('maccms');
-            $config_new = array_merge($config_old, $config_new);
-
+            $collect['art'] = $art;
+            $config_new['collect'] = $collect;
             $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $config_new);
             if ($res === false) {
                 return $this->ajaxErrorWithFreshToken(lang('save_err'));
@@ -1015,85 +567,15 @@ class System extends Base
             return $this->success(lang('save_ok'));
         }
 
-
         $config = config('maccms');
-        if (!isset($config['api']['publicapi'])) {
-            $config['api']['publicapi'] = [
-                'status' => '0',
-                'charge' => '0',
-                'auth' => '',
-            ];
-        }
-        if (!isset($config['api']['manga'])) {
-            $config['api']['manga'] = [
-                'status' => '0',
-                'charge' => '0',
-                'pagesize' => '20',
-                'imgurl' => '',
-                'typefilter' => '',
-                'datafilter' => 'manga_status=1',
-                'cachetime' => '',
-                'auth' => '',
-            ];
-        }
-        $this->assign('form_action_configinterface', (string) url('configinterface'));
-        $this->assign('form_action_configapi', (string) url('configapi'));
-        $tab = (string) input('tab', '');
+        $this->assign('form_action_configinterface', (string)url('configinterface'));
+        $this->assign('form_action_configapi', (string)url('configapi'));
+        $tab = (string)input('tab', '');
         $allowTab = ['', 'api', 'interface'];
         $this->assign('config_merge_tab', in_array($tab, $allowTab, true) ? $tab : '');
         $this->assign('config', $config);
         $this->assign('title', lang('admin/system/configcollect/title'));
         return $this->fetch('admin@system/configcollect');
-    }
-
-    public function configplay()
-    {
-        if (Request()->isPost()) {
-            $config = input('','','htmlentities');
-
-            $validate = \think\Loader::validate('Token');
-            if(!$validate->check($config)){
-                $err = $validate->getError();
-                $msg = is_scalar($err) ? (string)$err : lang('param_err');
-                return $this->ajaxErrorWithFreshToken($msg);
-            }
-            unset($config['__token__']);
-
-            if (!isset($config['play']) || !is_array($config['play']) || empty($config['play'])) {
-                return $this->ajaxErrorWithFreshToken(lang('param_err'));
-            }
-
-            // 播放器参数的唯一数据源是 static/js/playerconfig.js（前台经 All.php 直接引用该文件），
-            // extra/maccms.php 的 play 节点从未被读取，故不再写入，避免两套配置并存。
-            $target = './static/js/playerconfig.js';
-            $path = $target;
-            if (!is_file($path)) {
-                $path .= '.bak';
-            }
-            $fc = is_file($path) ? @file_get_contents($path) : false;
-            if ($fc === false || $fc === '') {
-                return $this->ajaxErrorWithFreshToken(lang('save_err'));
-            }
-            $jsb = mac_get_body($fc, '//参数开始', '//参数结束');
-            if ($jsb === false || trim((string)$jsb) === '') {
-                return $this->ajaxErrorWithFreshToken(lang('save_err'));
-            }
-            $content = 'MacPlayerConfig=' . json_encode($config['play']) . ';';
-            $fc_new = str_replace($jsb, "\r\n" . $content . "\r\n", $fc);
-            // 替换后必须真的包含新参数，否则说明标记异常，不能当成成功
-            if (strpos($fc_new, $content) === false) {
-                return $this->ajaxErrorWithFreshToken(lang('save_err'));
-            }
-            // file_put_contents 返回实际写入字节数：只有与内容长度完全一致才算写入成功。
-            // 旧写法用 fwrite + fopen，写入 0 字节时返回整数 0，用 === false 判断会漏判成"保存成功"。
-            $res = @file_put_contents($target, $fc_new, LOCK_EX);
-            if ($res === false || $res !== strlen($fc_new)) {
-                return $this->ajaxErrorWithFreshToken(lang('save_err'));
-            }
-            return $this->success(lang('save_ok'));
-        }
-
-        return $this->redirect( url('configupload', ['tab' => 'play']) );
     }
 
     public function configseo()

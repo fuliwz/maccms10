@@ -49,13 +49,13 @@ foreach ($ddlExempt as $cell => $why) {
 // ContentCheck 的检测字段必须由升级脚本补（双写 + 幂等）
 $upd = file_get_contents(APP_PATH . 'data/update/database.php');
 $sql = file_get_contents(APP_PATH . 'install/sql/install.sql');
-foreach (['vod', 'art'] as $m) {
+foreach (['art'] as $m) {
     rt_check(strpos($sql, "`{$m}_check_state`") !== false, "[schema] install.sql must define {$m}_check_state");
 }
 rt_check((bool)preg_match("/empty\(\\\$col_list\[\\\$pre \. \\\$module\]\[\\\$module \. '_check_state'\]\)/", $upd), '[schema] data/update/database.php must add *_check_state idempotently (guarded by $col_list)');
 
 // 后台列表（模板直接读 *_check_*）必须补默认值，筛选必须先判字段在不在
-foreach (['Vod' => 'vod', 'Art' => 'art'] as $c => $m) {
+foreach (['Art' => 'art'] as $c => $m) {
     $fns = rt_functions(APP_PATH . "admin/controller/{$c}.php");
     $b = isset($fns['data']) ? $fns['data']['body'] : '';
     $fill = strpos($b, "ContentCheck::fillDefaults('{$m}', \$res['list'])");
@@ -80,19 +80,19 @@ if ($scenario === '') {
 \think\Config::set('cache', ['type' => 'File', 'path' => $cacheDir, 'prefix' => '', 'expire' => 0]);
 $present = $scenario === 'present';
 // hasColumns() 先读这个缓存键；预置它即可不连库模拟「已升级 / 未升级」
-\think\Cache::set('content_check_cols_v2', ['vod' => $present, 'art' => $present], 0);
-$rows = [['vod_id' => 1, 'vod_name' => 'a'], ['vod_id' => 2, 'vod_name' => 'b', 'vod_check_state' => 2]];
-\app\common\util\ContentCheck::fillDefaults('vod', $rows);
+\think\Cache::set('content_check_cols_v2', ['art' => $present], 0);
+$rows = [['art_id' => 1, 'art_name' => 'a'], ['art_id' => 2, 'art_name' => 'b', 'art_check_state' => 2]];
+\app\common\util\ContentCheck::fillDefaults('art', $rows);
 if ($present) {
-    rt_same([['vod_id' => 1, 'vod_name' => 'a'], ['vod_id' => 2, 'vod_name' => 'b', 'vod_check_state' => 2]], $rows, 'present: rows untouched');
+    rt_same([['art_id' => 1, 'art_name' => 'a'], ['art_id' => 2, 'art_name' => 'b', 'art_check_state' => 2]], $rows, 'present: rows untouched');
     rt_same(true, \app\common\util\ContentCheck::hasColumns(), 'present: hasColumns()');
 } else {
-    rt_same(0, $rows[0]['vod_check_state'], 'missing: default check_state filled');
-    rt_same('', $rows[0]['vod_check_reason'], 'missing: default check_reason filled');
-    rt_same(0, $rows[0]['vod_check_time'], 'missing: default check_time filled');
-    rt_same(2, $rows[1]['vod_check_state'], 'missing: existing values are not overwritten');
-    rt_same(false, \app\common\util\ContentCheck::hasColumns('vod'), 'missing: hasColumns(vod)');
-    rt_same(0, \app\common\util\ContentCheck::enable('vod', [1, 2], 'rt'), 'missing: admin enable is a clean no-op');
+    rt_same(0, $rows[0]['art_check_state'], 'missing: default check_state filled');
+    rt_same('', $rows[0]['art_check_reason'], 'missing: default check_reason filled');
+    rt_same(0, $rows[0]['art_check_time'], 'missing: default check_time filled');
+    rt_same(2, $rows[1]['art_check_state'], 'missing: existing values are not overwritten');
+    rt_same(false, \app\common\util\ContentCheck::hasColumns('art'), 'missing: hasColumns(art)');
+    rt_same(0, \app\common\util\ContentCheck::enable('art', [1, 2], 'rt'), 'missing: admin enable is a clean no-op');
 }
 array_map('unlink', glob($cacheDir . '*/*') ?: []);
 array_map('rmdir', glob($cacheDir . '*', GLOB_ONLYDIR) ?: []);

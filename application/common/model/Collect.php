@@ -1396,18 +1396,25 @@ class Collect extends Base {
 
         $type_list = model('Type')->getCache('type_list');
         $bind_list = config('bind');
+        if (!is_array($bind_list)) {
+            $bind_list = [];
+        }
 
         $key = 0;
         $array_data = [];
         foreach($json['list'] as $key=>$v){
             $array_data[$key] = $v;
-            $bind_key = $param['cjflag'] .'_'.$v['type_id'];
-            if($bind_list[$bind_key] >0){
-                $array_data[$key]['type_id'] = $bind_list[$bind_key];
-            }
-            else{
-                $array_data[$key]['type_id'] = 0;
-            }
+            $source_type_id = isset($v['type_id']) ? intval($v['type_id']) : 0;
+            $bind_key = $param['cjflag'] . '_' . $source_type_id;
+            $local_type_id = isset($bind_list[$bind_key]) ? intval($bind_list[$bind_key]) : 0;
+            $local_type = ($local_type_id > 0 && isset($type_list[$local_type_id]))
+                ? $type_list[$local_type_id]
+                : null;
+
+            // 文章采集只允许映射到 type_mid=2 的本地分类。
+            $array_data[$key]['type_id'] = ($local_type && intval($local_type['type_mid']) === 2)
+                ? $local_type_id
+                : 0;
         }
 
         $array_type = [];

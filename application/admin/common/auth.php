@@ -84,6 +84,13 @@ return array (
         'controller' => 'system',
         'action' => 'configupload',
       ),
+      214 => 
+      array (
+        'show' => 1,
+        'name' => 'URL 地址设置',
+        'controller' => 'system',
+        'action' => 'configurl',
+      ),
       2151 =>
       array (
         'show' => 0,
@@ -126,20 +133,6 @@ return array (
         'controller' => 'meilisearch',
         'action' => 'index',
       ),
-      22 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configurl'),
-        'controller' => 'system',
-        'action' => 'configurl',
-      ),
-      23 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/configplay'),
-        'controller' => 'system',
-        'action' => 'configplay',
-      ),
       24 => 
       array (
         'show' => 1,
@@ -160,13 +153,6 @@ return array (
         'name' => lang('menu/configapi'),
         'controller' => 'system',
         'action' => 'configapi',
-      ),
-      27 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/configconnect'),
-        'controller' => 'system',
-        'action' => 'configconnect',
       ),
       2910 => 
       array (
@@ -434,254 +420,6 @@ return array (
       ),
     ),
   ),
-  4 => 
-  array (
-    'name' => lang('menu/vod'),
-    'icon' => 'xe639',
-    'sub' => 
-    array (
-      41 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/server'),
-        'controller' => 'vodserver',
-        'action' => 'index',
-      ),
-      4101 => 
-      array (
-        'show' => 0,
-        'name' => '--服务器组信息维护',
-        'controller' => 'vodserver',
-        'action' => 'info',
-      ),
-      4102 => 
-      array (
-        'show' => 0,
-        'name' => '--服务器组删除',
-        'controller' => 'vodserver',
-        'action' => 'del',
-      ),
-      4103 => 
-      array (
-        'show' => 0,
-        'name' => '--服务器组状态',
-        'controller' => 'vodserver',
-        'action' => 'field',
-      ),
-      42 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/player'),
-        'controller' => 'vodplayer',
-        'action' => 'index',
-      ),
-      4201 => 
-      array (
-        'show' => 0,
-        'name' => '--播放器信息维护',
-        'controller' => 'vodplayer',
-        'action' => 'info',
-      ),
-      4202 => 
-      array (
-        'show' => 0,
-        'name' => '--播放器删除',
-        'controller' => 'vodplayer',
-        'action' => 'del',
-      ),
-      4203 => 
-      array (
-        'show' => 0,
-        'name' => '--播放器组状态',
-        'controller' => 'vodplayer',
-        'action' => 'field',
-      ),
-      43 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/downer'),
-        'controller' => 'voddowner',
-        'action' => 'index',
-      ),
-      4301 => 
-      array (
-        'show' => 0,
-        'name' => '--下载器信息维护',
-        'controller' => 'voddowner',
-        'action' => 'info',
-      ),
-      4302 => 
-      array (
-        'show' => 0,
-        'name' => '--下载器删除',
-        'controller' => 'voddowner',
-        'action' => 'del',
-      ),
-      4303 => 
-      array (
-        'show' => 0,
-        'name' => '--下载器组状态',
-        'controller' => 'voddowner',
-        'action' => 'field',
-      ),
-      44 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_data'),
-        'controller' => 'vod',
-        'action' => 'data',
-      ),
-      4401 => 
-      array (
-        'show' => 0,
-        'name' => '--视频信息维护',
-        'controller' => 'vod',
-        'action' => 'info',
-      ),
-      4402 => 
-      array (
-        'show' => 0,
-        'name' => '--视频删除',
-        'controller' => 'vod',
-        'action' => 'del',
-      ),
-      4403 => 
-      array (
-        'show' => 0,
-        'name' => '--视频状态',
-        'controller' => 'vod',
-        'action' => 'field',
-      ),
-      4405 => 
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/vod_audit_select_status'),
-        'controller' => 'vod',
-        'action' => 'selectStatus',
-      ),
-      45 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_add'),
-        'controller' => 'vod',
-        'action' => 'info',
-      ),
-      46 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_data_url_empty'),
-        'controller' => 'vod',
-        'action' => 'data',
-        'param' => 'url=1',
-      ),
-      47 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_data_lock'),
-        'controller' => 'vod',
-        'action' => 'data',
-        'param' => 'lock=1',
-      ),
-      48 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_data_audit'),
-        'controller' => 'vod',
-        'action' => 'data',
-        'param' => 'status=0',
-      ),
-      483 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_data_rejected'),
-        'controller' => 'vod',
-        'action' => 'data',
-        'param' => 'status=2',
-      ),
-      485 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_data_draft'),
-        'controller' => 'vod',
-        'action' => 'data',
-        'param' => 'status=3',
-      ),
-      486 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_data_scheduled'),
-        'controller' => 'vod',
-        'action' => 'data',
-        'param' => 'status=4',
-      ),
-      484 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_audit_rule'),
-        'controller' => 'vod_audit_rule',
-        'action' => 'index',
-      ),
-      48401 => 
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/vod_audit_rule_info'),
-        'controller' => 'vod_audit_rule',
-        'action' => 'info',
-      ),
-      48402 => 
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/vod_audit_rule_del'),
-        'controller' => 'vod_audit_rule',
-        'action' => 'del',
-      ),
-      48403 => 
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/vod_audit_rule_field'),
-        'controller' => 'vod_audit_rule',
-        'action' => 'field',
-      ),
-      4404 => 
-      array (
-        'show' => 0,
-        'name' => '--'.lang('menu/vod_audit_batch'),
-        'controller' => 'vod',
-        'action' => 'audit',
-      ),
-      481 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_data_points'),
-        'controller' => 'vod',
-        'action' => 'data',
-        'param' => 'points=1',
-      ),
-      482 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_data_plot'),
-        'controller' => 'vod',
-        'action' => 'data',
-        'param' => 'plot=1',
-      ),
-      49 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_batch'),
-        'controller' => 'vod',
-        'action' => 'batch',
-      ),
-      491 => 
-      array (
-        'show' => 1,
-        'name' => lang('menu/vod_repeat'),
-        'controller' => 'vod',
-        'action' => 'data',
-        'param' => 'repeat=1',
-      ),
-    ),
-  ),
   7 => 
   array (
     'name' => lang('menu/templates'),
@@ -824,13 +562,6 @@ return array (
     'icon' => 'xe727',
     'sub' => 
     array (
-      91 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/union'),
-        'controller' => 'collect',
-        'action' => 'union',
-      ),
       9101 => 
       array (
         'show' => 0,
@@ -852,26 +583,12 @@ return array (
         'controller' => 'collect',
         'action' => 'bind',
       ),
-      9104 => 
-      array (
-        'show' => 0,
-        'name' => '--采集视频',
-        'controller' => 'collect',
-        'action' => 'vod',
-      ),
       9105 => 
       array (
         'show' => 0,
         'name' => '--采集文章',
         'controller' => 'collect',
         'action' => 'art',
-      ),
-      92 => 
-      array (
-        'show' => 0,
-        'name' => lang('menu/collect_timming'),
-        'controller' => 'collect',
-        'action' => 'timing',
       ),
       93 => 
       array (

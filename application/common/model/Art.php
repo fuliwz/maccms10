@@ -74,25 +74,17 @@ class Art extends Base {
         $list = Db::name('Art')->field($field)->where($where)->where($where2)->order($order)->limit($limit_str)->select();
         //dump($where);die;
         //echo $this->getLastSql();die;
-        //分类
+        // 分类信息；小说与图片内容公开展示，不读取前台会员组。
         $type_list = model('Type')->getCache('type_list');
-        //用户组
-        $group_list = model('Group')->getCache('group_list');
-
-        $vip_exclusive = mac_get_vip_exclusive_type_ids();
         foreach($list as $k=>$v){
-            $list[$k]['type_is_vip_exclusive'] = in_array($v['type_id'] ?? 0, $vip_exclusive) ? 1 : 0;
+            $list[$k]['type_is_vip_exclusive'] = 0;
             if(isset($v['art_remarks'], $v['art_content'])) {
                 $list[$k]['art_remarks'] = mac_art_chapter_remarks($v['art_remarks'], $v['art_content']);
             }
-            if($addition==1){
-	            if(!empty($v['type_id'])) {
-	                $list[$k]['type'] = $type_list[$v['type_id']];
-                    $list[$k]['type_1'] = $type_list[$list[$k]['type']['type_pid']];
-	            }
-	            if(!empty($v['group_id'])) {
-	                $list[$k]['group'] = $group_list[$v['group_id']];
-	            }
+            if($addition==1 && !empty($v['type_id'])) {
+                $list[$k]['type'] = $type_list[$v['type_id']] ?? [];
+                $parentId = (int)($list[$k]['type']['type_pid'] ?? 0);
+                $list[$k]['type_1'] = $type_list[$parentId] ?? [];
             }
         }
         return ['code'=>1,'msg'=>lang('data_list'),'page'=>$page,'pagecount'=>ceil($total/$limit),'limit'=>$limit,'total'=>$total,'list'=>$list];
@@ -125,26 +117,19 @@ class Art extends Base {
 
         //dump($where);die;
         //echo $this->getLastSql();die;
-        //分类
+        // 分类信息；小说与图片内容公开展示，不读取前台会员组。
         $type_list = model('Type')->getCache('type_list');
-        //用户组
-        $group_list = model('Group')->getCache('group_list');
-
-        $vip_exclusive = mac_get_vip_exclusive_type_ids();
         foreach($list as $k=>$v){
-            $list[$k]['type_is_vip_exclusive'] = in_array($v['type_id'] ?? 0, $vip_exclusive) ? 1 : 0;
-            if($addition==1){
-                if(!empty($v['type_id'])) {
-                    $list[$k]['type'] = $type_list[$v['type_id']];
-                    $list[$k]['type_1'] = $type_list[$list[$k]['type']['type_pid']];
-                }
-                if(!empty($v['group_id'])) {
-                    $list[$k]['group'] = $group_list[$v['group_id']];
-                }
+            $list[$k]['type_is_vip_exclusive'] = 0;
+            if(isset($v['art_remarks'], $v['art_content'])) {
+                $list[$k]['art_remarks'] = mac_art_chapter_remarks($v['art_remarks'], $v['art_content']);
+            }
+            if($addition==1 && !empty($v['type_id'])) {
+                $list[$k]['type'] = $type_list[$v['type_id']] ?? [];
+                $parentId = (int)($list[$k]['type']['type_pid'] ?? 0);
+                $list[$k]['type_1'] = $type_list[$parentId] ?? [];
             }
         }
-
-
         return ['code'=>1,'msg'=>lang('data_list'),'page'=>$page,'pagecount'=>ceil($total/$limit),'limit'=>$limit,'total'=>$total,'list'=>$list];
     }
 
@@ -165,6 +150,7 @@ class Art extends Base {
         $wd = $lp['wd'];
         $tag = $lp['tag'];
         $class = $lp['class'];
+        $author = isset($lp['author']) ? trim((string) $lp['author']) : '';
         $letter = $lp['letter'];
         $start = abs(intval($lp['start']));
         $num = abs(intval($lp['num']));
@@ -223,6 +209,9 @@ class Art extends Base {
             }
             if(!empty($param['class'])) {
                 $class = $param['class'];
+            }
+            if (!empty($param['author'])) {
+                $author = trim((string) $param['author']);
             }
             if(!empty($param['by'])){
                 $by = $param['by'];
@@ -378,17 +367,11 @@ class Art extends Base {
         if(!empty($class)) {
             $where['art_class'] = ['like',mac_like_arr($class),'OR'];
         }
-        if(defined('ENTRANCE') && ENTRANCE == 'index' && $GLOBALS['config']['app']['popedom_filter'] ==1){
-            $type_ids = mac_get_popedom_filter($GLOBALS['user']['group']['group_type']);
-            if(!empty($type_ids)){
-                if(!empty($where['type_id'])){
-                    $where['type_id'] = [ $where['type_id'],['not in', explode(',',$type_ids)] ];
-                }
-                else{
-                    $where['type_id'] = ['not in', explode(',',$type_ids)];
-                }
-            }
+        // 作者使用文章表原生字段精确匹配；不依赖已移除的演员/角色模块。
+        if ($author !== '') {
+            $where['art_author'] = ['eq', $author];
         }
+        // 前台文章分类不再按会员组屏蔽。
         $use_rnd_order = ($by == 'rnd');
         if (!$use_rnd_order) {
             if (!in_array($by, ['id', 'time', 'time_add', 'score', 'hits', 'hits_day', 'hits_week', 'hits_month', 'up', 'down', 'level', 'rnd'])) {
@@ -404,7 +387,7 @@ class Art extends Base {
             $order = 'art_' . $by . ' ' . $order;
         }
         $meili = null;
-        if (!$use_rnd_order && MeilisearchService::enabled()) {
+        if (!$use_rnd_order && $author === '' && MeilisearchService::enabled()) {
             $meili = MeilisearchListBridge::applyForArt(
                 $where,
                 (string)$wd,
@@ -485,13 +468,8 @@ class Art extends Base {
                 $info['type_1'] = $type_list[$info['type']['type_pid']];
             }
 
-            //用户组
-            if (!empty($info['group_id'])) {
-                $group_list = model('Group')->getCache('group_list');
-                $info['group'] = $group_list[$info['group_id']];
-            }
-            $vip_exclusive = mac_get_vip_exclusive_type_ids();
-            $info['type_is_vip_exclusive'] = in_array($info['type_id'] ?? 0, $vip_exclusive) ? 1 : 0;
+            // 文章内容不再受会员组或 VIP 专属分类限制。
+            $info['type_is_vip_exclusive'] = 0;
             if($GLOBALS['config']['app']['cache_core']==1 && $data_cache && $cache==1) {
                 Cache::set($key, $info);
             }

@@ -12,55 +12,29 @@ class Type extends Base
 
     public function index()
     {
-        $order='type_sort asc';
-        $where=[];
-        $res = model('Type')->listData($where,$order,'tree');
+        $order = 'type_sort asc';
+        $typeWhere = ['type_mid' => ['eq', 2]];
+        $res = model('Type')->listData($typeWhere, $order, 'tree');
 
-        $list_count =[];
-        //视频数量
-        $tmp = model('Vod')->field('type_id_1,type_id,count(vod_id) as cc')->where($where)->group('type_id_1,type_id')->select();
-        foreach($tmp as $k=>$v){
-            $list_count[$v['type_id_1']] += $v['cc'];
-            $list_count[$v['type_id']] = $v['cc'];
-        }
-        //文章数量
-        $tmp = model('Art')->field('type_id_1,type_id,count(art_id) as cc')->where($where)->group('type_id_1,type_id')->select();
-        foreach($tmp as $k=>$v){
-            $list_count[$v['type_id_1']] += $v['cc'];
-            $list_count[$v['type_id']] = $v['cc'];
+        $list_count = [];
+        $tmp = model('Art')->field('type_id_1,type_id,count(art_id) as cc')->group('type_id_1,type_id')->select();
+        foreach ($tmp as $v) {
+            $parentId = (int)($v['type_id_1'] ?? 0);
+            $typeId = (int)($v['type_id'] ?? 0);
+            $count = (int)($v['cc'] ?? 0);
+            $list_count[$parentId] = ($list_count[$parentId] ?? 0) + $count;
+            $list_count[$typeId] = $count;
         }
 
-        //演员数量
-        $tmp = model('Actor')->field('type_id_1,type_id,count(actor_id) as cc')->where($where)->group('type_id_1,type_id')->select();
-        foreach($tmp as $k=>$v){
-            $list_count[$v['type_id_1']] += $v['cc'];
-            $list_count[$v['type_id']] = $v['cc'];
-        }
-        //网址数量
-        $tmp = model('Website')->field('type_id_1,type_id,count(website_id) as cc')->where($where)->group('type_id_1,type_id')->select();
-        foreach($tmp as $k=>$v){
-            $list_count[$v['type_id_1']] += $v['cc'];
-            $list_count[$v['type_id']] = $v['cc'];
-        }
-
-        //漫画数量
-        $tmp = model('Manga')->field('type_id_1,type_id,count(manga_id) as cc')->where($where)->group('type_id_1,type_id')->select();
-        foreach($tmp as $k=>$v){
-            $list_count[$v['type_id_1']] += $v['cc'];
-            $list_count[$v['type_id']] = $v['cc'];
-        }
-
-        //重新整合
-        foreach($res['list'] as $k=>$v){
-            $res['list'][$k]['cc'] = intval($list_count[$v['type_id']]);
-            foreach($v['child'] as $k2=>$v2){
-                $res['list'][$k]['child'][$k2]['cc'] = intval($list_count[$v2['type_id']]);
+        foreach ($res['list'] as $k => $v) {
+            $res['list'][$k]['cc'] = (int)($list_count[$v['type_id']] ?? 0);
+            foreach ($v['child'] as $k2 => $v2) {
+                $res['list'][$k]['child'][$k2]['cc'] = (int)($list_count[$v2['type_id']] ?? 0);
             }
         }
 
-
-        $this->assign('list',$res['list']);
-        $this->assign('total',$res['total']);
+        $this->assign('list', $res['list']);
+        $this->assign('total', $res['total']);
         return $this->fetch('admin@type/index');
     }
 
@@ -74,6 +48,14 @@ class Type extends Base
             }
             $contentLang = $param['content_lang'] ?? [];
             unset($param['content_lang']);
+            $param['type_mid'] = 2;
+            $parentId = (int)($param['type_pid'] ?? 0);
+            if ($parentId > 0) {
+                $parentInfo = model('Type')->infoData(['type_id' => ['eq', $parentId]]);
+                if (($parentInfo['code'] ?? 2) > 1 || (int)($parentInfo['info']['type_mid'] ?? 0) !== 2) {
+                    return $this->ajaxErrorWithFreshToken(lang('param_err'));
+                }
+            }
             $res = model('Type')->saveData($param);
             if($res['code']>1){
                 return $this->ajaxErrorWithFreshToken($res['msg']);
@@ -98,6 +80,12 @@ class Type extends Base
         $where=[];
         $where['type_id'] = ['eq',$id];
         $res = model('Type')->infoData($where);
+        if (!empty($res['info']['type_id']) && (int)$res['info']['type_mid'] !== 2) {
+            return $this->error(lang('param_err'));
+        }
+        if (empty($res['info']['type_id'])) {
+            $res['info']['type_mid'] = 2;
+        }
 
         $where=[];
         $where['type_id'] = ['eq',$pid];
@@ -108,6 +96,7 @@ class Type extends Base
 
         $where=[];
         $where['type_pid'] = ['eq','0'];
+        $where['type_mid'] = ['eq',2];
         $order='type_sort asc';
         $parent = model('Type')->listData($where,$order);
         $this->assign('parent',$parent['list']);
@@ -157,7 +146,7 @@ class Type extends Base
         }
         $result = mac_content_translate($text, $from, $to, ['content_type' => 'type']);
         if ($result === '') {
-            return $this->error(lang('admin/vod/content_lang_translate_err'));
+            return $this->error(lang('param_err'));
         }
         return json(['code' => 1, 'msg' => 'ok', 'data' => $result]);
     }
@@ -228,86 +217,31 @@ class Type extends Base
 
     public function extend()
     {
-        $param = input();
-        if(!empty($param['id'])){
-            $type_list = model('Type')->getCache('type_list');
-            $type_info = $type_list[$param['id']];
-            if(!empty($type_info)){
-                $type_mid = $type_info['type_mid'];
-                $type_pid = $type_info['type_pid'];
-                $type_pinfo = $type_list[$type_pid];
-                $type_extend = $type_info['type_extend'];
-                $type_pextend = $type_pinfo['type_extend'];
-
-                $config = config('maccms.app');
-
-                if($type_mid==2) {
-                    if(empty($type_extend['class']) && !empty($type_pextend['class'])){
-                        $type_extend['class'] = $type_pextend['class'];
-                    }
-                    elseif(empty($type_extend['class']) && !empty($config['art_extend_class'])){
-                        $type_extend['class'] = $config['art_extend_class'];
-                    }
-                }
-                else{
-                    if(empty($type_extend['class']) && !empty($type_pextend['class'])){
-                        $type_extend['class'] = $type_pextend['class'];
-                    }
-                    elseif(empty($type_extend['class']) && !empty($config['vod_extend_class'])){
-                        $type_extend['class'] = $config['vod_extend_class'];
-                    }
-
-                    if(empty($type_extend['state']) && !empty($type_pextend['state'])){
-                        $type_extend['state'] = $type_pextend['state'];
-                    }
-                    elseif(empty($type_extend['state']) && !empty($config['vod_extend_state'])){
-                        $type_extend['state'] = $config['vod_extend_state'];
-                    }
-
-                    if(empty($type_extend['version']) && !empty($type_pextend['version'])){
-                        $type_extend['version'] = $type_pextend['version'];
-                    }
-                    elseif(empty($type_extend['version']) && !empty($config['vod_extend_version'])){
-                        $type_extend['version'] = $config['vod_extend_version'];
-                    }
-
-                    if(empty($type_extend['area']) && !empty($type_pextend['area'])){
-                        $type_extend['area'] = $type_pextend['area'];
-                    }
-                    elseif(empty($type_extend['area']) && !empty($config['vod_extend_area'])){
-                        $type_extend['area'] = $config['vod_extend_area'];
-                    }
-
-                    if(empty($type_extend['lang']) && !empty($type_pextend['lang'])){
-                        $type_extend['lang'] = $type_pextend['lang'];
-                    }
-                    elseif(empty($type_extend['lang']) && !empty($config['vod_extend_lang'])){
-                        $type_extend['lang'] = $config['vod_extend_lang'];
-                    }
-
-                    if(empty($type_extend['year']) && !empty($type_pextend['year'])){
-                        $type_extend['year'] = $type_pextend['year'];
-                    }
-                    elseif(empty($type_extend['year']) && !empty($config['vod_extend_year'])){
-                        $type_extend['year'] = $config['vod_extend_year'];
-                    }
-                }
-
-
-                if(!empty($type_extend)){
-                    foreach($type_extend as $key=>$value){
-                        $options = '';
-                        foreach(explode(',',$value) as $option){
-                            $extend[$key][] = $option;
-                        }
-                    }
-                }
-
-                return $this->success('ok',null,$extend);
-            }
-            return $this->error(lang('get_info_err'));
-
+        $id = (int)input('id');
+        if ($id <= 0) {
+            return $this->error(lang('param_err'));
         }
+        $typeList = model('Type')->getCache('type_list');
+        $typeInfo = $typeList[$id] ?? [];
+        if (!$typeInfo || (int)($typeInfo['type_mid'] ?? 0) !== 2) {
+            return $this->error(lang('get_info_err'));
+        }
+
+        $typeExtend = isset($typeInfo['type_extend']) && is_array($typeInfo['type_extend']) ? $typeInfo['type_extend'] : [];
+        $parentInfo = $typeList[(int)($typeInfo['type_pid'] ?? 0)] ?? [];
+        $parentExtend = isset($parentInfo['type_extend']) && is_array($parentInfo['type_extend']) ? $parentInfo['type_extend'] : [];
+        $defaultClass = (string)config('maccms.app.art_extend_class');
+        if (empty($typeExtend['class'])) {
+            $typeExtend['class'] = $parentExtend['class'] ?? $defaultClass;
+        }
+        $options = [];
+        foreach (explode(',', (string)($typeExtend['class'] ?? '')) as $value) {
+            $value = trim($value);
+            if ($value !== '') {
+                $options['class'][] = $value;
+            }
+        }
+        return $this->success('ok', null, $options);
     }
 
     public function move()

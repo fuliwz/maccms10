@@ -13,8 +13,6 @@
     <div class="layui-tab" lay-filter="tb_upload">
         <ul class="layui-tab-title">
             <li class="layui-this" lay-id="up_upload">{:lang('admin/system/configupload/title')}</li>
-            <li lay-id="up_url">{:lang('menu/configurl')}</li>
-            <li lay-id="up_play">{:lang('menu/configplay')}</li>
         </ul>
         <div class="layui-tab-content">
             <div class="layui-tab-item layui-show layui-form layui-form-pane" id="movementTable">
@@ -207,32 +205,6 @@
 
             </div>
 
-            <div class="layui-tab-item" id="config_tab_url">
-                <form class="layui-form layui-form-pane" method="post" action="{$form_action_configurl|default=''}">
-                    <input type="hidden" name="__token__" value="{$Request.token}" />
-                    {include file="application/admin/view_new/system/config_embed_url.html" /}
-                    <div class="layui-form-item center">
-                        <div class="layui-input-block">
-                            <button type="submit" class="layui-btn" lay-submit="" lay-filter="formSubmit">{:lang('btn_save')}</button>
-                            <button class="layui-btn layui-btn-primary" type="reset">{:lang('btn_reset')}</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
-
-            <div class="layui-tab-item" id="config_tab_play">
-                <form class="layui-form layui-form-pane" method="post" action="{$form_action_configplay|default=''}">
-                    <input type="hidden" name="__token__" value="{$Request.token}" />
-                    {include file="application/admin/view_new/system/config_embed_play_fields.html" /}
-                    <div class="layui-form-item center">
-                        <div class="layui-input-block">
-                            <button type="submit" class="layui-btn" lay-submit="" lay-filter="formSubmit">{:lang('btn_save')}</button>
-                            <button type="button" class="layui-btn layui-btn-normal" id="btnDef">{:lang('default_val')}</button>
-                            <button class="layui-btn layui-btn-primary" type="reset">{:lang('btn_reset')}</button>
-                        </div>
-                    </div>
-                </form>
-            </div>
         </div>
     </div>
 </div>
@@ -240,28 +212,10 @@
 {include file="../../../application/admin/view_new/public/foot" /}
 <script type="text/javascript" src="__STATIC__/js/jquery.cookie.js"></script>
 <script type="text/javascript">
-    function setColor(v) {
-        switch (v) {
-            case 2:
-                v = "EFF4F7,000000,666666,E4E4E4,000000,FF0000,FF0000,DBEBFE,458CE4,DBEBFE,FFFFFF,458CE4,DBEBFE,DBEBFE,fcfcfc";
-                break;
-            case 3:
-                v = "D8CFDF,000000,666666,E4E4E4,000000,FF0000,FF0000,D8CFDF,926C92,BEAFC9,FFFFFF,926C92,BEAFC9,BEAFC9,fcfcfc";
-                break;
-            case 4:
-                v = "D7E7B6,000000,666666,E4E4E4,000000,FF0000,FF0000,9EC14C,A3C656,BAD480,FFFFFF,A3C656,BAD480,BAD480,fcfcfc";
-                break;
-            default:
-                v = "000000,F6F6F6,F6F6F6,333333,666666,FFFFF,FF0000,2c2c2c,ffffff,a3a3a3,2c2c2c,adadad,adadad,48486c,fcfcfc";
-                break;
-        }
-        $("#mac_colors").val(v);
-    }
     layui.use(['element', 'form', 'layer'], function () {
         var form = layui.form
             , layer = layui.layer
             , element = layui.element;
-        var mergeTab = {:json_encode(isset($config_merge_tab) ? $config_merge_tab : '')};
 
         form.on('select(upload[mode])', function (data) {
             $('.upload_mode').hide();
@@ -273,37 +227,9 @@
             form.render();
         });
 
-        element.on('tab(tb_configurl)', function () {
-            $.cookie('config_url_inner_tab', this.getAttribute('lay-id'));
-            form.render();
-        });
-
-        if (mergeTab === 'url') {
-            element.tabChange('tb_upload', 'up_url');
-        } else if (mergeTab === 'play') {
-            element.tabChange('tb_upload', 'up_play');
-        } else if ($.cookie('config_upload_tab') != null) {
+        if ($.cookie('config_upload_tab') != null) {
             element.tabChange('tb_upload', $.cookie('config_upload_tab'));
         }
-
-        if ($.cookie('config_url_inner_tab') != null) {
-            setTimeout(function () {
-                element.tabChange('tb_configurl', $.cookie('config_url_inner_tab'));
-            }, 0);
-        }
-
-        $('#btnDef').click(function () {
-            $('input[name="play[width]"]').val('100%');
-            $('input[name="play[height]"]').val('100%');
-            $('input[name="play[widthmob]"]').val('100%');
-            $('input[name="play[heightmob]"]').val('100%');
-            $('input[name="play[widthpop]"]').val('600');
-            $('input[name="play[heightpop]"]').val('500');
-            $('input[name="play[second]"]').val('5');
-            $('input[name="play[prestrain]"]').val('static/player/prestrain.html');
-            $('input[name="play[buffer]"]').val('static/player/loading.html');
-            $('input[name="play[parse]"]').val('');
-        });
     });
 
 

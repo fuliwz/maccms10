@@ -18,6 +18,7 @@ return array (
     'by' => '[\\s\\S]*?',
     'file' => '[\\s\\S]*?',
     'name' => '[\\s\\S]*?',
+    'author' => '[^/]+?',
     'url' => '[\\s\\S]*?',
     'type' => '[\\s\\S]*?',
     'version' => '[\\s\\S]*?',
@@ -37,16 +38,6 @@ return array (
   'sitehome' =>
   array (
     0 => 'index/home',
-    1 =>
-    array (
-    ),
-    2 =>
-    array (
-    ),
-  ),
-  'publish-<id>' =>
-  array (
-    0 => 'index/publish_group',
     1 =>
     array (
     ),
@@ -114,117 +105,7 @@ return array (
     array (
     ),
   ),
-  'roleshow/<by?>-<letter?>-<level?>-<order?>-<page?>-<rid?>' => 
-  array (
-    0 => 'role/show',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodtype/<id>-<page?>' => 
-  array (
-    0 => 'vod/type',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodtype/<id>' => 
-  array (
-    0 => 'vod/type',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'voddetail/<id>' => 
-  array (
-    0 => 'vod/detail',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodrss-<id>' => 
-  array (
-    0 => 'vod/rss',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodplay/<id>-<sid>-<nid>' => 
-  array (
-    0 => 'vod/play',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'voddown/<id>-<sid>-<nid>' => 
-  array (
-    0 => 'vod/down',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodshow/<id>-<area?>-<by?>-<class?>-<lang?>-<letter?>-<level?>-<order?>-<page?>-<state?>-<tag?>-<year?>' => 
-  array (
-    0 => 'vod/show',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodsearch/<wd?>-<actor?>-<area?>-<by?>-<class?>-<director?>-<lang?>-<letter?>-<level?>-<order?>-<page?>-<state?>-<tag?>-<year?>' => 
-  array (
-    0 => 'vod/search',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodplot/<id>-<page?>' => 
-  array (
-    0 => 'vod/plot',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'vodplot/<id>' => 
-  array (
-    0 => 'vod/plot',
-    1 => 
-    array (
-    ),
-    2 => 
-    array (
-    ),
-  ),
-  'arttype/<id>-<page?>' => 
+  'phototype/<id>-<page?>' => 
   array (
     0 => 'art/type',
     1 => 
@@ -234,7 +115,7 @@ return array (
     array (
     ),
   ),
-  'arttype/<id>' => 
+  'phototype/<id>' => 
   array (
     0 => 'art/type',
     1 => 
@@ -244,7 +125,7 @@ return array (
     array (
     ),
   ),
-  'artshow-<id>' => 
+  'photoshow-<id>' => 
   array (
     0 => 'art/show',
     1 => 
@@ -254,7 +135,7 @@ return array (
     array (
     ),
   ),
-  'artdetail-<id>-<page?>' => 
+  'photodetail-<id>-<page?>' => 
   array (
     0 => 'art/detail',
     1 => 
@@ -264,7 +145,7 @@ return array (
     array (
     ),
   ),
-  'artdetail-<id>' => 
+  'photodetail-<id>' => 
   array (
     0 => 'art/detail',
     1 => 
@@ -274,7 +155,7 @@ return array (
     array (
     ),
   ),
-  'artrss-<id>-<page>' => 
+  'photorss-<id>-<page>' => 
   array (
     0 => 'art/rss',
     1 => 
@@ -284,7 +165,7 @@ return array (
     array (
     ),
   ),
-  'artshow/<id>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
+  'photoshow/<id>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
   array (
     0 => 'art/show',
     1 => 
@@ -294,7 +175,7 @@ return array (
     array (
     ),
   ),
-  'artsearch/<wd?>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
+  'photosearch/<wd?>-<by?>-<class?>-<level?>-<letter?>-<order?>-<page?>-<tag?>' => 
   array (
     0 => 'art/search',
     1 => 
@@ -304,7 +185,17 @@ return array (
     array (
     ),
   ),
-  'artread/<id>-<page?>' =>
+  'author/<author>-<page?>' =>
+  array (
+    0 => 'art/author',
+    1 =>
+    array (
+    ),
+    2 =>
+    array (
+    ),
+  ),
+  'photoread/<id>-<page?>' =>
   array(
     0 => 'art/read',
     1 =>

@@ -14,6 +14,19 @@ class Collect extends Base
         //header('X-Accel-Buffering: no');
     }
 
+    /**
+     * 读取采集分类绑定配置，避免依赖运行时 config() 缓存。
+     */
+    protected function loadBindConfig()
+    {
+        $file = APP_PATH . 'extra/bind.php';
+        if (!is_file($file)) {
+            return [];
+        }
+        $config = include $file;
+        return is_array($config) ? $config : [];
+    }
+
     public function index()
     {
         $param = input();
@@ -34,27 +47,12 @@ class Collect extends Base
         $param['page'] = '{page}';
         $param['limit'] = '{limit}';
         $this->assign('param', $param);
-
-        $this->assign('collect_break_vod', Cache::get($GLOBALS['config']['app']['cache_flag'] . '_collect_break_vod'));
         $this->assign('collect_break_art', Cache::get($GLOBALS['config']['app']['cache_flag'] . '_collect_break_art'));
         $this->assign('title', lang('admin/collect/title'));
         return $this->fetch('admin@collect/index');
     }
 
-        public function test()
-    {
-        if (Request()->method(true) !== 'POST') {
-            return json(['code' => 0, 'msg' => lang('illegal_request')]);
-        }
-        if (!$this->adminCsrfOk()) {
-            return json(['code' => 0, 'msg' => lang('token_err')]);
-        }
-        $param = input('post.');
-        $res = model('Collect')->vod($param);
-        return json($res);
-    }
-
-    public function info()
+        public function info()
     {
         if (Request()->isPost()) {
             $param = input('post.');
@@ -160,32 +158,6 @@ class Collect extends Base
         return $this->fetch('admin@collect/healthlog');
     }
 
-    public function union()
-    {
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_vod';
-        $collect_break_vod = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_art';
-        $collect_break_art = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_actor';
-        $collect_break_actor = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_role';
-        $collect_break_role = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_website';
-        $collect_break_website = Cache::get($key);
-        $key = $GLOBALS['config']['app']['cache_flag']. '_'. 'collect_break_manga';
-        $collect_break_manga = Cache::get($key);
-
-        $this->assign('collect_break_vod', $collect_break_vod);
-        $this->assign('collect_break_art', $collect_break_art);
-        $this->assign('collect_break_actor', $collect_break_actor);
-        $this->assign('collect_break_role', $collect_break_role);
-        $this->assign('collect_break_website', $collect_break_website);
-        $this->assign('collect_break_manga', $collect_break_manga);
-
-        $this->assign('title', lang('admin/collect/title'));
-        return $this->fetch('admin@collect/union');
-    }
-
     public function load()
     {
         $param = input();
@@ -212,9 +184,8 @@ class Collect extends Base
         unset($param['_cjretry']);
         @session_write_close();
         @set_time_limit(300);
-        $mid = (string)($param['mid'] ?? '1');
-        if ($mid === '' || $mid === '1') return $this->vod($param);
-        if ($mid === '2') return $this->art($param);
+        $mid = (string)($param['mid'] ?? '2');
+        if ($mid === '' || $mid === '2') return $this->art($param);
         return $this->error(lang('illegal_request'));
     }
 
@@ -257,32 +228,6 @@ class Collect extends Base
             . 'setTimeout(function(){location.href=u;},' . ($sec * 1000) . ');});</script>');
     }
 
-    public function timing()
-    {
-        //当日视频分类ids
-        $res = model('Vod')->updateToday('type');
-        $this->assign('vod_type_ids_today', $res['data']);
-
-        return $this->fetch('admin@collect/timing');
-    }
-
-    /**
-     * 即时读取分类绑定配置（直接读文件，绕过 config 缓存 / 多进程 opcache 旧值）
-     * 避免在保存/清理绑定时基于过期数据写回，覆盖其他进程刚写入的绑定。
-     */
-    private function loadBindConfig()
-    {
-        $file = APP_PATH . 'extra/bind.php';
-        if (is_file($file)) {
-            if (function_exists('opcache_invalidate')) {
-                opcache_invalidate($file, true);
-            }
-            $data = include $file;
-            return is_array($data) ? $data : [];
-        }
-        return [];
-    }
-
     public function clearbind()
     {
         $param = input();
@@ -306,87 +251,39 @@ class Collect extends Base
     public function bind()
     {
         $param = input();
-        $ids = $param['ids'];
-        $col = $param['col'];
-        $val = $param['val'];
+        $col = isset($param['col']) ? trim((string)$param['col']) : '';
+        $val = isset($param['val']) ? intval($param['val']) : 0;
 
-        if(!empty($col)){
-            $config = $this->loadBindConfig();
-            $config[$col] = intval($val);
-            $data = [];
-            $data['id'] = $col;
-            $data['st'] = 0;
-            $data['local_type_id'] = $val;
-            $data['local_type_name'] = '';
-            if(intval($val)>0){
-                $data['st'] = 1;
-                $type_list = model('Type')->getCache('type_list');
-                $data['local_type_name'] = $type_list[$val]['type_name'];
-            }
-
-            $res = mac_arr2file( APP_PATH .'extra/bind.php', $config);
-            if($res===false){
-                return $this->error(lang('save_err'));
-            }
-            return $this->success(lang('save_ok'),null, $data);
-        }
-        return $this->error(lang('param_err'));
-    }
-
-    public function vod($param)
-    {
-        if($param['ac'] != 'list'){
-            $key = $GLOBALS['config']['app']['cache_flag']. '_'.'collect_break_vod';
-            Cache::set($key, url('collect/api').'?'. http_build_query($param) );
-        }
-        $res = model('Collect')->vod($param);
-        if($res['code']>1){
-            return $this->error($res['msg']);
+        // 绑定键格式：资源站 URL MD5 + 源分类 ID。
+        if ($col === '' || !preg_match('/^[a-f0-9]{32}_\\d+$/i', $col)) {
+            return $this->error(lang('param_err'));
         }
 
-        if($param['ac'] == 'list'){
+        $data = [
+            'id' => $col,
+            'st' => 0,
+            'local_type_id' => $val,
+            'local_type_name' => '',
+        ];
 
-            $bind_list = config('bind');
+        if ($val > 0) {
             $type_list = model('Type')->getCache('type_list');
-
-            foreach($res['type'] as $k=>$v){
-                $key = $param['cjflag'] . '_' . $v['type_id'];
-                $res['type'][$k]['isbind'] = 0;
-                $local_id = intval($bind_list[$key]);
-                if( $local_id>0 ){
-                    $res['type'][$k]['isbind'] = 1;
-                    $res['type'][$k]['local_type_id'] = $local_id;
-                    $type_name = $type_list[$local_id]['type_name'];
-                    if(empty($type_name)){
-                        $type_name = lang('unknown_type');
-                    }
-                    $res['type'][$k]['local_type_name'] = $type_name;
-                }
+            $localType = isset($type_list[$val]) ? $type_list[$val] : null;
+            if (empty($localType) || intval($localType['type_mid']) !== 2) {
+                return $this->error('目标分类不存在或不是文章分类，请重新选择。');
             }
-
-            $this->assign('page',$res['page']);
-            $this->assign('type',$res['type']);
-            $this->assign('list',$res['data']);
-
-            $this->assign('total',$res['page']['recordcount']);
-            $this->assign('page',$res['page']['page']);
-            $this->assign('limit',$res['page']['pagesize']);
-            $this->assign('pagecount',$res['page']['pagecount']);
-
-            $param['page'] = '{page}';
-            $param['limit'] = '{limit}';
-            $this->assign('param',$param);
-
-            $this->assign('param_str',http_build_query($param)) ;
-
-            return $this->fetch('admin@collect/vod');
+            $data['st'] = 1;
+            $data['local_type_name'] = $localType['type_name'];
         }
-        $page_now = isset($param['page']) && strlen($param['page']) > 0 ? (int)$param['page'] : 1;
-        mac_echo('<title>' . $page_now . '/' . (int)$res['page']['pagecount'] . ' collecting..</title>');
-        mac_echo('<style type="text/css">body{font-size:12px;color: #333333;line-height:21px;}span{font-weight:bold;color:#FF0000}</style>');
-        $this->collectWatchdog($param, $res);
-        model('Collect')->vod_data($param,$res );
 
+        $config = $this->loadBindConfig();
+        $config[$col] = $val;
+        $res = mac_arr2file(APP_PATH . 'extra/bind.php', $config);
+        if ($res === false) {
+            return $this->error(lang('save_err'));
+        }
+
+        return $this->success(lang('save_ok'), null, $data);
     }
 
     public function art($param)
@@ -402,21 +299,20 @@ class Collect extends Base
 
         if($param['ac'] == 'list'){
 
-            $bind_list = config('bind');
+            $bind_list = $this->loadBindConfig();
             $type_list = model('Type')->getCache('type_list');
 
             foreach($res['type'] as $k=>$v){
                 $key = $param['cjflag'] . '_' . $v['type_id'];
                 $res['type'][$k]['isbind'] = 0;
-                $local_id = intval($bind_list[$key]);
-                if( $local_id>0 ){
+                $local_id = isset($bind_list[$key]) ? intval($bind_list[$key]) : 0;
+                $local_type = ($local_id > 0 && isset($type_list[$local_id])) ? $type_list[$local_id] : null;
+                if ($local_type && intval($local_type['type_mid']) === 2) {
                     $res['type'][$k]['isbind'] = 1;
                     $res['type'][$k]['local_type_id'] = $local_id;
-                    $type_name = $type_list[$local_id]['type_name'];
-                    if(empty($type_name)){
-                        $type_name = lang('unknown_type');
-                    }
-                    $res['type'][$k]['local_type_name'] = $type_name;
+                    $res['type'][$k]['local_type_name'] = !empty($local_type['type_name'])
+                        ? $local_type['type_name']
+                        : lang('unknown_type');
                 }
             }
 

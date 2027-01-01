@@ -16,7 +16,7 @@
 </head>
 <body class="art-detail-csr-body"
 	data-detail-id="{$param.id|default='0'}"
-	data-logged-user="{$GLOBALS['user']['user_id']|default='0'}">
+	>
     {include file="public/th" /}
 {php}$art_poster_class = (mac_tpl_art_cover() === 'h') ? 'mac-poster--h' : 'mac-poster--v';{/php}
 {assign name="isSingleRow" value="1"}
@@ -54,11 +54,6 @@
                       </div>
                       <div class="content-detail-btns content-detail-btns--art">
                           <a class="cdb-primary cdb-primary--icon" id="artReadBtn" href="{:mac_url('art/read',['id'=>$param.id,'page'=>1])}"><span class="cdb-btn-ico cdb-btn-ico--read" aria-hidden="true"></span><span class="js-art-read-label" data-lang="art_start_read">开始阅读</span></a>
-                          {if condition="$GLOBALS['config']['user']['status'] eq 1"}
-                          <a class="cdb-fav mac_ulog js-art-fav cdb-fav--icon" data-type="2" data-mid="{$maccms.mid}" data-id="{$param.id|default='0'}" data-uid="" href="javascript:;"><span class="cdb-btn-ico cdb-btn-ico--fav" aria-hidden="true"></span><span class="js-art-fav-label" data-lang="art_add_fav">加入收藏</span></a>
-                          {else/}
-                          <span class="cdb-fav cdb-fav--disabled cdb-fav--icon"><span class="cdb-btn-ico cdb-btn-ico--fav" aria-hidden="true"></span><span data-lang="art_add_fav">加入收藏</span></span>
-                          {/if}
                           <a class="cdb-share open-share art-detail-share-pc" href="javascript:;" role="button" aria-haspopup="dialog" aria-expanded="false" data-share-mid="2" data-share-rid="{$obj.art_id}"><i class="iconfont" aria-hidden="true">&#xe615;</i><span data-lang="string_vod_share">分享</span></a>
                       </div>
                   </div>
@@ -251,51 +246,7 @@
     } catch(e){}
 })();
 </script>
-<script>
-(function(){
-    var ajaxUlogUrl = "{:url('user/ajax_ulog')}";
-    var delUlogUrl = "{:url('user/ulog_del')}";
-    $('#artcon_page').on('click', '.js-art-fav.mac_ulog', function(e){
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        if (window.MAC && MAC.User && Number(MAC.User.IsLogin || 0) !== 1) {
-            if (typeof MAC.User.Login === 'function') MAC.User.Login();
-            return;
-        }
-        var $btn = $(this);
-        var rid = parseInt($btn.attr('data-id'), 10) || 0;
-        var mid = parseInt($btn.attr('data-mid'), 10) || 2;
-        if(rid < 1){
-            MAC.alert('参数错误');
-            return;
-        }
-        if($btn.hasClass('is_fav')){
-            var uid = parseInt($btn.attr('data-uid'), 10) || 0;
-            if(uid < 1){
-                location.reload();
-                return;
-            }
-            $.post(delUlogUrl, {ids: uid, type: 2, all: 0}, function(res){
-                if(res && Number(res.code) === 1){
-                    MAC.alert('已取消收藏');
-                    location.reload();
-                }else{
-                    MAC.alert((res && res.msg) ? res.msg : '取消收藏失败');
-                }
-            }, 'json');
-            return;
-        }
-        $.get(ajaxUlogUrl, {ac:'set', mid: mid, id: rid, sid: 0, nid: 0, type: 2}, function(res){
-            if(res && Number(res.code) === 1){
-                MAC.alert('收藏成功');
-                location.reload();
-            }else{
-                MAC.alert((res && res.msg) ? res.msg : '收藏失败');
-            }
-        }, 'json');
-    });
-})();
-</script>
+
 </div>
 </body>
 </html>

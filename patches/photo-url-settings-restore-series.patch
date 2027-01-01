@@ -1,0 +1,256 @@
+From c8e1604c9da3ea340a5c7bd5ebf2f80e1424e4ae Mon Sep 17 00:00:00 2001
+From: GitHub contributor <noreply@github.com>
+Date: Fri, 01 Jan 2027 00:00:00 GMT
+Subject: [PATCH] Restore URL configuration controller
+
+diff --git a/application/admin/controller/System.php b/application/admin/controller/System.php
+--- a/application/admin/controller/System.php
++++ b/application/admin/controller/System.php
+@@ -232,6 +232,88 @@ public function config()
+     }
+ 
+ 
++    /**
++     * Restore the URL and rewrite configuration page removed from the compact admin menu.
++     * Keep the legacy path/rewrite config keys because URL builders still consume them.
++     */
++    public function configurl()
++    {
++        if (Request()->isPost()) {
++            $incoming = input('post.');
++            $validate = \\think\\Loader::validate('Token');
++            if (!$validate->check($incoming)) {
++                $err = $validate->getError();
++                $msg = is_scalar($err) ? (string)$err : lang('param_err');
++                return $this->ajaxErrorWithFreshToken($msg);
++            }
++
++            $configNew = config('maccms');
++            $pathInput = isset($incoming['path']) && is_array($incoming['path']) ? $incoming['path'] : [];
++            $rewriteInput = isset($incoming['rewrite']) && is_array($incoming['rewrite']) ? $incoming['rewrite'] : [];
++            $pathOld = isset($configNew['path']) && is_array($configNew['path']) ? $configNew['path'] : [];
++            $rewriteOld = isset($configNew['rewrite']) && is_array($configNew['rewrite']) ? $configNew['rewrite'] : [];
++
++            // Only accept fields supported by the existing configurl form.
++            $allowedPath = [
++                'topic_index', 'topic_detail', 'vod_type', 'vod_detail', 'vod_play', 'vod_down',
++                'art_type', 'art_detail', 'manga_type', 'manga_detail', 'manga_read', 'manga_down',
++                'page_sp', 'suffix',
++            ];
++            foreach ($allowedPath as $key) {
++                if (array_key_exists($key, $pathInput) && is_scalar($pathInput[$key])) {
++                    $value = trim((string)$pathInput[$key]);
++                    if (in_array($key, ['page_sp', 'suffix'], true)) {
++                        if ($key === 'suffix' && !preg_match('/^[a-zA-Z0-9]{1,10}$/', $value)) {
++                            return $this->ajaxErrorWithFreshToken(lang('param_err'));
++                        }
++                        if ($key === 'page_sp' && !in_array($value, ['-', '_'], true)) {
++                            return $this->ajaxErrorWithFreshToken(lang('param_err'));
++                        }
++                    } elseif ($value !== '' && (strpos($value, '..') !== false || strpos($value, '\\\\') !== false || strpos($value, ':') !== false)) {
++                        return $this->ajaxErrorWithFreshToken(lang('param_err'));
++                    }
++                    $pathOld[$key] = $value;
++                }
++            }
++
++            $allowedRewrite = ['suffix_hide', 'route_status', 'status', 'encode_key', 'encode_len', 'vod_id', 'art_id', 'type_id', 'topic_id', 'actor_id', 'role_id', 'website_id', 'manga_id', 'route'];
++            foreach ($allowedRewrite as $key) {
++                if (array_key_exists($key, $rewriteInput) && is_scalar($rewriteInput[$key])) {
++                    $rewriteOld[$key] = trim((string)$rewriteInput[$key]);
++                }
++            }
++            foreach (['suffix_hide', 'route_status', 'status'] as $key) {
++                if (isset($rewriteOld[$key]) && !in_array((string)$rewriteOld[$key], ['0', '1'], true)) {
++                    return $this->ajaxErrorWithFreshToken(lang('param_err'));
++                }
++            }
++            foreach (['vod_id', 'art_id', 'type_id', 'topic_id', 'actor_id', 'role_id', 'website_id', 'manga_id'] as $key) {
++                if (isset($rewriteOld[$key]) && !in_array((string)$rewriteOld[$key], ['0', '1', '2'], true)) {
++                    return $this->ajaxErrorWithFreshToken(lang('param_err'));
++                }
++            }
++            if (isset($rewriteOld['encode_len']) && $rewriteOld['encode_len'] !== '' && !ctype_digit((string)$rewriteOld['encode_len'])) {
++                return $this->ajaxErrorWithFreshToken(lang('param_err'));
++            }
++
++            $configNew['path'] = $pathOld;
++            $configNew['rewrite'] = $rewriteOld;
++            $res = mac_arr2file(APP_PATH . 'extra/maccms.php', $configNew);
++            if ($res === false) {
++                return $this->ajaxErrorWithFreshToken(lang('save_err'));
++            }
++            return $this->success(lang('save_ok'));
++        }
++
++        $config = config('maccms');
++        $config['path'] = isset($config['path']) && is_array($config['path']) ? $config['path'] : [];
++        $config['rewrite'] = isset($config['rewrite']) && is_array($config['rewrite']) ? $config['rewrite'] : [];
++        $this->assign('config', $config);
++        $this->assign('title', 'URL 地址设置');
++        return $this->fetch('admin@system/configurl');
++    }
++
++
+     public function configupload()
+     {
+         $phar_status = file_exists(ROOT_PATH . 'extend/aws/src/Aws/aws.phar');
+
+From 642c67eaf2766593f50fc68c327ed681b773e7b9 Mon Sep 17 00:00:00 2001
+From: GitHub contributor <noreply@github.com>
+Date: Fri, 01 Jan 2027 00:00:00 GMT
+Subject: [PATCH] Restore URL settings admin menu entry
+
+diff --git a/application/admin/common/auth.php b/application/admin/common/auth.php
+--- a/application/admin/common/auth.php
++++ b/application/admin/common/auth.php
+@@ -84,6 +84,13 @@
+         'controller' => 'system',
+         'action' => 'configupload',
+       ),
++      214 => 
++      array (
++        'show' => 1,
++        'name' => 'URL 地址设置',
++        'controller' => 'system',
++        'action' => 'configurl',
++      ),
+       2151 =>
+       array (
+         'show' => 0,
+
+From 035cbadb54c6cfa431e7ab5f93a34bad91739976 Mon Sep 17 00:00:00 2001
+From: GitHub contributor <noreply@github.com>
+Date: Fri, 01 Jan 2027 00:00:00 GMT
+Subject: [PATCH] Update URL presets to photo routes and remove debug alert
+
+diff --git a/application/admin/view_new/system/configurl.html b/application/admin/view_new/system/configurl.html
+--- a/application/admin/view_new/system/configurl.html
++++ b/application/admin/view_new/system/configurl.html
+@@ -646,7 +646,6 @@
+     });
+ 
+     function sethtmldir(id, value) {
+-        alert(id + '----' + value);
+         if (value) {
+             $("input[name='" + id + "']").val(value);
+         }
+
+From cb1f7859042e22c94644cc52427aca463c48c3c1 Mon Sep 17 00:00:00 2001
+From: GitHub contributor <noreply@github.com>
+Date: Fri, 01 Jan 2027 00:00:00 GMT
+Subject: [PATCH] Cover restored URL settings and photo URL presets
+
+diff --git a/tests/regression/author_search_and_rewrite.php b/tests/regression/author_search_and_rewrite.php
+--- a/tests/regression/author_search_and_rewrite.php
++++ b/tests/regression/author_search_and_rewrite.php
+@@ -17,6 +17,9 @@
+ $template = $read('template/default/html/art/author.html');
+ $apache = $read('.htaccess');
+ $nginx = $read('nginx-rewrite.conf');
++$systemAdmin = $read('application/admin/controller/System.php');
++$adminMenu = $read('application/admin/common/auth.php');
++$urlSettings = $read('application/admin/view_new/system/configurl.html');
+ 
+ $checks = [
+     [$route, "'author/<author>-<page?>'", 'author route'],
+@@ -36,6 +39,13 @@
+     [$template, 'maccms:art', 'author article listing'],
+     [$apache, 'RewriteRule ^(.*)$ index.php?/$1', 'Apache rewrite rule'],
+     [$nginx, 'rewrite ^(.*)$ /index.php?s=$1 last;', 'Nginx rewrite rule'],
++    [$systemAdmin, 'public function configurl()', 'URL settings controller action'],
++    [$systemAdmin, "$configNew['path'] = $pathOld", 'URL path settings persistence'],
++    [$systemAdmin, "$configNew['rewrite'] = $rewriteOld", 'rewrite settings persistence'],
++    [$adminMenu, "'action' => 'configurl'", 'URL settings admin menu entry'],
++    [$urlSettings, 'phototypehtml/', 'photo category URL preset'],
++    [$urlSettings, 'photohtml/', 'photo detail URL preset'],
++
+ ];
+ 
+ foreach ($checks as [$content, $needle, $label]) {
+
+From 43286d1186f3e25e6085870400470a72d029e231 Mon Sep 17 00:00:00 2001
+From: GitHub contributor <noreply@github.com>
+Date: Fri, 01 Jan 2027 00:00:00 GMT
+Subject: [PATCH] Document restored URL settings and photo presets
+
+diff --git a/docs/AUTHOR_SEARCH_AND_REWRITE_PATCH.md b/docs/AUTHOR_SEARCH_AND_REWRITE_PATCH.md
+--- a/docs/AUTHOR_SEARCH_AND_REWRITE_PATCH.md
++++ b/docs/AUTHOR_SEARCH_AND_REWRITE_PATCH.md
+@@ -16,10 +16,17 @@ This change restores clean URL rewriting and adds author-based article discovery
+ - Internal PHP controller names remain `art/*`; this is intentional and avoids renaming application modules or database fields.
+ - The author landing page remains `/author/{author}-{page}.html`; its controller is still `art/author`.
+ 
++## Restored URL settings page
++
++- The compact admin menu previously removed the URL settings entry while leaving its view template behind; the corresponding controller action was also missing.
++- The URL settings page is restored at System → URL 地址设置. It saves only the supported `path` and `rewrite` keys and merges them into the existing configuration, preserving unrelated settings.
++- Internal configuration keys such as `path[art_type]`, `path[art_detail]`, and `rewrite[art_id]` intentionally retain their legacy names. They are consumed by existing CMS URL builders; the public route prefix and preset examples use `photo`.
++- The photo presets are `phototypehtml/{id}` and `photohtml/{id}`.
++
+ ## Rewrite rules
+ 
+ - Apache: copy the repository-root `.htaccess` into the website document root.
+ - Nginx (宝塔): add the directives from `nginx-rewrite.conf` inside the site's existing `location / { }` block (or include that file from inside the existing block). Do not add a duplicate `location /` block. Preserve the current PHP-FPM and static-file locations, then test and reload Nginx.
+ - The Nginx file is a location-body snippet, not a complete virtual-host configuration.
+ 
+-After replacing the listed PHP/template/JS files, clear the ThinkPHP runtime cache and browser cache. Do not reinstall the CMS or import install.sql.
++After updating the files, clear the ThinkPHP runtime cache and browser cache. Do not reinstall the CMS or import install.sql.
+
+From 731017ed4857a11aceafcda27343502c9290a0a0 Mon Sep 17 00:00:00 2001
+From: GitHub contributor <noreply@github.com>
+Date: Fri, 01 Jan 2027 00:00:00 GMT
+Subject: [PATCH] Fix PHP 8.0 regression assertion quoting
+
+diff --git a/tests/regression/author_search_and_rewrite.php b/tests/regression/author_search_and_rewrite.php
+--- a/tests/regression/author_search_and_rewrite.php
++++ b/tests/regression/author_search_and_rewrite.php
+@@ -40,8 +40,8 @@
+     [$apache, 'RewriteRule ^(.*)$ index.php?/$1', 'Apache rewrite rule'],
+     [$nginx, 'rewrite ^(.*)$ /index.php?s=$1 last;', 'Nginx rewrite rule'],
+     [$systemAdmin, 'public function configurl()', 'URL settings controller action'],
+-    [$systemAdmin, "$configNew['path'] = $pathOld", 'URL path settings persistence'],
+-    [$systemAdmin, "$configNew['rewrite'] = $rewriteOld", 'rewrite settings persistence'],
++    [$systemAdmin, '\$configNew[\'path\'] = \$pathOld', 'URL path settings persistence'],
++    [$systemAdmin, '\$configNew[\'rewrite\'] = \$rewriteOld', 'rewrite settings persistence'],
+     [$adminMenu, "'action' => 'configurl'", 'URL settings admin menu entry'],
+     [$urlSettings, 'phototypehtml/', 'photo category URL preset'],
+     [$urlSettings, 'photohtml/', 'photo detail URL preset'],
+
+From 40ca3689d3ee08b62fc41cc72440e22c044de835 Mon Sep 17 00:00:00 2001
+From: GitHub contributor <noreply@github.com>
+Date: Fri, 01 Jan 2027 00:00:00 GMT
+Subject: [PATCH] Correct URL configuration regression assertions
+
+diff --git a/tests/regression/author_search_and_rewrite.php b/tests/regression/author_search_and_rewrite.php
+--- a/tests/regression/author_search_and_rewrite.php
++++ b/tests/regression/author_search_and_rewrite.php
+@@ -40,8 +40,8 @@
+     [$apache, 'RewriteRule ^(.*)$ index.php?/$1', 'Apache rewrite rule'],
+     [$nginx, 'rewrite ^(.*)$ /index.php?s=$1 last;', 'Nginx rewrite rule'],
+     [$systemAdmin, 'public function configurl()', 'URL settings controller action'],
+-    [$systemAdmin, '\$configNew[\'path\'] = \$pathOld', 'URL path settings persistence'],
+-    [$systemAdmin, '\$configNew[\'rewrite\'] = \$rewriteOld', 'rewrite settings persistence'],
++    [$systemAdmin, "\$" . "configNew['path'] = \$" . "pathOld", 'URL path settings persistence'],
++    [$systemAdmin, "\$" . "configNew['rewrite'] = \$" . "rewriteOld", 'rewrite settings persistence'],
+     [$adminMenu, "'action' => 'configurl'", 'URL settings admin menu entry'],
+     [$urlSettings, 'phototypehtml/', 'photo category URL preset'],
+     [$urlSettings, 'photohtml/', 'photo detail URL preset'],
+
+From 436bec5b0d62aa317127e27705058891e398df22 Mon Sep 17 00:00:00 2001
+From: GitHub contributor <noreply@github.com>
+Date: Fri, 01 Jan 2027 00:00:00 GMT
+Subject: [PATCH] Fix URL controller PHP namespace syntax
+
+diff --git a/application/admin/controller/System.php b/application/admin/controller/System.php
+--- a/application/admin/controller/System.php
++++ b/application/admin/controller/System.php
+@@ -240,7 +240,7 @@ public function configurl()
+     {
+         if (Request()->isPost()) {
+             $incoming = input('post.');
+-            $validate = \\think\\Loader::validate('Token');
++            $validate = \think\Loader::validate('Token');
+             if (!$validate->check($incoming)) {
+                 $err = $validate->getError();
+                 $msg = is_scalar($err) ? (string)$err : lang('param_err');
